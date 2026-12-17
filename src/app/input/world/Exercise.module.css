@@ -1,0 +1,28 @@
+.ownStrip { display: flex; align-items: center; gap: var(--space-2); }
+.task { margin: 0; flex: 1; font-size: 1.1rem; font-weight: 800; color: var(--ink); min-width: 0; }
+.hintKey { min-width: 2.4em; font-family: var(--font-mono); font-weight: 900; }
+.flash { margin: 0; padding: 6px 12px; font-weight: 700; border: 2px solid var(--success); background: var(--success-soft); color: var(--ink); align-self: flex-start; }
+.flash[data-outcome="missed"] { border-color: var(--amber); background: var(--amber-soft); }
+.screen { outline: none; min-width: 0; max-width: 100%; }
+.screen:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.screen[data-focused="true"] { box-shadow: 4px 4px 0 var(--accent); }
+.statusRow { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; min-height: 1.6em; }
+.practice { font-family: var(--font-label); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; padding: 2px 8px; border: 2px solid var(--line-strong); color: var(--ink-3); }
+.practice[data-on="true"] { border-color: var(--accent); color: var(--ink); }
+.feedback { font-weight: 600; color: var(--ink); }
+.hint { margin: 0; padding: 4px 10px; border-left: 4px solid var(--amber); background: var(--amber-soft); color: var(--ink); font-size: 0.95rem; }
+.padArea { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3); align-items: start; }
+@media (max-width: 860px) { .padArea { grid-template-columns: 1fr; } }
+.palette { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.groupHead { align-self: flex-start; border: 0; background: none; color: var(--ink-2); font-family: var(--font-label); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; padding: 2px 0; cursor: pointer; }
+.groupHead::before { content: '▸ '; }
+.groupHead[aria-expanded="true"]::before { content: '▾ '; }
+.gestureRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.gesture { font-size: 0.85rem; }
+.gesture[data-next="true"] { border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent); animation: pulse 1s steps(2) infinite; }
+@keyframes pulse { 50% { transform: translate(-1px, -1px); } }
+.holdRow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; color: var(--ink-3); }
+.surface { min-width: 0; }
+.keyboard { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) { .gesture[data-next="true"] { animation: none; } }

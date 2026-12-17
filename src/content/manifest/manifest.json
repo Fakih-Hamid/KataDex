@@ -1,0 +1,1493 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "01",
+      "track": "terminal",
+      "group": "Level 1 · Getting started",
+      "title": "Read a prompt and ask for help",
+      "task": "Given two commands with the same name, identify which one the selected shell will resolve and find relevant help.",
+      "commands": {
+        "U": [
+          "man",
+          "whatis",
+          "apropos",
+          "type",
+          "command"
+        ],
+        "B": [
+          "help"
+        ],
+        "Z": [
+          "whence"
+        ],
+        "L": [],
+        "M": [],
+        "C": [
+          "help",
+          "where"
+        ],
+        "P": [
+          "Get-Help",
+          "Get-Command",
+          "Get-Alias",
+          "Get-Member"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "02",
+      "track": "terminal",
+      "group": "Level 1 · Getting started",
+      "title": "Find your way around folders",
+      "task": "Reach a folder containing a space, return to the starting point and explain relative versus absolute paths.",
+      "commands": {
+        "U": [
+          "pwd",
+          "ls",
+          "cd",
+          "pushd",
+          "popd",
+          "dirs"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "cd",
+          "dir",
+          "tree",
+          "pushd",
+          "popd"
+        ],
+        "P": [
+          "Get-Location",
+          "Get-ChildItem",
+          "Set-Location",
+          "Push-Location",
+          "Pop-Location",
+          "Resolve-Path",
+          "Join-Path",
+          "Split-Path",
+          "Test-Path"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "03",
+      "track": "terminal",
+      "group": "Level 1 · Getting started",
+      "title": "Edit at the keyboard and recover from a mistake",
+      "task": "Recall and repair an argument. Compare arrows, word moves, completion, interrupt, line editing and EOF across supported editors, layouts and terminals. Provide a simulated keyboard when the browser owns a chord.",
+      "commands": {
+        "U": [
+          "history",
+          "fc",
+          "clear"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "doskey",
+          "cls"
+        ],
+        "P": [
+          "Get-History",
+          "Clear-Host",
+          "Get-PSReadLineKeyHandler"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "04",
+      "track": "terminal",
+      "group": "Level 1 · Getting started",
+      "title": "Read a file without changing it",
+      "task": "Identify the first and last valid records of a long file and explain when a pager is useful.",
+      "commands": {
+        "U": [
+          "cat",
+          "less",
+          "more",
+          "head",
+          "tail",
+          "wc",
+          "nl",
+          "file"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "type",
+          "more"
+        ],
+        "P": [
+          "Get-Content",
+          "Select-Object",
+          "Measure-Object",
+          "Get-Item"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "05",
+      "track": "terminal",
+      "group": "Level 1 · Getting started",
+      "title": "Create, move, copy and restore",
+      "task": "Reorganize a disposable project without changing the source copy. Predict overwrite and deletion effects before applying a virtual change.",
+      "commands": {
+        "U": [
+          "mkdir",
+          "touch",
+          "cp",
+          "mv",
+          "rm",
+          "rmdir"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "mkdir",
+          "copy",
+          "move",
+          "ren",
+          "del",
+          "rmdir"
+        ],
+        "P": [
+          "New-Item",
+          "Copy-Item",
+          "Move-Item",
+          "Rename-Item",
+          "Remove-Item"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "06",
+      "track": "terminal",
+      "group": "Level 2 · Understanding what the shell interprets",
+      "title": "Names, paths, spaces and patterns",
+      "task": "Use a filename with spaces and a literal bracket. Display tokens before and after expansion. Compare quoting, wildcards, hidden files and unmatched patterns.",
+      "commands": {
+        "U": [
+          "echo",
+          "printf",
+          "basename",
+          "dirname",
+          "realpath",
+          "readlink"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "echo"
+        ],
+        "P": [
+          "Write-Output",
+          "Get-Item",
+          "Resolve-Path"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "07",
+      "track": "terminal",
+      "group": "Level 2 · Understanding what the shell interprets",
+      "title": "Find files and recognize links",
+      "task": "Find a large report by size and date. Distinguish a copy from a link and explain logical size versus disk usage.",
+      "commands": {
+        "U": [
+          "find",
+          "stat",
+          "ln",
+          "du",
+          "df"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "dir",
+          "attrib"
+        ],
+        "P": [
+          "Get-ChildItem",
+          "Get-Item",
+          "Get-PSDrive",
+          "Measure-Object"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "08",
+      "track": "terminal",
+      "group": "Level 2 · Understanding what the shell interprets",
+      "title": "Read streams and exit codes",
+      "task": "Route data and diagnostics separately. Show stdin, stdout, stderr, replacement, append, pipes, success and failure branches, and profile-specific stream rules.",
+      "commands": {
+        "U": [
+          "tee",
+          "true",
+          "false",
+          "test"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "type",
+          "exit"
+        ],
+        "P": [
+          "Tee-Object",
+          "Out-File",
+          "Write-Error",
+          "Write-Warning",
+          "Write-Information"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "09",
+      "track": "terminal",
+      "group": "Level 2 · Understanding what the shell interprets",
+      "title": "Understand variables and the environment",
+      "task": "Use synthetic variables to explain scope, inheritance, PATH and command precedence. Predict which child receives a project setting.",
+      "commands": {
+        "U": [
+          "printenv",
+          "env",
+          "export",
+          "unset",
+          "alias",
+          "unalias"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "set",
+          "setlocal",
+          "endlocal"
+        ],
+        "P": [
+          "Get-Variable",
+          "Set-Variable",
+          "Remove-Variable",
+          "Get-Item",
+          "Get-Command"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "10",
+      "track": "terminal",
+      "group": "Level 2 · Understanding what the shell interprets",
+      "title": "Compare and back up a project",
+      "task": "Preview a backup, restore to a fresh virtual folder and check contents. Account for missing files, timestamps and archive paths.",
+      "commands": {
+        "U": [
+          "diff",
+          "cmp",
+          "tar",
+          "gzip",
+          "gunzip"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "fc",
+          "comp",
+          "robocopy"
+        ],
+        "P": [
+          "Compare-Object",
+          "Compress-Archive",
+          "Expand-Archive",
+          "Get-FileHash"
+        ],
+        "X": [
+          "zip",
+          "unzip",
+          "rsync"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "11",
+      "track": "terminal",
+      "group": "Level 3 · Transforming data",
+      "title": "Search for a pattern in text",
+      "task": "Compare literal search with a regular expression. Predict how case, anchors, inversion, line numbers and context change the result.",
+      "commands": {
+        "U": [
+          "grep"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "find",
+          "findstr"
+        ],
+        "P": [
+          "Select-String"
+        ],
+        "X": [
+          "rg"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "12",
+      "track": "terminal",
+      "group": "Level 3 · Transforming data",
+      "title": "Extract and normalize fields",
+      "task": "Normalize a tab-delimited report. Preserve missing fields and explain why quoted CSV requires a CSV parser.",
+      "commands": {
+        "U": [
+          "cut",
+          "tr",
+          "paste",
+          "sed",
+          "awk"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [
+          "ForEach-Object",
+          "Select-Object",
+          "Where-Object"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "13",
+      "track": "terminal",
+      "group": "Level 3 · Transforming data",
+      "title": "Count, sort and group",
+      "task": "Count nonadjacent repeated values and justify numeric versus lexical sorting. State what is being counted.",
+      "commands": {
+        "U": [
+          "sort",
+          "uniq",
+          "wc",
+          "comm",
+          "join"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "sort"
+        ],
+        "P": [
+          "Sort-Object",
+          "Group-Object",
+          "Measure-Object",
+          "Compare-Object"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "14",
+      "track": "terminal",
+      "group": "Level 3 · Transforming data",
+      "title": "Work with PowerShell objects",
+      "task": "Inspect property types, filter, aggregate and format last. Show what changes if formatting is applied too early.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [
+          "Get-Member",
+          "Select-Object",
+          "Where-Object",
+          "ForEach-Object",
+          "Sort-Object",
+          "Group-Object",
+          "Format-Table",
+          "Format-List",
+          "Out-String"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "15",
+      "track": "terminal",
+      "group": "Level 3 · Transforming data",
+      "title": "Read JSON and CSV",
+      "task": "Extract nested fields from a local export, preserve nulls, explain types, handle malformed records and validate the output schema.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [
+          "ConvertFrom-Json",
+          "ConvertTo-Json",
+          "Import-Csv",
+          "Export-Csv",
+          "ConvertFrom-Csv",
+          "ConvertTo-Csv"
+        ],
+        "X": [
+          "jq",
+          "python -m json.tool"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "16",
+      "track": "terminal",
+      "group": "Level 4 · Administering and diagnosing",
+      "title": "Identity, permissions and access",
+      "task": "Explain a denied read using synthetic ownership, group membership, ACLs and parent traversal. Predict and simulate a minimal corrective change.",
+      "commands": {
+        "U": [
+          "whoami",
+          "id",
+          "groups",
+          "ls",
+          "chmod",
+          "chown",
+          "umask"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [
+          "getfacl",
+          "setfacl"
+        ],
+        "M": [],
+        "C": [
+          "whoami",
+          "icacls"
+        ],
+        "P": [
+          "Get-Acl",
+          "Get-LocalUser",
+          "Get-LocalGroupMember"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "17",
+      "track": "terminal",
+      "group": "Level 4 · Administering and diagnosing",
+      "title": "Processes and jobs",
+      "task": "Trace a learner-owned job from launch to completion. Distinguish a shell job, a process, an exit code and a signal using a timeline.",
+      "commands": {
+        "U": [
+          "ps",
+          "top",
+          "jobs",
+          "fg",
+          "bg",
+          "wait",
+          "kill"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [
+          "free",
+          "uptime"
+        ],
+        "M": [
+          "vm_stat"
+        ],
+        "C": [
+          "tasklist"
+        ],
+        "P": [
+          "Get-Process",
+          "Start-Job",
+          "Get-Job",
+          "Wait-Job",
+          "Receive-Job",
+          "Stop-Job",
+          "Remove-Job"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "18",
+      "track": "terminal",
+      "group": "Level 4 · Administering and diagnosing",
+      "title": "Services, disk space and logs",
+      "task": "Use read-only snapshots to determine when a service stopped and whether a full volume is a plausible cause. Separate observed events from hypotheses.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [
+          "systemctl",
+          "journalctl",
+          "lsblk",
+          "findmnt"
+        ],
+        "M": [
+          "launchctl",
+          "log show",
+          "diskutil",
+          "sw_vers"
+        ],
+        "C": [
+          "wevtutil",
+          "sc.exe",
+          "systeminfo"
+        ],
+        "P": [
+          "Get-Service",
+          "Get-WinEvent",
+          "Get-Volume",
+          "Get-Date",
+          "Get-TimeZone"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "19",
+      "track": "terminal",
+      "group": "Level 4 · Administering and diagnosing",
+      "title": "Local network and name resolution",
+      "task": "Interpret a fictional workstation's saved configuration, route table and canned DNS answers. Distinguish addressing, gateway, resolver and application errors. No live probes.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [
+          "ip address",
+          "ip route"
+        ],
+        "M": [
+          "ifconfig",
+          "networksetup",
+          "scutil"
+        ],
+        "C": [
+          "ipconfig",
+          "route"
+        ],
+        "P": [
+          "Get-NetIPConfiguration",
+          "Get-NetAdapter",
+          "Get-NetRoute",
+          "Get-DnsClientServerAddress",
+          "Resolve-DnsName"
+        ],
+        "X": [
+          "ping",
+          "nslookup",
+          "dig"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "20",
+      "track": "terminal",
+      "group": "Level 4 · Administering and diagnosing",
+      "title": "HTTP, certificates and integrity",
+      "task": "Read bundled request and response pairs, distinguish status, headers and body, interpret a supplied certificate and verify a downloaded fixture against a trusted manifest. Show why a hash alone cannot prove authorship.",
+      "commands": {
+        "U": [
+          "cksum"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [
+          "sha256sum"
+        ],
+        "M": [
+          "shasum"
+        ],
+        "C": [],
+        "P": [
+          "Get-FileHash",
+          "Get-AuthenticodeSignature",
+          "Invoke-WebRequest",
+          "Invoke-RestMethod"
+        ],
+        "X": [
+          "curl",
+          "openssl x509"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "21",
+      "track": "terminal",
+      "group": "Level 5 · Automating reliably",
+      "title": "Write a small Bash or zsh script",
+      "task": "Build a bounded virtual script that summarizes several local reports. Cover arguments, arrays, conditions, loops, functions, cleanup, quoting, pipeline failure and shell differences.",
+      "commands": {
+        "U": [
+          "read",
+          "printf",
+          "test",
+          "return",
+          "exit",
+          "shift",
+          "getopts",
+          "trap",
+          "wait"
+        ],
+        "B": [
+          "mapfile",
+          "declare"
+        ],
+        "Z": [
+          "typeset"
+        ],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "22",
+      "track": "terminal",
+      "group": "Level 5 · Automating reliably",
+      "title": "Write a PowerShell script",
+      "task": "Build a parameterized report with typed parameters, validation, splatting, pipeline input, try/catch/finally, terminating errors and a preview for changes.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [
+          "Get-Help",
+          "Test-Path",
+          "Join-Path",
+          "Write-Verbose",
+          "Write-Error",
+          "Get-Error",
+          "Export-Csv",
+          "Import-Csv"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "23",
+      "track": "terminal",
+      "group": "Level 5 · Automating reliably",
+      "title": "Read and maintain Windows batch",
+      "task": "Repair a supplied batch report using paths with spaces. Contrast interactive and batch variables, expansion timing and errorlevel checks.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "set",
+          "setlocal",
+          "endlocal",
+          "if",
+          "for",
+          "call",
+          "goto",
+          "shift",
+          "choice",
+          "exit",
+          "pushd",
+          "popd"
+        ],
+        "P": [],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "24",
+      "track": "terminal",
+      "group": "Level 5 · Automating reliably",
+      "title": "Manage dependencies and reproduce a result",
+      "task": "Compare two local dependency inventories and lockfiles, explain a version mismatch and reproduce an expected result in the simulator. Keep package installation virtual.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [
+          "apt list",
+          "apt show",
+          "dpkg-query",
+          "dnf list",
+          "rpm"
+        ],
+        "M": [
+          "pkgutil"
+        ],
+        "C": [],
+        "P": [
+          "Get-Module",
+          "Get-InstalledModule"
+        ],
+        "X": [
+          "brew info",
+          "winget list",
+          "python -m venv",
+          "python -m pip list",
+          "npm ls",
+          "npm ci"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "25",
+      "track": "terminal",
+      "group": "Level 5 · Automating reliably",
+      "title": "Work with Git",
+      "task": "Use a fictional repository and remote. Identify the change that broke a report, reconcile a conflict, recover work and explain the graph before and after. No external writes.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [],
+        "X": [
+          "git init",
+          "git status",
+          "git diff",
+          "git add",
+          "git commit",
+          "git log",
+          "git show",
+          "git branch",
+          "git switch",
+          "git restore",
+          "git stash",
+          "git merge",
+          "git rebase",
+          "git revert",
+          "git fetch",
+          "git pull",
+          "git push"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "26",
+      "track": "terminal",
+      "group": "Level 6 · Solving a new problem",
+      "title": "Analyze a containerized application",
+      "task": "Use a sanitized local Compose project to explain startup order, volume state and an application failure. Show the difference between image and container.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [],
+        "X": [
+          "docker ps",
+          "docker images",
+          "docker logs",
+          "docker stats",
+          "docker inspect",
+          "docker compose config",
+          "docker compose ps",
+          "docker compose logs",
+          "docker compose up",
+          "docker compose down"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "27",
+      "track": "terminal",
+      "group": "Level 6 · Solving a new problem",
+      "title": "Read difficult data",
+      "task": "Diagnose an encoding or line-ending mismatch. Preserve the original, normalize a copy and prove which bytes changed. Account for BOMs, Unicode, time zones and locales.",
+      "commands": {
+        "U": [
+          "iconv",
+          "od",
+          "file",
+          "strings",
+          "locale",
+          "date"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [
+          "chcp"
+        ],
+        "P": [
+          "Format-Hex",
+          "Get-Content",
+          "Set-Content",
+          "Get-Culture",
+          "Get-Date"
+        ],
+        "X": [
+          "xxd"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "28",
+      "track": "terminal",
+      "group": "Level 6 · Solving a new problem",
+      "title": "Build a timeline",
+      "task": "Correlate supplied application events across UTC and a fixed UTC offset. Deduplicate retry records, keep the source references and report missing evidence.",
+      "commands": {
+        "U": [],
+        "B": [],
+        "Z": [],
+        "L": [
+          "journalctl"
+        ],
+        "M": [
+          "log show"
+        ],
+        "C": [],
+        "P": [
+          "Get-WinEvent",
+          "Group-Object",
+          "Sort-Object",
+          "Export-Csv"
+        ],
+        "X": [
+          "jq"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "29",
+      "track": "terminal",
+      "group": "Level 6 · Solving a new problem",
+      "title": "Process a large volume of data",
+      "task": "Compare streaming and buffering using deterministic event counts. Handle filenames safely and limit concurrency. Never present simulated costs as real benchmark timings.",
+      "commands": {
+        "U": [
+          "time",
+          "split",
+          "sort",
+          "xargs",
+          "awk",
+          "tee"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [
+          "Measure-Command",
+          "ForEach-Object",
+          "Measure-Object",
+          "Get-Content"
+        ],
+        "X": []
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "30",
+      "track": "terminal",
+      "group": "Level 6 · Solving a new problem",
+      "title": "Deliver and defend a diagnosis",
+      "task": "Resolve a new incident from a mixed evidence bundle. Hand over a reproducible summary, uncertainty, proposed fix and verification. Redo one key step on a second platform.",
+      "commands": {
+        "U": [
+          "diff",
+          "grep",
+          "sort",
+          "uniq"
+        ],
+        "B": [],
+        "Z": [],
+        "L": [],
+        "M": [],
+        "C": [],
+        "P": [
+          "Compare-Object",
+          "Get-FileHash",
+          "Import-Csv",
+          "Group-Object"
+        ],
+        "X": [
+          "git diff",
+          "jq"
+        ]
+      },
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K01",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Edit the command line fast",
+      "task": "Recall and rerun a command from history, jump to the line start or end, delete words and the line tail, complete names with Tab, end input with EOF, paste safely and tell copy apart from interrupt. Search the scrollback and move between terminal tabs.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K02",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Edit text by word",
+      "task": "Move, select and delete one word at a time in any text field, including the hyphen and punctuation edge cases, then replace a word and verify the result.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K03",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Code editor: find your way",
+      "task": "Use the Command Palette, Quick Open, Go to Symbol and Go to Line, search across files, toggle the side bar and the integrated terminal, split the editor and switch between open editors without the mouse.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K04",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Code editor: multi-cursor and line edits",
+      "task": "Change several occurrences at once with multi-cursor, add cursors above and below, move, copy and delete whole lines, toggle comments, format the document and grow or shrink the selection by syntax.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K05",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Code editor: navigate and refactor code",
+      "task": "Jump to a definition, peek at it without leaving the file, rename a symbol everywhere it is used and apply a quick fix.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K06",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Browser developer tools",
+      "task": "Open DevTools, pick an element to inspect, open the Console, run a command from the DevTools command menu, toggle the device toolbar, hard-reload a page and reopen a closed tab.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K07",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Survive vim",
+      "task": "Switch between Normal and Insert mode, save, quit, quit without saving and save-and-quit (the git commit editor), undo, search, delete, copy and paste a line.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K08",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Work in tmux",
+      "task": "Use the prefix key, create and switch windows, split panes and move between them, detach and reattach a session, and scroll back in copy mode.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K09",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Arrange windows and desktops",
+      "task": "Snap two windows side by side, open the window overview, switch virtual desktop, cycle the windows of one app and open the launcher to start an app by name.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "K10",
+      "track": "keyboard",
+      "group": "Keyboard",
+      "title": "Do everything with the keyboard",
+      "task": "Move focus and activate controls without a pointing device, open the menu bar and the context menu from the keyboard and reveal hidden files in the file manager.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "G01",
+      "track": "trackpad",
+      "group": "Trackpad and mouse",
+      "title": "See and pick windows",
+      "task": "Reveal every open window, show only the current app's windows, show the desktop and bring back a window that went off-screen. Compare gestures by platform, finger count and direction, with the keyboard route as a fallback.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "G02",
+      "track": "trackpad",
+      "group": "Trackpad and mouse",
+      "title": "Workspaces, app switching and panels",
+      "task": "Change workspace and come back, switch apps or desktops with a horizontal swipe and open the notification centre or widgets. Compare gestures by platform and use the keyboard route where no gesture exists.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P01",
+      "track": "python",
+      "group": "Python",
+      "title": "Values, names and types",
+      "task": "Predict and inspect what a name holds: numbers, text, booleans, None; see how assignment rebinds a name.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P02",
+      "track": "python",
+      "group": "Python",
+      "title": "Text and f-strings",
+      "task": "Slice, join, split and format text; read an index; build a message with an f-string.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P03",
+      "track": "python",
+      "group": "Python",
+      "title": "Lists and loops",
+      "task": "Build a list, loop over it, watch the loop variable step by step, append and index safely.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P04",
+      "track": "python",
+      "group": "Python",
+      "title": "Decisions",
+      "task": "Write if / elif / else and boolean tests; predict which branch runs; spot == versus is and truthiness.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P05",
+      "track": "python",
+      "group": "Python",
+      "title": "Functions",
+      "task": "Define a function, pass arguments, return a value; watch the call stack grow and shrink.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P06",
+      "track": "python",
+      "group": "Python",
+      "title": "Dictionaries",
+      "task": "Store and look up by key, count with a dict, loop over items, handle a missing key.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P07",
+      "track": "python",
+      "group": "Python",
+      "title": "Comprehensions and slicing",
+      "task": "Filter and transform a list in one line; read start:stop:step; sort with a key.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "P08",
+      "track": "python",
+      "group": "Python",
+      "title": "Read a traceback and fix it",
+      "task": "Read the last line of a traceback, find the failing line, fix NameError, TypeError, IndexError and KeyError.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q01",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Select columns",
+      "task": "Read a table, select the columns you need, rename one with AS.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q02",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Filter rows",
+      "task": "Keep the rows you want with WHERE, AND, OR, IN, BETWEEN and LIKE.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q03",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Sort and limit",
+      "task": "Order rows with ORDER BY, break ties, keep the top rows with LIMIT.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q04",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Count and group",
+      "task": "Count, sum and average with aggregates; group rows with GROUP BY; filter groups with HAVING.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q05",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Join tables",
+      "task": "Match rows across tables with INNER JOIN and LEFT JOIN; see which rows pair and which are left alone.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q06",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Missing values",
+      "task": "See how NULL behaves: IS NULL, COUNT(*) versus COUNT(col), COALESCE.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q07",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Change data safely",
+      "task": "INSERT, UPDATE and DELETE with a WHERE clause; preview the rows first; use a transaction to roll back.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "Q08",
+      "track": "sql",
+      "group": "SQL",
+      "title": "Subqueries and CTEs",
+      "task": "Build a query in steps with WITH; filter with a subquery; read the intermediate results.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I01",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Read a rack",
+      "task": "Identify the equipment at U07, state its full height and distinguish the server from its hosted VMs.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I02",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Cabling and power",
+      "task": "Follow a supplied front-to-rear port mapping and distinguish the patch panel, switch and power path. Flag a missing label without guessing its destination.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I03",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Physical and logical network",
+      "task": "Relate a supplied switch port, virtual switch, port group and guest adapter. Explain what remains unknown about application reachability.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I04",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "ESXi and vCenter",
+      "task": "Compare a single host's inventory with the central inventory. Locate a guest, its current host and its datastore. Explain why the management appliance is not the hypervisor.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I05",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Windows Server",
+      "task": "In a versioned Server Manager exercise, select the correct server, identify its roles and associate a supplied event with that machine and time.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I06",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Active Directory",
+      "task": "Navigate a fictional domain, organizational units, users, groups and computers. Distinguish OU placement, group membership, domain controller and effective access.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I07",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "DNS, DHCP and policies",
+      "task": "In supplied read-only views distinguish name resolution, address assignment and policy scope. Explain what evidence would be needed to show that a policy applied.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I08",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Linux Server",
+      "task": "Open WEB-01's simulated terminal, read a service summary, supplied journal entries and disk information. Separate current status from service history.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I09",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Storage, shares and permissions",
+      "task": "Follow FILE-01 from a virtual disk to a datastore and a share. Interpret a provided permissions summary and state the limits of the sample.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I10",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Backup and restore",
+      "task": "Compare a VM snapshot, a successful backup job and a documented restore test. Identify the service, date, scope and outcome of each record.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I11",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Dependencies and continuity",
+      "task": "Trace a document service to its guest, host, storage and logical dependencies. Compare two dated inventories and explain why placement may change.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "I12",
+      "track": "infra",
+      "group": "Infrastructure",
+      "title": "Audit handover",
+      "task": "Answer a scoped question with cited evidence, confidence, a limitation and a next action. Repeat on changed data and present a concise oral handover.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S01",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Understand the SOC",
+      "task": "Trace one record from a fictional source through a received copy to an alert and a case. Explain what the alert establishes and what remains unknown.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S02",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Triage an alert queue",
+      "task": "Prioritize three cases using the provided impact, scope and review policy. Defend the first choice with two facts.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S03",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Read the logs",
+      "task": "Compare synthetic Windows, Linux and application records. Identify what happened, where, when and with what recorded result. Preserve the source record.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S04",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Use a SIEM",
+      "task": "Filter the local event table, group by asset and count distinct source events. Explain how changing the time window alters the conclusion.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S05",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Examine identities",
+      "task": "Compare a supplied identity change, group membership record and approved request. Explain which permission or action has actually been evidenced.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S06",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Understand an endpoint alert",
+      "task": "Compare an endpoint summary, an asset inventory and a software deployment record. Decide whether the affected device and time match the stated change.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S07",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Interpret network traces",
+      "task": "Read supplied DNS, gateway and application summaries. Distinguish a resolved name, a recorded connection and a completed application request.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S08",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Handle an email report",
+      "task": "Inspect a fictional, inert message and a mail-system verdict. Distinguish delivery, opening and a reported action. State what further evidence would help.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S09",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Rebuild a timeline",
+      "task": "Normalize offsets, distinguish event and receipt times, preserve duplicates and order facts from multiple sources. Flag uncertain ordering.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S10",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Assess scope and impact",
+      "task": "Connect a case to the existing rack and business-service map. Distinguish confirmed effects, plausible dependencies and unknown scope.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S11",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Decide and escalate",
+      "task": "Apply an explicit fictional playbook. Choose closure, further review or escalation, designate an owner and state the next observation needed.",
+      "skillIds": [],
+      "scenarioIds": []
+    },
+    {
+      "id": "S12",
+      "track": "soc",
+      "group": "SOC",
+      "title": "Hand over to the next shift",
+      "task": "Hand an unseen case to the next shift. Summarize supported facts, confidence, contrary evidence, impact, missing data and next action. Update after a new record arrives.",
+      "skillIds": [],
+      "scenarioIds": []
+    }
+  ]
+}

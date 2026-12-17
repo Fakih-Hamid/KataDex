@@ -1,0 +1,4071 @@
+{
+  "track": "terminal",
+  "skills": [
+    {
+      "id": "terminal.perms.whoami",
+      "track": "terminal",
+      "moduleIds": [
+        "16"
+      ],
+      "title": "Who am I logged in as?",
+      "formalTerm": "Current user and groups",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which user am i",
+          "show my user name and groups",
+          "am i in the sudo group",
+          "whoami",
+          "what groups do i belong to"
+        ],
+        "fr": [
+          "quel utilisateur suis-je",
+          "mes groupes",
+          "afficher mon identifiant"
+        ],
+        "syntax": [
+          "whoami",
+          "id",
+          "groups",
+          "whoami /groups"
+        ],
+        "aliases": [
+          "id"
+        ]
+      },
+      "disambiguation": "your account identity, not the current folder",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "id",
+          "effect": "Prints your user ID and name, primary group and every supplementary group (sudo, docker…); whoami prints only the name.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, id invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/id-invocation.html",
+              "claim": "id prints information about the given user, or the process running it: user ID, group ID and supplementary groups."
+            },
+            {
+              "title": "GNU Coreutils manual, whoami invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/whoami-invocation.html",
+              "claim": "whoami prints the user name associated with the current effective user ID; it is equivalent to id -un."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "id",
+              "meaning": "user, group and group memberships"
+            },
+            {
+              "token": "whoami",
+              "meaning": "effective user name only (same as id -un)"
+            }
+          ],
+          "why": {
+            "idea": "Access decisions use your user and your groups; id shows both.",
+            "mistake": "Adding yourself to a group and expecting id to show it at once: group membership is read at login."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-whoami-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "id",
+          "effect": "Prints uid, gid and groups; admin users belong to the admin group.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, id",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/id.html",
+              "claim": "id writes the user and group IDs and names of the invoking process; -u outputs only the effective user ID."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "id",
+              "meaning": "identity and groups"
+            }
+          ],
+          "why": {
+            "idea": "Same tool on macOS.",
+            "mistake": "Assuming you are root because you are an administrator: admin users still need sudo."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-whoami-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "whoami /groups",
+          "effect": "Runs the Windows whoami tool: the groups of this session and their attributes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, whoami",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/whoami",
+              "claim": "whoami displays user, group and privileges information for the current user; /user adds the SID, /groups lists the groups, /priv the security privileges, /all everything."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "whoami",
+              "meaning": "current domain\\user"
+            },
+            {
+              "token": "/groups",
+              "meaning": "group memberships"
+            },
+            {
+              "token": "/priv",
+              "meaning": "privileges"
+            }
+          ],
+          "why": {
+            "idea": "An administrator account in a normal window still runs with limited rights.",
+            "mistake": "Assuming an admin account means an admin session."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-whoami-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "whoami /groups",
+          "effect": "Displays the groups of the current user for this session.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, whoami",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/whoami",
+              "claim": "whoami displays user, group and privileges information for the current user; /user adds the SID, /groups lists the groups, /priv the security privileges, /all everything."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "whoami",
+              "meaning": "current user"
+            },
+            {
+              "token": "/groups",
+              "meaning": "groups"
+            },
+            {
+              "token": "/all",
+              "meaning": "everything including SID"
+            }
+          ],
+          "why": {
+            "idea": "Same executable from cmd.exe or PowerShell.",
+            "mistake": "Assuming an admin account means an admin session."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-whoami-c"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-whoami-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-whoami-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-whoami-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-whoami-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.perms.sudo",
+        "terminal.perms.view"
+      ]
+    },
+    {
+      "id": "terminal.perms.sudo",
+      "track": "terminal",
+      "moduleIds": [
+        "16"
+      ],
+      "title": "Run one command as administrator",
+      "formalTerm": "Privilege elevation (sudo / Run as administrator)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "run a command as root",
+          "permission denied how to run as admin",
+          "use sudo",
+          "run as administrator from the terminal",
+          "elevated prompt"
+        ],
+        "fr": [
+          "exécuter en tant qu'administrateur",
+          "lancer une commande en root",
+          "utiliser sudo"
+        ],
+        "syntax": [
+          "sudo",
+          "sudo -i",
+          "Start-Process -Verb RunAs",
+          "runas"
+        ],
+        "aliases": [
+          "su",
+          "runas"
+        ]
+      },
+      "disambiguation": "one elevated command; to repeat the last one see sudo !!",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo systemctl restart nginx",
+          "effect": "Runs that single command as root after asking for your own password, if the sudoers policy allows you.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "sudo project, sudo(8) manual",
+              "url": "https://www.sudo.ws/docs/man/sudo.man/",
+              "claim": "sudo allows a permitted user to execute a command as the superuser or another user, as specified by the security policy (by default sudoers, configured in /etc/sudoers); the policy may require the user to authenticate with a password."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "sudo",
+              "meaning": "run as the superuser per /etc/sudoers"
+            },
+            {
+              "token": "systemctl restart nginx",
+              "meaning": "the command needing privileges"
+            }
+          ],
+          "why": {
+            "idea": "Elevate only the command that needs it, and read it before pressing Enter.",
+            "mistake": "sudo cd /root fails: cd is a shell builtin, and sudo runs programs. Use sudo -i for a root shell, sparingly."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-sudo-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo nano /etc/hosts",
+          "effect": "Opens the system hosts file in an editor as root after asking for your account password (administrator accounts only).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "sudo project, sudo(8) manual",
+              "url": "https://www.sudo.ws/docs/man/sudo.man/",
+              "claim": "sudo allows a permitted user to execute a command as the superuser or another user, as specified by the security policy (by default sudoers, configured in /etc/sudoers); the policy may require the user to authenticate with a password."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "sudo",
+              "meaning": "run as root"
+            },
+            {
+              "token": "nano /etc/hosts",
+              "meaning": "edit a system file"
+            }
+          ],
+          "why": {
+            "idea": "Same sudo as Linux.",
+            "mistake": "Typing sudo before every command out of habit: files created as root in your home folder cause permission errors later."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-sudo-f"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Start-Process pwsh -Verb RunAs",
+          "effect": "Opens a new elevated PowerShell after the UAC prompt; on Windows 11 24H2 or later, sudo can be enabled in Settings.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Start-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/start-process",
+              "claim": "Start-Process starts one or more processes; Start-Process -FilePath \"powershell\" -Verb RunAs starts PowerShell with the Run as administrator option."
+            },
+            {
+              "title": "Microsoft Learn, Sudo for Windows",
+              "url": "https://learn.microsoft.com/windows/advanced-settings/sudo/",
+              "claim": "Sudo for Windows runs elevated commands from an unelevated console; it is available in Windows 11 version 24H2 or higher and is enabled in Settings > System > Advanced; the default configuration runs the command in a new window."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Start-Process",
+              "meaning": "start a program"
+            },
+            {
+              "token": "-Verb RunAs",
+              "meaning": "Run as administrator (UAC)"
+            },
+            {
+              "token": "sudo",
+              "meaning": "optional Windows 11 24H2+ command"
+            }
+          ],
+          "why": {
+            "idea": "Windows elevates whole processes: you work in an administrator window.",
+            "mistake": "Expecting sudo to exist on every Windows machine: it must be on a recent build and enabled."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-sudo-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "runas /user:Administrator \"cmd\"",
+          "effect": "Starts cmd as the Administrator account (password required); usually you right-click Terminal and choose Run as administrator.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, runas",
+              "url": "https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771525(v=ws.11)",
+              "claim": "runas allows a user to run specific tools and programs with different permissions than the current logon provides: runas /user:<UserAccountName> \"<program>\"."
+            },
+            {
+              "title": "Microsoft Learn, Sudo for Windows",
+              "url": "https://learn.microsoft.com/windows/advanced-settings/sudo/",
+              "claim": "Sudo for Windows runs elevated commands from an unelevated console; it is available in Windows 11 version 24H2 or higher and is enabled in Settings > System > Advanced; the default configuration runs the command in a new window."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "runas",
+              "meaning": "run with another account"
+            },
+            {
+              "token": "/user:",
+              "meaning": "account name"
+            },
+            {
+              "token": "\"cmd\"",
+              "meaning": "program to start"
+            }
+          ],
+          "why": {
+            "idea": "Elevation is per window.",
+            "mistake": "Running admin tools in a normal window and blaming the tool for \"Access is denied\"."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-sudo-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-sudo-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-sudo-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-sudo-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-sudo-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-sudo-e",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-sudo-em",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.history.sudo-again",
+        "terminal.perms.whoami"
+      ]
+    },
+    {
+      "id": "terminal.perms.view",
+      "track": "terminal",
+      "moduleIds": [
+        "16"
+      ],
+      "title": "Read who may access a file",
+      "formalTerm": "Permission string / ACL",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "check file permissions",
+          "what does rwxr-xr-x mean",
+          "who can read this file",
+          "show the acl of a folder",
+          "read the ls -l permissions"
+        ],
+        "fr": [
+          "voir les permissions d'un fichier",
+          "que signifie rwxr-xr-x",
+          "qui peut lire ce fichier"
+        ],
+        "syntax": [
+          "ls -l",
+          "stat",
+          "Get-Acl",
+          "icacls"
+        ],
+        "aliases": [
+          "rwx"
+        ]
+      },
+      "disambiguation": "read permissions; changing them is chmod or icacls",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ls -l deploy.sh",
+          "effect": "Shows e.g. -rwxr-x--- 1 user dev …: type, then rwx for owner, group and others, then owner and group names.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, What information is listed (ls -l)",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/What-information-is-listed.html",
+              "claim": "ls -l prints the file type, file mode bits, number of hard links, owner, group, size and timestamp; the type character is - for a regular file, d for a directory and l for a symbolic link."
+            },
+            {
+              "title": "GNU Coreutils manual, Structure of File Mode Bits",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/Mode-Structure.html",
+              "claim": "There are read, write and execute permissions for three categories: the file's owner, other users in the file's group, and everyone else; for directories, read lists, write creates and removes files, execute accesses files."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-",
+              "meaning": "type: - file, d directory, l link"
+            },
+            {
+              "token": "rwx",
+              "meaning": "owner can read, write, execute"
+            },
+            {
+              "token": "r-x",
+              "meaning": "group can read and execute"
+            },
+            {
+              "token": "---",
+              "meaning": "others: nothing"
+            }
+          ],
+          "why": {
+            "idea": "Three triplets: owner, group, everyone else; on folders x means \"may enter\".",
+            "mistake": "Reading the triplets in the wrong order: owner first, others last."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-view-b"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ls -l deploy.sh",
+          "effect": "Same permission string; on macOS a trailing @ marks extended attributes and + an access control list (see man ls).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, ls(1) (BSD ls, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1",
+              "claim": "In the long format, if the file is a symbolic link the pathname of the linked-to file is preceded by \"->\"."
+            },
+            {
+              "title": "GNU Coreutils manual, Structure of File Mode Bits",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/Mode-Structure.html",
+              "claim": "There are read, write and execute permissions for three categories: the file's owner, other users in the file's group, and everyone else; for directories, read lists, write creates and removes files, execute accesses files."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rwxr-x---",
+              "meaning": "owner / group / others"
+            },
+            {
+              "token": "@ / +",
+              "meaning": "extended attributes / ACL present"
+            }
+          ],
+          "why": {
+            "idea": "Same model as Linux, plus macOS ACLs.",
+            "mistake": "Ignoring the + sign: an ACL may grant more than the triplets show."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-view-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Acl .\\Reports | Format-List",
+          "effect": "Shows the owner and the access rules (who is allowed or denied which rights) of the folder.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Acl",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl",
+              "claim": "Get-Acl (Windows only) gets the security descriptor of a file or resource, which contains the access control lists that specify user and group permissions."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Acl",
+              "meaning": "security descriptor of the item"
+            },
+            {
+              "token": "Format-List",
+              "meaning": "show Owner and Access in full"
+            }
+          ],
+          "why": {
+            "idea": "Windows uses ACLs: lists of allow/deny entries per user or group, often inherited from the parent.",
+            "mistake": "Reading only the owner: access comes from the entries, including inherited ones."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-view-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "icacls Reports",
+          "effect": "Lists each user or group with its rights, e.g. BUILTIN\\Users:(OI)(CI)(RX) — read and execute, inherited by files and subfolders.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, icacls",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/icacls",
+              "claim": "icacls displays or modifies discretionary access control lists on files; /grant[:r] <sid>:<perm> grants rights (:r replaces explicit permissions); simple rights are N, F, M, RX, R, W, D; (OI)(CI) make an entry inherit to files and folders and (I) marks an entry inherited from the parent; /t recurses; /setowner changes the owner; /reset restores inherited ACLs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "icacls",
+              "meaning": "show or change ACLs"
+            },
+            {
+              "token": "(RX)",
+              "meaning": "read and execute"
+            },
+            {
+              "token": "(F) / (M)",
+              "meaning": "full / modify"
+            },
+            {
+              "token": "(OI)(CI)",
+              "meaning": "applies to files and subfolders"
+            }
+          ],
+          "why": {
+            "idea": "Letters in parentheses are rights and inheritance flags.",
+            "mistake": "Overlooking (I) entries: they are inherited from the parent folder and change when the parent changes."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-view-c"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-view-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-view-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-view-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.perms.chmod",
+        "terminal.find.links"
+      ]
+    },
+    {
+      "id": "terminal.perms.chmod",
+      "track": "terminal",
+      "moduleIds": [
+        "16",
+        "21"
+      ],
+      "title": "Change permissions safely",
+      "formalTerm": "chmod / icacls",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "make a script executable",
+          "change file permissions",
+          "chmod 755 vs 777",
+          "permission denied when running my script",
+          "give the group write access"
+        ],
+        "fr": [
+          "changer les permissions",
+          "rendre un script exécutable",
+          "chmod 755 ou 777"
+        ],
+        "syntax": [
+          "chmod",
+          "chmod +x",
+          "chmod u+x",
+          "chmod 644",
+          "chmod 755",
+          "icacls /grant"
+        ],
+        "aliases": [
+          "chmod"
+        ]
+      },
+      "disambiguation": "change permissions; changing the owner is chown",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "chmod u+x deploy.sh",
+          "effect": "Adds execute permission for the owner only; chmod 755 dir or 644 file set the usual octal modes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, Symbolic Modes",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/Symbolic-Modes.html",
+              "claim": "Symbolic modes have the format [ugoa...][-+=]perms..., where perms are letters from rwxXst; for example u+x adds execute for the owner."
+            },
+            {
+              "title": "GNU Coreutils manual, Numeric Modes",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/Numeric-Modes.html",
+              "claim": "Each class is one octal digit: read 4, write 2, execute 1; the digits are owner, group, other, so 664 corresponds to ug=rw,o=r."
+            },
+            {
+              "title": "GNU Coreutils manual, chmod invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html",
+              "claim": "chmod changes the access permissions of the named files; -R changes directories and their contents recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "u+x",
+              "meaning": "owner (u) gains (+) execute (x)"
+            },
+            {
+              "token": "755",
+              "meaning": "rwx for owner, r-x for group and others"
+            },
+            {
+              "token": "644",
+              "meaning": "rw- for owner, r-- for the rest"
+            },
+            {
+              "token": "-R",
+              "meaning": "recursive (careful)"
+            }
+          ],
+          "why": {
+            "idea": "Grant the minimum: read 4, write 2, execute 1, per owner, group, others.",
+            "mistake": "chmod 777 to \"fix\" an error: everyone on the system can now modify the file. Find who needs what instead."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chmod-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "chmod u+x deploy.sh",
+          "effect": "Same symbolic and octal modes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, chmod",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html",
+              "claim": "chmod changes file mode bits using symbolic (u+x) or octal (644) modes; -R recurses."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "u+x",
+              "meaning": "owner execute"
+            },
+            {
+              "token": "644 / 755",
+              "meaning": "common octal modes"
+            }
+          ],
+          "why": {
+            "idea": "POSIX chmod.",
+            "mistake": "chmod -R 777 on a project to silence errors."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chmod-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "icacls .\\Reports /grant 'Users:(OI)(CI)RX'",
+          "effect": "Adds read-and-execute for the Users group to the folder and everything inside it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, icacls",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/icacls",
+              "claim": "icacls displays or modifies discretionary access control lists on files; /grant[:r] <sid>:<perm> grants rights (:r replaces explicit permissions); simple rights are N, F, M, RX, R, W, D; (OI)(CI) make an entry inherit to files and folders and (I) marks an entry inherited from the parent; /t recurses; /setowner changes the owner; /reset restores inherited ACLs."
+            },
+            {
+              "title": "Microsoft Learn, Set-Acl",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.security/set-acl",
+              "claim": "Set-Acl changes the security descriptor of an item to match the values in a security descriptor you supply, often obtained with Get-Acl and modified."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "icacls",
+              "meaning": "modify ACLs"
+            },
+            {
+              "token": "/grant",
+              "meaning": "add an allow entry"
+            },
+            {
+              "token": "Users:",
+              "meaning": "group"
+            },
+            {
+              "token": "(OI)(CI)RX",
+              "meaning": "inherit to files and folders, read and execute"
+            }
+          ],
+          "why": {
+            "idea": "Windows has no execute bit for scripts; script execution is governed by execution policy, file access by ACLs.",
+            "mistake": "Granting Everyone:F (full control) to \"make it work\": the Windows equivalent of 777."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chmod-f"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "icacls Reports /grant Users:(OI)(CI)RX",
+          "effect": "Grants read and execute to Users on the folder and its contents.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, icacls",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/icacls",
+              "claim": "icacls displays or modifies discretionary access control lists on files; /grant[:r] <sid>:<perm> grants rights (:r replaces explicit permissions); simple rights are N, F, M, RX, R, W, D; (OI)(CI) make an entry inherit to files and folders and (I) marks an entry inherited from the parent; /t recurses; /setowner changes the owner; /reset restores inherited ACLs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/grant",
+              "meaning": "add rights"
+            },
+            {
+              "token": "(OI)(CI)",
+              "meaning": "inherit"
+            },
+            {
+              "token": "RX",
+              "meaning": "read and execute"
+            }
+          ],
+          "why": {
+            "idea": "Same tool as in PowerShell, without the quoting needs.",
+            "mistake": "Using /grant:r unintentionally: it replaces the explicit rights instead of adding."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chmod-f"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chmod-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chmod-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chmod-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chmod-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chmod-e",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.perms.view",
+        "terminal.perms.chown",
+        "terminal.script.run"
+      ]
+    },
+    {
+      "id": "terminal.perms.chown",
+      "track": "terminal",
+      "moduleIds": [
+        "16"
+      ],
+      "title": "Change the owner of a file",
+      "formalTerm": "chown",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "change file owner",
+          "give ownership of a folder to a user",
+          "chown user:group",
+          "take ownership of a file"
+        ],
+        "fr": [
+          "changer le propriétaire",
+          "chown utilisateur groupe"
+        ],
+        "syntax": [
+          "chown",
+          "chown -R",
+          "icacls /setowner",
+          "takeown"
+        ],
+        "aliases": [
+          "chgrp"
+        ]
+      },
+      "disambiguation": "who owns the file; what they may do is chmod",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo chown -R user:www-data /srv/site",
+          "effect": "Makes user the owner and www-data the group of /srv/site and everything inside; changing owners needs root.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, chown invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/chown-invocation.html",
+              "claim": "chown changes the user and/or group ownership of files, written owner:group; -R changes directories and their contents recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "chown",
+              "meaning": "change owner and group"
+            },
+            {
+              "token": "user:www-data",
+              "meaning": "owner:group"
+            },
+            {
+              "token": "-R",
+              "meaning": "recursive"
+            }
+          ],
+          "why": {
+            "idea": "Ownership decides whose triplet applies.",
+            "mistake": "Running chown -R on the wrong path, such as / or a home folder: it is slow and hard to undo."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chown-e"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo chown -R user:staff ~/project",
+          "effect": "Same syntax on macOS; the default group for users is staff.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, chown",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chown.html",
+              "claim": "chown sets the user ID and optionally the group ID (owner[:group]) of files; -R recurses."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "user:staff",
+              "meaning": "owner:group"
+            },
+            {
+              "token": "-R",
+              "meaning": "recursive"
+            }
+          ],
+          "why": {
+            "idea": "POSIX chown.",
+            "mistake": "Using sudo for every file in your home folder, leaving root-owned files behind."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chown-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "icacls .\\Reports /setowner user /t",
+          "effect": "Sets user as owner of Reports and all its contents (needs administrator rights).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, icacls",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/icacls",
+              "claim": "icacls displays or modifies discretionary access control lists on files; /grant[:r] <sid>:<perm> grants rights (:r replaces explicit permissions); simple rights are N, F, M, RX, R, W, D; (OI)(CI) make an entry inherit to files and folders and (I) marks an entry inherited from the parent; /t recurses; /setowner changes the owner; /reset restores inherited ACLs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/setowner",
+              "meaning": "change the owner"
+            },
+            {
+              "token": "user",
+              "meaning": "new owner"
+            },
+            {
+              "token": "/t",
+              "meaning": "all files and subfolders"
+            }
+          ],
+          "why": {
+            "idea": "Owner is one field of the ACL; access still comes from the entries.",
+            "mistake": "Expecting a new owner to gain access automatically: grant the rights too."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chown-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "takeown /f Reports /r",
+          "effect": "Makes you (an administrator) the owner of Reports and its contents to recover access.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, takeown",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/takeown",
+              "claim": "takeown lets an administrator recover access to a file by making the administrator the owner; /f names the file, /r recurses."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "takeown",
+              "meaning": "take ownership"
+            },
+            {
+              "token": "/f",
+              "meaning": "file or folder"
+            },
+            {
+              "token": "/r",
+              "meaning": "recursive"
+            }
+          ],
+          "why": {
+            "idea": "takeown is the recovery tool; icacls /setowner assigns someone else.",
+            "mistake": "Running takeown /r on a large tree without need: ownership changes are hard to undo."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-chown-c"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chown-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chown-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chown-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-chown-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.perms.chmod",
+        "terminal.perms.view"
+      ]
+    },
+    {
+      "id": "terminal.perms.umask",
+      "track": "terminal",
+      "moduleIds": [
+        "16"
+      ],
+      "title": "Default permissions of new files",
+      "formalTerm": "umask",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "default permissions for new files",
+          "what is umask",
+          "why are new files not group writable",
+          "umask 022"
+        ],
+        "fr": [
+          "permissions par défaut",
+          "qu'est-ce que umask"
+        ],
+        "syntax": [
+          "umask",
+          "umask -S",
+          "umask 022"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "permissions given at creation, not on existing files",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "umask -S",
+          "effect": "Prints the current mask symbolically, e.g. u=rwx,g=rx,o=rx for 022: bits in the mask are removed from new files.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins (umask)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "umask sets the shell process's file creation mask; a mode beginning with a digit is octal; without a mode it prints the current mask; -S prints it in symbolic form."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "umask",
+              "meaning": "file creation mask of this shell"
+            },
+            {
+              "token": "-S",
+              "meaning": "symbolic display"
+            },
+            {
+              "token": "022",
+              "meaning": "remove write for group and others"
+            }
+          ],
+          "why": {
+            "idea": "The mask subtracts; it never adds permissions.",
+            "mistake": "Setting umask 000 to avoid permission problems: new files become writable by everyone."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-umask-b"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "umask -S",
+          "effect": "Same builtin in zsh; macOS uses 022 by default for users.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, umask",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/umask.html",
+              "claim": "umask sets the file mode creation mask of the current shell environment; -S writes it symbolically."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "umask",
+              "meaning": "creation mask"
+            },
+            {
+              "token": "-S",
+              "meaning": "symbolic"
+            }
+          ],
+          "why": {
+            "idea": "POSIX umask.",
+            "mistake": "Expecting umask to change existing files: it affects only new ones."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-umask-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Acl . | Format-List",
+          "effect": "Windows has no umask: new files inherit the ACL of their parent folder, so inspect the folder's inheritable entries.",
+          "unsupported": "Windows has no umask. New files inherit permissions from the parent folder's ACL; inspect it with Get-Acl or icacls.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Acl",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl",
+              "claim": "Get-Acl (Windows only) gets the security descriptor of a file or resource, which contains the access control lists that specify user and group permissions."
+            },
+            {
+              "title": "Microsoft Learn, icacls",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/icacls",
+              "claim": "icacls displays or modifies discretionary access control lists on files; /grant[:r] <sid>:<perm> grants rights (:r replaces explicit permissions); simple rights are N, F, M, RX, R, W, D; (OI)(CI) make an entry inherit to files and folders and (I) marks an entry inherited from the parent; /t recurses; /setowner changes the owner; /reset restores inherited ACLs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "inheritance",
+              "meaning": "(OI)(CI) entries on the parent apply to new items"
+            }
+          ],
+          "why": {
+            "idea": "On Windows, defaults come from the parent folder.",
+            "mistake": "Looking for a umask setting."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-umask-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "icacls .",
+          "effect": "No umask in cmd.exe; check the parent folder's inheritable ACL entries.",
+          "unsupported": "Windows has no umask. Inherited ACLs from the parent folder decide; inspect them with icacls.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, icacls",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/icacls",
+              "claim": "icacls displays or modifies discretionary access control lists on files; /grant[:r] <sid>:<perm> grants rights (:r replaces explicit permissions); simple rights are N, F, M, RX, R, W, D; (OI)(CI) make an entry inherit to files and folders and (I) marks an entry inherited from the parent; /t recurses; /setowner changes the owner; /reset restores inherited ACLs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "icacls .",
+              "meaning": "ACL of the current folder"
+            }
+          ],
+          "why": {
+            "idea": "Inheritance replaces umask.",
+            "mistake": "Looking for a umask setting."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-16-umask-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-umask-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-umask-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-16-umask-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.perms.chmod"
+      ]
+    },
+    {
+      "id": "terminal.proc.list",
+      "track": "terminal",
+      "moduleIds": [
+        "17"
+      ],
+      "title": "List running processes",
+      "formalTerm": "Process list",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "list running processes",
+          "is my program running",
+          "show all processes",
+          "find the pid of a program",
+          "ps aux",
+          "see running processes",
+          "what is running",
+          "list processes"
+        ],
+        "fr": [
+          "lister les processus",
+          "mon programme tourne-t-il",
+          "trouver le pid",
+          "voir les processus"
+        ],
+        "syntax": [
+          "ps aux",
+          "ps -ef",
+          "Get-Process",
+          "tasklist"
+        ],
+        "aliases": [
+          "gps",
+          "ps"
+        ]
+      },
+      "disambiguation": "a snapshot; for a live view see top",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ps aux | grep -i nginx",
+          "effect": "Lists every process with user, PID, %CPU, %MEM and command, filtered to nginx.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, ps(1)",
+              "url": "https://man7.org/linux/man-pages/man1/ps.1.html",
+              "claim": "To see every process using BSD syntax: ps ax or ps axu; -e selects all processes; -o format chooses columns; --sort [+|-]key sets the order."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ps aux",
+              "meaning": "all processes, user-oriented columns (BSD syntax)"
+            },
+            {
+              "token": "| grep -i nginx",
+              "meaning": "keep matching lines"
+            },
+            {
+              "token": "PID",
+              "meaning": "process ID used by kill"
+            }
+          ],
+          "why": {
+            "idea": "Every running program is a process with a PID, an owner and resource usage.",
+            "mistake": "Reading the grep line itself as a match: grep nginx also appears in the list; pgrep avoids that."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-list-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ps aux | grep -i nginx",
+          "effect": "BSD ps accepts the same aux letters.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, ps(1) (BSD ps, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=ps&sektion=1",
+              "claim": "-a shows other users' processes, -x includes processes without a controlling terminal, -u adds user, pid, %cpu, %mem, vsz, rss, state, start, time and command; -o selects keywords; -m sorts by memory and -r by CPU usage."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "a",
+              "meaning": "all users"
+            },
+            {
+              "token": "u",
+              "meaning": "user-oriented columns"
+            },
+            {
+              "token": "x",
+              "meaning": "include processes without a terminal"
+            }
+          ],
+          "why": {
+            "idea": "Same habit works on macOS.",
+            "mistake": "Using GNU-only options such as --sort on macOS."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-list-am"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Process -Name nginx",
+          "effect": "Returns the nginx processes as objects (Id, CPU, WS…); without -Name, every process.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-process",
+              "claim": "Get-Process gets the processes on the local computer, all of them without parameters or selected by name or ID; it returns Process objects whose default display shows NPM, PM, WS, CPU(s), Id and ProcessName."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Process",
+              "meaning": "processes (aliases gps, ps)"
+            },
+            {
+              "token": "-Name",
+              "meaning": "filter by name, wildcards allowed"
+            }
+          ],
+          "why": {
+            "idea": "Objects: no grep needed, filter by property.",
+            "mistake": "Adding .exe to the name: -Name takes the process name without extension."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-list-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "tasklist /fi \"imagename eq nginx.exe\"",
+          "effect": "Lists the nginx.exe processes with PID and memory use.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, tasklist",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/tasklist",
+              "claim": "tasklist displays the currently running processes; /fo {table | list | csv} sets the output format (table by default); /fi filters; /v shows verbose information."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "tasklist",
+              "meaning": "running processes"
+            },
+            {
+              "token": "/fi",
+              "meaning": "filter"
+            },
+            {
+              "token": "\"imagename eq …\"",
+              "meaning": "by executable name"
+            }
+          ],
+          "why": {
+            "idea": "tasklist /fo csv makes the output easy to process.",
+            "mistake": "Piping to find without quotes around the text."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-list-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-list-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-list-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-list-am",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-list-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-list-bm",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.top",
+        "terminal.proc.kill",
+        "terminal.proc.by-name"
+      ]
+    },
+    {
+      "id": "terminal.proc.top",
+      "track": "terminal",
+      "moduleIds": [
+        "17"
+      ],
+      "title": "See what is using CPU or memory right now",
+      "formalTerm": "Live process monitor",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "what is using my cpu",
+          "which process uses the most memory",
+          "live process monitor",
+          "task manager in the terminal",
+          "top command"
+        ],
+        "fr": [
+          "quel processus consomme le cpu",
+          "moniteur de processus",
+          "gestionnaire des tâches en terminal"
+        ],
+        "syntax": [
+          "top",
+          "htop",
+          "top -o cpu",
+          "Get-Process | Sort-Object CPU"
+        ],
+        "aliases": [
+          "htop"
+        ]
+      },
+      "disambiguation": "live view of the heaviest processes",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "top",
+          "effect": "Shows a live, refreshing view of load, memory and processes; press M to sort by memory, P by CPU, q to quit (htop is a friendlier alternative if installed).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, top(1)",
+              "url": "https://man7.org/linux/man-pages/man1/top.1.html",
+              "claim": "top provides a dynamic real-time view of the system summary and processes; M sorts by %MEM and P by %CPU; q quits."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "top",
+              "meaning": "real-time process view"
+            },
+            {
+              "token": "M / P",
+              "meaning": "sort by %MEM / %CPU"
+            },
+            {
+              "token": "q",
+              "meaning": "quit"
+            }
+          ],
+          "why": {
+            "idea": "Look at the load and the top consumers before guessing.",
+            "mistake": "Killing the first process in the list: it may be the monitoring tool or a normal burst."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-top-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "top -o cpu",
+          "effect": "Live process view sorted by CPU (macOS top: -o mem sorts by memory); q quits.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, top(1)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=top&sektion=1",
+              "claim": "top -o field sorts the process display on a column named in lower case, such as \"cpu\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "top",
+              "meaning": "live view"
+            },
+            {
+              "token": "-o cpu",
+              "meaning": "sort key"
+            },
+            {
+              "token": "q",
+              "meaning": "quit"
+            }
+          ],
+          "why": {
+            "idea": "macOS top has its own options; Activity Monitor is the GUI equivalent.",
+            "mistake": "Running top inside a script: it never ends; top -l 1 prints a single sample (see man top)."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-top-am"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10",
+          "effect": "Shows the ten processes with the most accumulated CPU time (a snapshot; rerun to refresh).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-process",
+              "claim": "Get-Process gets the processes on the local computer, all of them without parameters or selected by name or ID; it returns Process objects whose default display shows NPM, PM, WS, CPU(s), Id and ProcessName."
+            },
+            {
+              "title": "Microsoft Learn, Sort-Object",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/sort-object",
+              "claim": "Sort-Object sorts objects in ascending or descending (-Descending) order based on property values; -Unique eliminates duplicates; -Property accepts a scriptblock, for example { [int]$_ } to sort strings as integers."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Sort-Object CPU -Descending",
+              "meaning": "biggest CPU time first"
+            },
+            {
+              "token": "Select-Object -First 10",
+              "meaning": "top ten"
+            }
+          ],
+          "why": {
+            "idea": "CPU is total processor time since the process started, not the current percentage.",
+            "mistake": "Reading CPU as a live percentage."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-top-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "tasklist /v",
+          "effect": "cmd.exe has no live monitor; tasklist /v gives a verbose snapshot, and Task Manager (taskmgr) is the live view.",
+          "unsupported": "cmd.exe has no live top. Use a tasklist /v snapshot, PowerShell Get-Process | Sort-Object CPU -Descending, or Task Manager.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, tasklist",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/tasklist",
+              "claim": "tasklist displays the currently running processes; /fo {table | list | csv} sets the output format (table by default); /fi filters; /v shows verbose information."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/v",
+              "meaning": "verbose snapshot"
+            }
+          ],
+          "why": {
+            "idea": "Snapshots only in cmd.exe.",
+            "mistake": "Expecting tasklist to refresh."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-top-c"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-top-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-top-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-top-am",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-top-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-top-bm",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.list",
+        "terminal.sys.memory"
+      ]
+    },
+    {
+      "id": "terminal.proc.kill",
+      "track": "terminal",
+      "moduleIds": [
+        "17"
+      ],
+      "title": "Stop a process politely, then by force",
+      "formalTerm": "Signals: TERM vs KILL",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "kill a process",
+          "stop a frozen program",
+          "force quit from the terminal",
+          "kill vs kill -9",
+          "end a task by pid"
+        ],
+        "fr": [
+          "tuer un processus",
+          "arrêter un programme bloqué",
+          "forcer la fermeture"
+        ],
+        "syntax": [
+          "kill",
+          "kill -9",
+          "kill -TERM",
+          "Stop-Process",
+          "taskkill",
+          "taskkill /f"
+        ],
+        "aliases": [
+          "kill"
+        ]
+      },
+      "disambiguation": "end a process by its ID; by name see pkill",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "kill 4242",
+          "effect": "Sends SIGTERM to PID 4242 so it can clean up and exit; only if it ignores that, use kill -9 4242 (SIGKILL), which cannot be caught.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, kill(1)",
+              "url": "https://man7.org/linux/man-pages/man1/kill.1.html",
+              "claim": "kill sends a signal to processes; with no signal it sends TERM, which should be used in preference to KILL (9) because a process may handle TERM to clean up; KILL cannot be caught, so the process gets no chance to clean up."
+            },
+            {
+              "title": "man7.org, signal(7)",
+              "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+              "claim": "SIGHUP (1) hangup, SIGINT (2) interrupt from keyboard, SIGKILL (9) kill, SIGTERM (15) termination, SIGTSTP stop typed at terminal; SIGKILL and SIGSTOP cannot be caught, blocked or ignored."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "kill",
+              "meaning": "send a signal"
+            },
+            {
+              "token": "4242",
+              "meaning": "process ID from ps or pgrep"
+            },
+            {
+              "token": "-9 / -KILL",
+              "meaning": "last resort: no cleanup"
+            }
+          ],
+          "why": {
+            "idea": "Ask first, force later: TERM lets the program flush files and release locks.",
+            "mistake": "Starting with kill -9: temporary files, locks and half-written data stay behind."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-kill-d"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "kill 4242",
+          "effect": "Same signals on macOS: TERM by default, -9 only as a last resort.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, signal(7)",
+              "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+              "claim": "SIGHUP (1) hangup, SIGINT (2) interrupt from keyboard, SIGKILL (9) kill, SIGTERM (15) termination, SIGTSTP stop typed at terminal; SIGKILL and SIGSTOP cannot be caught, blocked or ignored."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "kill",
+              "meaning": "send TERM"
+            },
+            {
+              "token": "-9",
+              "meaning": "KILL, cannot be caught"
+            }
+          ],
+          "why": {
+            "idea": "Same Unix signals.",
+            "mistake": "Using kill -9 on a database server process."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-kill-dm"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Stop-Process -Id 4242",
+          "effect": "Stops the process with that ID; processes of other users need an elevated session.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Stop-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/stop-process",
+              "claim": "Stop-Process stops processes by name (wildcards allowed) or ID; stopping a process not owned by the current user requires Run as administrator, and by default it prompts for confirmation for such processes unless -Force; on Windows kill is an alias of Stop-Process."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Stop-Process",
+              "meaning": "stop processes (alias kill)"
+            },
+            {
+              "token": "-Id",
+              "meaning": "process ID"
+            },
+            {
+              "token": "-Force",
+              "meaning": "no confirmation for processes you do not own"
+            }
+          ],
+          "why": {
+            "idea": "Windows has no TERM/KILL pair for this cmdlet: Stop-Process ends the process.",
+            "mistake": "Expecting a graceful shutdown: save work in the application first."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-kill-e"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "taskkill /pid 4242",
+          "effect": "Asks the process to end; add /f to force it and /t to include its child processes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, taskkill",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/taskkill",
+              "claim": "taskkill ends tasks by process ID (/pid) or image name (/im, wildcard *); /f forcefully ends them; /t also ends child processes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "taskkill",
+              "meaning": "end tasks"
+            },
+            {
+              "token": "/pid",
+              "meaning": "process ID"
+            },
+            {
+              "token": "/f",
+              "meaning": "force"
+            },
+            {
+              "token": "/t",
+              "meaning": "whole process tree"
+            }
+          ],
+          "why": {
+            "idea": "Same idea as TERM then KILL: try without /f first.",
+            "mistake": "Always adding /f."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-kill-e"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-kill-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-kill-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-kill-am",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-kill-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-kill-bm",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.by-name",
+        "terminal.proc.list"
+      ]
+    },
+    {
+      "id": "terminal.proc.by-name",
+      "track": "terminal",
+      "moduleIds": [
+        "17"
+      ],
+      "title": "Find or stop processes by name",
+      "formalTerm": "pgrep / pkill",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "find a process by name",
+          "kill all processes with a name",
+          "get the pid by name",
+          "pkill"
+        ],
+        "fr": [
+          "trouver un processus par son nom",
+          "tuer tous les processus d'un nom"
+        ],
+        "syntax": [
+          "pgrep",
+          "pgrep -a",
+          "pkill",
+          "Stop-Process -Name",
+          "taskkill /im"
+        ],
+        "aliases": [
+          "pkill",
+          "pgrep"
+        ]
+      },
+      "disambiguation": "by name instead of PID",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "pgrep -a python",
+          "effect": "Lists PID and full command line of every process whose name matches python; pkill python would send them SIGTERM.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, pgrep(1)",
+              "url": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+              "claim": "pgrep lists the process IDs matching the selection criteria (-l adds names, -a full command lines, -f matches the full command line); pkill sends a signal, SIGTERM by default, to each matching process."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pgrep",
+              "meaning": "list matching PIDs"
+            },
+            {
+              "token": "-a",
+              "meaning": "show full command lines"
+            },
+            {
+              "token": "pkill",
+              "meaning": "same matching, sends a signal"
+            },
+            {
+              "token": "-f",
+              "meaning": "match the whole command line"
+            }
+          ],
+          "why": {
+            "idea": "Check with pgrep before pkill: same pattern, no side effect.",
+            "mistake": "pkill -f with a short pattern: it can match unrelated processes, including your own shell commands."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-by-name-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "pgrep -l python",
+          "effect": "Lists PIDs and names; pkill python sends SIGTERM.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, pgrep(1)",
+              "url": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+              "claim": "pgrep lists the process IDs matching the selection criteria (-l adds names, -a full command lines, -f matches the full command line); pkill sends a signal, SIGTERM by default, to each matching process."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pgrep",
+              "meaning": "list PIDs"
+            },
+            {
+              "token": "-l",
+              "meaning": "with names"
+            },
+            {
+              "token": "pkill",
+              "meaning": "signal matching processes"
+            }
+          ],
+          "why": {
+            "idea": "macOS ships pgrep and pkill.",
+            "mistake": "Running pkill without checking with pgrep first."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-by-name-am"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Stop-Process -Name python -WhatIf",
+          "effect": "Shows which python processes would be stopped; drop -WhatIf to stop them.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Stop-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/stop-process",
+              "claim": "Stop-Process stops processes by name (wildcards allowed) or ID; stopping a process not owned by the current user requires Run as administrator, and by default it prompts for confirmation for such processes unless -Force; on Windows kill is an alias of Stop-Process."
+            },
+            {
+              "title": "Microsoft Learn, Remove-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item",
+              "claim": "Remove-Item deletes files, folders and other items; -Recurse deletes the items and all child items; -Force removes hidden or read-only items; -WhatIf shows what would happen without running; -Confirm prompts first."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-Name",
+              "meaning": "process name, wildcards allowed"
+            },
+            {
+              "token": "-WhatIf",
+              "meaning": "rehearse"
+            }
+          ],
+          "why": {
+            "idea": "Rehearse, then act.",
+            "mistake": "Using a wildcard such as py* and stopping more than intended."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-by-name-e"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "taskkill /im python.exe",
+          "effect": "Ends every process whose image name is python.exe; add /f to force.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, taskkill",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/taskkill",
+              "claim": "taskkill ends tasks by process ID (/pid) or image name (/im, wildcard *); /f forcefully ends them; /t also ends child processes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/im",
+              "meaning": "image name (wildcard * allowed)"
+            },
+            {
+              "token": "/f",
+              "meaning": "force"
+            }
+          ],
+          "why": {
+            "idea": "Image names include .exe.",
+            "mistake": "Using /im with * and ending everything."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-by-name-f"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-by-name-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-by-name-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-by-name-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-by-name-am",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-by-name-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-by-name-bm",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.kill",
+        "terminal.proc.list"
+      ]
+    },
+    {
+      "id": "terminal.proc.jobs",
+      "track": "terminal",
+      "moduleIds": [
+        "17"
+      ],
+      "title": "Run something in the background and bring it back",
+      "formalTerm": "Job control (&, Ctrl+Z, bg, fg)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "run a command in the background",
+          "pause a running command",
+          "bring a job back to the foreground",
+          "ctrl z then bg",
+          "list background jobs"
+        ],
+        "fr": [
+          "lancer en arrière-plan",
+          "suspendre une commande",
+          "remettre au premier plan"
+        ],
+        "syntax": [
+          "command &",
+          "jobs",
+          "fg",
+          "bg",
+          "Ctrl+Z",
+          "Start-Job",
+          "start /b"
+        ],
+        "aliases": [
+          "fg",
+          "bg"
+        ]
+      },
+      "disambiguation": "jobs of this shell; for surviving logout see nohup",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "./build.sh &",
+          "effect": "Starts build.sh in the background and prints [1] PID; jobs lists jobs, fg %1 brings it back, Ctrl+Z then bg moves a running command to the background.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Job Control Basics and Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html",
+              "claim": "Typing the suspend character (Ctrl+Z) stops the foreground job; bg resumes a suspended job in the background as if started with &; fg resumes it in the foreground; jobs lists active jobs; % introduces a job specification such as %1."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "&",
+              "meaning": "run asynchronously"
+            },
+            {
+              "token": "jobs",
+              "meaning": "list this shell's jobs"
+            },
+            {
+              "token": "fg %1",
+              "meaning": "foreground job 1"
+            },
+            {
+              "token": "Ctrl+Z, bg",
+              "meaning": "suspend, then continue in background"
+            }
+          ],
+          "why": {
+            "idea": "Jobs belong to this shell: closing it may end them.",
+            "mistake": "Pressing Ctrl+Z and forgetting: the job is stopped, not running, until bg or fg."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-jobs-e"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "./build.sh &",
+          "effect": "Same job control in zsh; &! or &| starts a job already disowned.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Jobs & Signals",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Jobs-_0026-Signals.html",
+              "claim": "A command ending with & runs as a background job; Ctrl+Z suspends the foreground job; bg, fg and jobs manage jobs referred to with %."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "&",
+              "meaning": "background job"
+            },
+            {
+              "token": "jobs / fg / bg",
+              "meaning": "manage jobs"
+            }
+          ],
+          "why": {
+            "idea": "Same model as Bash.",
+            "mistake": "Closing Terminal with jobs running."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-jobs-e"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Start-Job { .\\build.ps1 }",
+          "effect": "Runs the script as a background job; Get-Job lists jobs, Receive-Job collects the output (a trailing & does the same in PowerShell 6+).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Jobs / Start-Job",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_jobs",
+              "claim": "Start-Job runs a command as a background job without interacting with the session; since PowerShell 6.0 a trailing & starts a background job; Receive-Job gets the results."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Start-Job",
+              "meaning": "background job"
+            },
+            {
+              "token": "Get-Job",
+              "meaning": "list"
+            },
+            {
+              "token": "Receive-Job",
+              "meaning": "get results"
+            },
+            {
+              "token": "&",
+              "meaning": "background operator at the end of a pipeline"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell jobs run separately and hand back objects.",
+            "mistake": "Expecting job output to appear on screen: use Receive-Job."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-jobs-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "start /b build.cmd",
+          "effect": "Runs build.cmd without a new window while the prompt stays usable; Ctrl+C does not reach it (Ctrl+Break does).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, start",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/start",
+              "claim": "start <\"title\"> … opens a separate Command Prompt window to run a program, the quoted title shown in its title bar; /min starts minimized; /b starts it without a new window, where Ctrl+C is ignored and Ctrl+Break interrupts."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "start",
+              "meaning": "start a program"
+            },
+            {
+              "token": "/b",
+              "meaning": "same window, no new console"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe has no jobs, fg or bg.",
+            "mistake": "Expecting jobs/fg to manage it later."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-jobs-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-jobs-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-jobs-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-jobs-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-jobs-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-jobs-bm",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.nohup",
+        "keyboard.terminal.cancel-line"
+      ]
+    },
+    {
+      "id": "terminal.proc.nohup",
+      "track": "terminal",
+      "moduleIds": [
+        "17"
+      ],
+      "title": "Keep a command running after logout",
+      "formalTerm": "nohup",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "keep a process running after closing ssh",
+          "run a command that survives logout",
+          "nohup example",
+          "long task on a server"
+        ],
+        "fr": [
+          "garder un processus après déconnexion",
+          "lancer une tâche longue sur un serveur"
+        ],
+        "syntax": [
+          "nohup",
+          "nohup … &",
+          "Start-Process"
+        ],
+        "aliases": [
+          "nohup"
+        ]
+      },
+      "disambiguation": "survive the end of the session; for real services see systemctl",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "nohup ./backup.sh > backup.log 2>&1 &",
+          "effect": "Starts backup.sh in the background with hangup ignored, output to backup.log, so closing the ssh session does not stop it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, nohup invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html",
+              "claim": "nohup runs a command with hangup signals ignored, so it can continue after you log out; if standard output is a terminal, output is appended to nohup.out."
+            },
+            {
+              "title": "GNU Bash manual, Redirections",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+              "claim": "> opens the file for writing, creating it or truncating an existing file to zero size (unless noclobber); >> appends; < opens a file for reading on standard input; the order matters: ls > dirlist 2>&1 sends both streams to dirlist, ls 2>&1 > dirlist only standard output; &> word is equivalent to > word 2>&1."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "nohup",
+              "meaning": "ignore SIGHUP"
+            },
+            {
+              "token": "> backup.log 2>&1",
+              "meaning": "keep output (otherwise nohup.out)"
+            },
+            {
+              "token": "&",
+              "meaning": "background"
+            }
+          ],
+          "why": {
+            "idea": "For anything permanent, write a systemd service instead; nohup is for one-off tasks (tmux or screen are alternatives).",
+            "mistake": "Forgetting & : nohup runs in the foreground and the terminal is blocked."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-nohup-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "nohup ./backup.sh > backup.log 2>&1 &",
+          "effect": "Same nohup on macOS.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, nohup invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html",
+              "claim": "nohup runs a command with hangup signals ignored, so it can continue after you log out; if standard output is a terminal, output is appended to nohup.out."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "nohup",
+              "meaning": "ignore hangup"
+            },
+            {
+              "token": "&",
+              "meaning": "background"
+            }
+          ],
+          "why": {
+            "idea": "Same idea; launchd is the macOS service manager.",
+            "mistake": "Not redirecting output: it lands in nohup.out."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-nohup-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Start-Process pwsh -ArgumentList '-File', 'backup.ps1' -WindowStyle Hidden",
+          "effect": "Starts a separate PowerShell process running the script; it does not depend on the current window.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Start-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/start-process",
+              "claim": "Start-Process starts one or more processes; Start-Process -FilePath \"powershell\" -Verb RunAs starts PowerShell with the Run as administrator option."
+            },
+            {
+              "title": "Microsoft Learn, about_Jobs / Start-Job",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_jobs",
+              "claim": "Start-Job runs a command as a background job without interacting with the session; since PowerShell 6.0 a trailing & starts a background job; Receive-Job gets the results."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Start-Process",
+              "meaning": "separate process"
+            },
+            {
+              "token": "-ArgumentList",
+              "meaning": "arguments for pwsh"
+            },
+            {
+              "token": "-WindowStyle Hidden",
+              "meaning": "no visible window"
+            }
+          ],
+          "why": {
+            "idea": "On Windows, scheduled tasks or services are the durable option.",
+            "mistake": "Using Start-Job: jobs end with the session."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-nohup-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "start \"\" /min backup.cmd",
+          "effect": "Starts backup.cmd in its own minimized window, independent of the current prompt.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, start",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/start",
+              "claim": "start <\"title\"> … opens a separate Command Prompt window to run a program, the quoted title shown in its title bar; /min starts minimized; /b starts it without a new window, where Ctrl+C is ignored and Ctrl+Break interrupts."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "start",
+              "meaning": "new window"
+            },
+            {
+              "token": "\"\"",
+              "meaning": "window title (needed before a quoted path)"
+            },
+            {
+              "token": "/min",
+              "meaning": "minimized"
+            }
+          ],
+          "why": {
+            "idea": "Closing the original window does not stop the new one.",
+            "mistake": "Quoting the program path without a title first: start reads the first quoted string as the window title."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-17-nohup-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-nohup-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-nohup-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-nohup-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-17-nohup-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.jobs",
+        "terminal.service.status"
+      ]
+    },
+    {
+      "id": "terminal.service.status",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Is a service running?",
+      "formalTerm": "Service status",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "is the service running",
+          "check the status of nginx",
+          "why did my service fail",
+          "systemctl status",
+          "list windows services"
+        ],
+        "fr": [
+          "le service tourne-t-il",
+          "état d'un service",
+          "pourquoi mon service a échoué"
+        ],
+        "syntax": [
+          "systemctl status",
+          "systemctl is-active",
+          "Get-Service",
+          "sc query"
+        ],
+        "aliases": [
+          "service status"
+        ]
+      },
+      "disambiguation": "background services (daemons), not your own processes",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "systemctl status nginx",
+          "effect": "Shows whether nginx is active, since when, its main PID and the last log lines.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, systemctl(1)",
+              "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html",
+              "claim": "status shows runtime status of units followed by recent journal data; start activates units; restart stops then starts them; is-active returns 0 if active; enable creates the symlinks from the [Install] section but does not start the unit unless combined with --now."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "systemctl",
+              "meaning": "control systemd"
+            },
+            {
+              "token": "status",
+              "meaning": "runtime state plus recent journal lines"
+            },
+            {
+              "token": "nginx",
+              "meaning": "unit name (.service implied)"
+            }
+          ],
+          "why": {
+            "idea": "Status first: it often already shows the error message.",
+            "mistake": "Restarting repeatedly without reading the status and logs."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-status-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo launchctl print system/com.example.agent",
+          "effect": "Unverified: Apple publishes no fetchable reference page for this command; checked only against the local man page on macOS 14. Prints the state of a launchd system service.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "Apple Developer archive, Creating Launch Daemons and Agents",
+              "url": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html",
+              "claim": "launchd loads system daemons from property lists in /System/Library/LaunchDaemons and /Library/LaunchDaemons, and per-user agents from the LaunchAgents folders."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "launchctl print",
+              "meaning": "service details"
+            },
+            {
+              "token": "system/…",
+              "meaning": "domain/label of the service"
+            }
+          ],
+          "why": {
+            "idea": "macOS services are launchd jobs described by plist files.",
+            "mistake": "Looking for systemctl on macOS."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-status-c"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Service -Name 'Spooler'",
+          "effect": "Returns the service with its Status (Running/Stopped), Name and DisplayName.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Service",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-service",
+              "claim": "Get-Service (Windows only) gets objects representing the services on a computer, running and stopped; -Name accepts wildcards; the default display shows Status, Name and DisplayName."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Service",
+              "meaning": "Windows services"
+            },
+            {
+              "token": "-Name",
+              "meaning": "service name, wildcards allowed"
+            }
+          ],
+          "why": {
+            "idea": "Services have a short Name and a longer DisplayName.",
+            "mistake": "Searching by display text with -Name: use -DisplayName for that."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-status-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "sc query Spooler",
+          "effect": "Displays the service state (RUNNING, STOPPED…) and type.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, sc.exe query",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/sc-query",
+              "claim": "sc.exe query obtains and displays information about the specified service, driver or type of service."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "sc",
+              "meaning": "service control"
+            },
+            {
+              "token": "query",
+              "meaning": "show state"
+            },
+            {
+              "token": "Spooler",
+              "meaning": "service name"
+            }
+          ],
+          "why": {
+            "idea": "sc.exe talks to the Service Control Manager.",
+            "mistake": "Using the display name: sc query needs the short service name."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-status-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-status-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-status-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-status-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-status-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.service.restart",
+        "terminal.logs.journal"
+      ]
+    },
+    {
+      "id": "terminal.service.restart",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Restart a service",
+      "formalTerm": "Service restart",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "restart a service",
+          "restart nginx after changing the config",
+          "start or stop a service",
+          "restart-service"
+        ],
+        "fr": [
+          "redémarrer un service",
+          "relancer nginx",
+          "démarrer ou arrêter un service"
+        ],
+        "syntax": [
+          "systemctl restart",
+          "systemctl start",
+          "systemctl stop",
+          "Restart-Service",
+          "sc stop"
+        ],
+        "aliases": [
+          "service restart"
+        ]
+      },
+      "disambiguation": "start/stop now; at boot see service enable",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo systemctl restart nginx",
+          "effect": "Stops then starts nginx (starts it if it was not running).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, systemctl(1)",
+              "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html",
+              "claim": "status shows runtime status of units followed by recent journal data; start activates units; restart stops then starts them; is-active returns 0 if active; enable creates the symlinks from the [Install] section but does not start the unit unless combined with --now."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "restart",
+              "meaning": "stop then start"
+            },
+            {
+              "token": "start / stop",
+              "meaning": "one direction only"
+            },
+            {
+              "token": "sudo",
+              "meaning": "system services need root"
+            }
+          ],
+          "why": {
+            "idea": "Check the new configuration first when the program offers a test option, to avoid downtime.",
+            "mistake": "Restarting a service whose new config is broken: it stays down."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-restart-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo launchctl kickstart -k system/com.example.agent",
+          "effect": "Unverified: Apple publishes no fetchable reference page for this command; checked only against the local man page on macOS 14. Kills the running instance and starts it again.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "Apple Developer archive, Creating Launch Daemons and Agents",
+              "url": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html",
+              "claim": "launchd loads system daemons from property lists in /System/Library/LaunchDaemons and /Library/LaunchDaemons, and per-user agents from the LaunchAgents folders."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "kickstart",
+              "meaning": "run the service now"
+            },
+            {
+              "token": "-k",
+              "meaning": "kill the running instance first"
+            }
+          ],
+          "why": {
+            "idea": "launchd restarts jobs by label.",
+            "mistake": "Using the system/ domain for a per-user agent: user agents live in the gui/<uid> domain."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-restart-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Restart-Service -Name 'Spooler'",
+          "effect": "Sends stop then start to the Service Control Manager (administrator session needed).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Restart-Service",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/restart-service",
+              "claim": "Restart-Service (Windows only) sends a stop message and then a start message to the Windows Service Controller; a stopped service is simply started."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Restart-Service",
+              "meaning": "stop then start"
+            },
+            {
+              "token": "-Name",
+              "meaning": "service name"
+            }
+          ],
+          "why": {
+            "idea": "Same idea as systemctl restart.",
+            "mistake": "Running it in a non-elevated window and getting an access error."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-restart-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "net stop Spooler && net start Spooler",
+          "effect": "Unverified: the Microsoft Learn pages for net start and sc start could not be fetched; stops then starts the service from an elevated prompt.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "Microsoft Learn, sc.exe query",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/sc-query",
+              "claim": "sc.exe query obtains and displays information about the specified service, driver or type of service."
+            },
+            {
+              "title": "Microsoft Learn, Command shell overview (cmd.exe operators)",
+              "url": "https://learn.microsoft.com/previous-versions/windows/it-pro/windows-xp/bb490954(v=technet.10)",
+              "claim": "cmd.exe runs the command after && only if the preceding command succeeds and the command after || only if it fails (error code greater than zero); & runs commands one after another."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "net stop / net start",
+              "meaning": "stop and start a service"
+            },
+            {
+              "token": "&&",
+              "meaning": "start only if stop succeeded"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe has no single restart command.",
+            "mistake": "Running it in a non-elevated prompt."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-restart-c"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-restart-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-restart-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-restart-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-restart-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.service.status",
+        "terminal.service.enable"
+      ]
+    },
+    {
+      "id": "terminal.service.enable",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Start a service automatically at boot",
+      "formalTerm": "Enable a service",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "start service at boot",
+          "enable a service on startup",
+          "make nginx start automatically",
+          "systemctl enable --now"
+        ],
+        "fr": [
+          "démarrer un service au boot",
+          "activer un service au démarrage"
+        ],
+        "syntax": [
+          "systemctl enable",
+          "systemctl enable --now",
+          "Set-Service -StartupType",
+          "sc config start= auto"
+        ],
+        "aliases": [
+          "autostart"
+        ]
+      },
+      "disambiguation": "at boot, not right now",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo systemctl enable --now nginx",
+          "effect": "Enables nginx at boot and starts it now; enable alone does not start it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, systemctl(1)",
+              "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html",
+              "claim": "status shows runtime status of units followed by recent journal data; start activates units; restart stops then starts them; is-active returns 0 if active; enable creates the symlinks from the [Install] section but does not start the unit unless combined with --now."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "enable",
+              "meaning": "start at boot (creates symlinks)"
+            },
+            {
+              "token": "--now",
+              "meaning": "also start it now"
+            },
+            {
+              "token": "disable",
+              "meaning": "the reverse"
+            }
+          ],
+          "why": {
+            "idea": "Enabled (boot) and active (now) are two separate states.",
+            "mistake": "Running enable and wondering why the service is not running."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-enable-e"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo launchctl enable system/com.example.agent",
+          "effect": "Unverified: Apple publishes no fetchable reference page for this command; checked only against the local man page on macOS 14. Marks the launchd service as enabled; jobs load at boot from /Library/LaunchDaemons.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "Apple Developer archive, Creating Launch Daemons and Agents",
+              "url": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html",
+              "claim": "launchd loads system daemons from property lists in /System/Library/LaunchDaemons and /Library/LaunchDaemons, and per-user agents from the LaunchAgents folders."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "enable",
+              "meaning": "allow the service to load"
+            },
+            {
+              "token": "/Library/LaunchDaemons",
+              "meaning": "system jobs started at boot"
+            }
+          ],
+          "why": {
+            "idea": "A plist in a LaunchDaemons folder defines the boot behaviour.",
+            "mistake": "Placing a daemon plist in LaunchAgents: agents run per user at login."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-enable-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Service -Name 'Spooler' -StartupType Automatic",
+          "effect": "Sets the service to start automatically at system start-up.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Service",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-service",
+              "claim": "Set-Service (Windows only) changes service properties such as Status and StartupType; Automatic means the service is started by the operating system at system start-up."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Set-Service",
+              "meaning": "change service properties"
+            },
+            {
+              "token": "-StartupType Automatic",
+              "meaning": "start at boot"
+            }
+          ],
+          "why": {
+            "idea": "StartupType is separate from Status.",
+            "mistake": "Expecting Set-Service -StartupType to start the service now: use Start-Service."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-enable-f"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "sc config Spooler start= auto",
+          "effect": "Sets the service to start automatically at each restart.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, sc.exe config",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/sc-config",
+              "claim": "sc.exe config changes a service: start= {boot | system | auto | demand | disabled | delayed-auto}; auto starts at every restart; a space is required between an option and its value (start= auto), otherwise the operation fails."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "config",
+              "meaning": "change configuration"
+            },
+            {
+              "token": "start= auto",
+              "meaning": "automatic start (space after = is required)"
+            }
+          ],
+          "why": {
+            "idea": "sc.exe syntax is option= value.",
+            "mistake": "Writing start=auto without the space: the command fails."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-enable-f"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-enable-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-enable-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-enable-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-enable-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.service.restart"
+      ]
+    },
+    {
+      "id": "terminal.logs.journal",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Read the logs of a service",
+      "formalTerm": "System logs",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "show logs of a service",
+          "follow the system log",
+          "journalctl for nginx",
+          "see recent errors in the event log",
+          "why did it crash logs"
+        ],
+        "fr": [
+          "voir les logs d'un service",
+          "suivre le journal système",
+          "journal des événements windows"
+        ],
+        "syntax": [
+          "journalctl -u",
+          "journalctl -f",
+          "Get-WinEvent",
+          "wevtutil qe",
+          "log show"
+        ],
+        "aliases": [
+          "journalctl",
+          "event viewer"
+        ]
+      },
+      "disambiguation": "system/service logs; following a plain file is tail -f",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "journalctl -u nginx -n 50 -f",
+          "effect": "Shows the last 50 log entries of nginx and keeps printing new ones until Ctrl+C.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, journalctl(1)",
+              "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html",
+              "claim": "-u shows messages for a systemd unit; -f follows new entries until Ctrl-C; -n limits to the most recent events; -p filters by priority (0 emerg to 7 debug); -S/--since filters by date; -b selects a boot."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-u nginx",
+              "meaning": "only this unit"
+            },
+            {
+              "token": "-n 50",
+              "meaning": "last 50 entries"
+            },
+            {
+              "token": "-f",
+              "meaning": "follow"
+            },
+            {
+              "token": "-p err",
+              "meaning": "only errors and worse"
+            },
+            {
+              "token": "--since",
+              "meaning": "from a date"
+            }
+          ],
+          "why": {
+            "idea": "systemd collects service output in the journal; filter by unit, time and priority.",
+            "mistake": "Searching /var/log on a systemd host for a service that only logs to the journal."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-journal-f"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "log show --last 1h --predicate 'process == \"sshd\"'",
+          "effect": "Unverified: Apple publishes no fetchable reference page for this command; checked only against the local man page on macOS 14. Apple's logging page could not be read (JavaScript only). Shows the last hour of unified log entries from sshd; log stream follows live.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "Apple Developer archive, Creating Launch Daemons and Agents",
+              "url": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html",
+              "claim": "launchd loads system daemons from property lists in /System/Library/LaunchDaemons and /Library/LaunchDaemons, and per-user agents from the LaunchAgents folders."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "log show",
+              "meaning": "read the unified log"
+            },
+            {
+              "token": "--last 1h",
+              "meaning": "time window"
+            },
+            {
+              "token": "--predicate",
+              "meaning": "filter expression"
+            },
+            {
+              "token": "log stream",
+              "meaning": "follow live"
+            }
+          ],
+          "why": {
+            "idea": "macOS uses the unified log, not text files, for most system messages.",
+            "mistake": "Running log show without a time window: it prints a huge amount."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-journal-c"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-WinEvent -LogName System -MaxEvents 20",
+          "effect": "Shows the 20 newest events of the System log as objects (TimeCreated, Id, LevelDisplayName, Message).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-WinEvent",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.diagnostics/get-winevent",
+              "claim": "Get-WinEvent gets events from event logs (newest to oldest by default); -LogName selects logs, wildcards permitted; -MaxEvents limits the number returned; -FilterHashtable builds queries."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-LogName System",
+              "meaning": "which log (Application, System, Security…)"
+            },
+            {
+              "token": "-MaxEvents 20",
+              "meaning": "limit, newest first"
+            }
+          ],
+          "why": {
+            "idea": "Windows logs are structured events; filter with -FilterHashtable or Where-Object.",
+            "mistake": "Reading the whole log without -MaxEvents or a filter: it is slow."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-journal-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "wevtutil qe System /c:20 /rd:true /f:text",
+          "effect": "Prints the 20 most recent System events as text.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, wevtutil",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/wevtutil",
+              "claim": "wevtutil qe <log> reads events; /c: sets the maximum number, /rd:true returns the most recent first, /f:text prints without XML tags; example wevtutil qe Application /c:3 /rd:true /f:text."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "qe",
+              "meaning": "query events"
+            },
+            {
+              "token": "/c:20",
+              "meaning": "count"
+            },
+            {
+              "token": "/rd:true",
+              "meaning": "newest first"
+            },
+            {
+              "token": "/f:text",
+              "meaning": "text instead of XML"
+            }
+          ],
+          "why": {
+            "idea": "Same event logs as Event Viewer.",
+            "mistake": "Forgetting /rd:true and getting the oldest events."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-journal-e"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-journal-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-journal-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-journal-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-journal-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-journal-e",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.read.follow",
+        "terminal.service.status"
+      ]
+    },
+    {
+      "id": "terminal.disk.free",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "How much disk space is left?",
+      "formalTerm": "Free space per file system",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how much disk space is left",
+          "disk full check",
+          "free space on each drive",
+          "df -h"
+        ],
+        "fr": [
+          "espace disque restant",
+          "disque plein",
+          "espace libre"
+        ],
+        "syntax": [
+          "df -h",
+          "Get-PSDrive",
+          "Get-Volume",
+          "fsutil volume diskfree"
+        ],
+        "aliases": [
+          "df"
+        ]
+      },
+      "disambiguation": "per drive; which folder is big is du",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "df -h",
+          "effect": "Lists each mounted file system with size, used, available space and use%, in readable units.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, df invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html",
+              "claim": "df reports the space used and available on file systems; -h appends size letters such as M using powers of 1024."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "df",
+              "meaning": "disk free per file system"
+            },
+            {
+              "token": "-h",
+              "meaning": "human-readable (powers of 1024)"
+            },
+            {
+              "token": "df -h .",
+              "meaning": "only the file system holding this folder"
+            }
+          ],
+          "why": {
+            "idea": "Check the right mount point: /, /var and /home may be different file systems.",
+            "mistake": "Confusing df (whole file systems) with du (folders)."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-free-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "df -h",
+          "effect": "Same on macOS (BSD df).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, df(1)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=df&sektion=1",
+              "claim": "df displays free disk space on mounted file systems; -h gives human-readable output with unit suffixes based on powers of 1024."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-h",
+              "meaning": "human-readable"
+            }
+          ],
+          "why": {
+            "idea": "Same reading as Linux: check the mount point that holds your data.",
+            "mistake": "Confusing df (file systems) with du (folders)."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-free-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-PSDrive -PSProvider FileSystem",
+          "effect": "Lists drive letters with Used (GB) and Free (GB).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-PSDrive",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-psdrive",
+              "claim": "Get-PSDrive gets the drives in the current session; for FileSystem drives (Get-PSDrive -PSProvider FileSystem) the display shows Used (GB) and Free (GB)."
+            },
+            {
+              "title": "Microsoft Learn, Get-Volume",
+              "url": "https://learn.microsoft.com/powershell/module/storage/get-volume",
+              "claim": "Get-Volume returns Volume objects; Get-Volume -DriveLetter C shows FileSystem, HealthStatus, SizeRemaining and Size."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-PSDrive",
+              "meaning": "session drives"
+            },
+            {
+              "token": "-PSProvider FileSystem",
+              "meaning": "disks only"
+            },
+            {
+              "token": "Get-Volume",
+              "meaning": "Size and SizeRemaining per volume"
+            }
+          ],
+          "why": {
+            "idea": "Get-Volume gives more detail (file system, health).",
+            "mistake": "Reading Free from a non-filesystem drive like Env: or HKLM:."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-free-c"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "fsutil volume diskfree C:",
+          "effect": "Queries the free space of volume C:.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, fsutil volume",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/fsutil-volume",
+              "claim": "fsutil volume diskfree <volumepath> queries the drive to determine the amount of free space on it; example fsutil volume diskfree c:."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "fsutil volume diskfree",
+              "meaning": "free space query"
+            },
+            {
+              "token": "C:",
+              "meaning": "volume"
+            }
+          ],
+          "why": {
+            "idea": "Query one volume at a time.",
+            "mistake": "Omitting the volume: diskfree needs a volume path such as C:."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-free-c"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-disk-free-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-disk-free-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-disk-free-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.disk.usage"
+      ]
+    },
+    {
+      "id": "terminal.disk.usage",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Which folder takes all the space?",
+      "formalTerm": "Directory size",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "size of a folder",
+          "which directory is using space",
+          "find what fills the disk",
+          "du -sh",
+          "what is eating my disk",
+          "which folder is the biggest"
+        ],
+        "fr": [
+          "taille d'un dossier",
+          "quel dossier prend de la place",
+          "qu est ce qui prend de la place"
+        ],
+        "syntax": [
+          "du -sh",
+          "du -sh *",
+          "du -h --max-depth=1",
+          "Measure-Object -Sum Length"
+        ],
+        "aliases": [
+          "du"
+        ]
+      },
+      "disambiguation": "folder sizes; free space per drive is df",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "du -sh * | sort -h",
+          "effect": "Prints the total size of each item in the current folder, smallest to largest.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, du invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html",
+              "claim": "du reports the space needed to represent files; -s summarizes each argument; --max-depth=0 equals -s; -h prints human-readable sizes in powers of 1024."
+            },
+            {
+              "title": "GNU Coreutils manual, sort invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html",
+              "claim": "sort -n sorts numerically, -h by human-readable sizes (2K, 1G), -r reverses, -k pos1[,pos2] selects the key field, -t sets the field separator, -u outputs only the first of equal lines."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "du",
+              "meaning": "disk usage"
+            },
+            {
+              "token": "-s",
+              "meaning": "one total per argument"
+            },
+            {
+              "token": "-h",
+              "meaning": "human-readable"
+            },
+            {
+              "token": "sort -h",
+              "meaning": "sort human-readable sizes"
+            }
+          ],
+          "why": {
+            "idea": "Drill down: run it again inside the biggest folder.",
+            "mistake": "Forgetting hidden folders: * does not match .cache or .git."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-usage-b"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "du -sh * | sort -h",
+          "effect": "BSD du; du -h -d 1 lists one level deep.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, du(1)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=du&sektion=1",
+              "claim": "du -s displays one entry per argument (equivalent to -d 0); -d depth limits the depth; -h uses human-readable suffixes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-s",
+              "meaning": "summary"
+            },
+            {
+              "token": "-d 1",
+              "meaning": "depth 1 (BSD)"
+            },
+            {
+              "token": "sort -h",
+              "meaning": "available in macOS sort"
+            }
+          ],
+          "why": {
+            "idea": "-d is BSD; --max-depth is GNU.",
+            "mistake": "Using --max-depth on macOS."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-usage-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "(Get-ChildItem .\\logs -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB",
+          "effect": "Adds up the sizes of every file under logs and shows the total in MiB.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ChildItem",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+              "claim": "Get-ChildItem gets the items in a location; -Recurse includes all child items; -Filter is applied by the FileSystem provider and is more efficient; -File limits to files; -Force includes hidden or system files; file objects expose LinkType and LinkTarget."
+            },
+            {
+              "title": "Microsoft Learn, Measure-Object",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/measure-object",
+              "claim": "Measure-Object counts objects and calculates properties; -Line counts lines; -Sum, -Average, -Minimum and -Maximum apply to the properties named with -Property."
+            },
+            {
+              "title": "Microsoft Learn, about_Numeric_Literals",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_numeric_literals",
+              "claim": "Integer literals can carry multiplier suffixes kb, mb, gb, tb and pb (powers of 1024)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-Recurse -File",
+              "meaning": "all files below"
+            },
+            {
+              "token": "Measure-Object -Sum",
+              "meaning": "total of Length"
+            },
+            {
+              "token": "/ 1MB",
+              "meaning": "convert to MiB"
+            }
+          ],
+          "why": {
+            "idea": "Size = sum of file lengths.",
+            "mistake": "Measuring folders: folder objects have no Length."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-usage-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir logs /s",
+          "effect": "Lists every file below logs and ends with a summary of file count and total bytes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, dir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+              "claim": "Without /a, dir displays all files except hidden and system files; /a:h selects hidden files and /a:l reparse points (links); /s lists every occurrence in all subdirectories; /b is a bare list; * and ? are wildcards for file names."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/s",
+              "meaning": "recurse; the last lines are the totals"
+            }
+          ],
+          "why": {
+            "idea": "Read the summary at the end.",
+            "mistake": "Scrolling through thousands of lines: look only at the final totals."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-disk-usage-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-disk-usage-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-disk-usage-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-disk-usage-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.disk.free",
+        "terminal.find.large-files"
+      ]
+    },
+    {
+      "id": "terminal.sys.memory",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Check memory use and load",
+      "formalTerm": "Memory and load average",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "how much memory is free",
+          "check ram usage",
+          "system load average",
+          "free -h",
+          "how long has the machine been up"
+        ],
+        "fr": [
+          "mémoire libre",
+          "utilisation de la ram",
+          "charge du système"
+        ],
+        "syntax": [
+          "free -h",
+          "uptime",
+          "vm_stat",
+          "Win32_OperatingSystem",
+          "systeminfo"
+        ],
+        "aliases": [
+          "free",
+          "uptime"
+        ]
+      },
+      "disambiguation": "whole machine; per process see top",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "free -h; uptime",
+          "effect": "free shows total, used and available memory; uptime shows running time and the 1/5/15-minute load averages.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, free(1)",
+              "url": "https://man7.org/linux/man-pages/man1/free.1.html",
+              "claim": "free displays total, used and free physical and swap memory and buffers/cache; available estimates memory available for new applications without swapping; -h scales output to readable units."
+            },
+            {
+              "title": "man7.org, uptime(1)",
+              "url": "https://man7.org/linux/man-pages/man1/uptime.1.html",
+              "claim": "uptime shows the current time, how long the system has been running, the number of users and the load averages for the past 1, 5 and 15 minutes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "free -h",
+              "meaning": "memory in readable units"
+            },
+            {
+              "token": "available",
+              "meaning": "what new programs can still use"
+            },
+            {
+              "token": "uptime",
+              "meaning": "running time, users, load average"
+            }
+          ],
+          "why": {
+            "idea": "Look at available, not free: Linux uses idle RAM as cache.",
+            "mistake": "Panicking because \"free\" is low: cache is released on demand."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-memory-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "vm_stat; uptime",
+          "effect": "Unverified: Apple publishes no fetchable reference page for this command; checked only against the local man page on macOS 14. vm_stat prints virtual memory statistics in pages; uptime shows load averages.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "man7.org, uptime(1)",
+              "url": "https://man7.org/linux/man-pages/man1/uptime.1.html",
+              "claim": "uptime shows the current time, how long the system has been running, the number of users and the load averages for the past 1, 5 and 15 minutes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "vm_stat",
+              "meaning": "memory statistics (pages)"
+            },
+            {
+              "token": "uptime",
+              "meaning": "load averages"
+            }
+          ],
+          "why": {
+            "idea": "Activity Monitor shows memory pressure graphically.",
+            "mistake": "Looking for free on macOS."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-memory-c"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory, TotalVisibleMemorySize, LastBootUpTime",
+          "effect": "Shows free and total physical memory (in kilobytes) and the last boot time.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-CimInstance",
+              "url": "https://learn.microsoft.com/powershell/module/cimcmdlets/get-ciminstance",
+              "claim": "Get-CimInstance (Windows only) gets the CIM instances of a class, given by -ClassName or a query."
+            },
+            {
+              "title": "Microsoft Learn, Win32_OperatingSystem class",
+              "url": "https://learn.microsoft.com/windows/win32/cimwin32prov/win32-operatingsystem",
+              "claim": "FreePhysicalMemory is the physical memory currently unused and available, and TotalVisibleMemorySize the physical memory available to the OS, both in kilobytes; LastBootUpTime is the last boot time."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Win32_OperatingSystem",
+              "meaning": "CIM class with OS data"
+            },
+            {
+              "token": "FreePhysicalMemory",
+              "meaning": "free RAM, KB"
+            },
+            {
+              "token": "LastBootUpTime",
+              "meaning": "last boot"
+            }
+          ],
+          "why": {
+            "idea": "CIM classes expose the same data as Task Manager.",
+            "mistake": "Reading the values as bytes: they are kilobytes."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-memory-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "systeminfo",
+          "effect": "Prints a configuration report of the OS and hardware, including RAM.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, systeminfo",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/systeminfo",
+              "claim": "systeminfo displays detailed configuration information about the computer and operating system, including hardware properties such as RAM, disk space and network cards."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "systeminfo",
+              "meaning": "configuration report"
+            }
+          ],
+          "why": {
+            "idea": "One report; use findstr to pick lines.",
+            "mistake": "Expecting a live view: it is a snapshot."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-memory-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-memory-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-memory-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-memory-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-memory-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.proc.top",
+        "terminal.sys.info"
+      ]
+    },
+    {
+      "id": "terminal.sys.info",
+      "track": "terminal",
+      "moduleIds": [
+        "18"
+      ],
+      "title": "Which OS and version is this machine?",
+      "formalTerm": "System identification",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which linux distribution is this",
+          "what os version am i on",
+          "kernel version",
+          "uname -a",
+          "windows version from the command line"
+        ],
+        "fr": [
+          "quelle version du système",
+          "quelle distribution linux",
+          "version du noyau"
+        ],
+        "syntax": [
+          "uname -a",
+          "cat /etc/os-release",
+          "sw_vers",
+          "Get-ComputerInfo",
+          "ver"
+        ],
+        "aliases": [
+          "uname",
+          "os-release"
+        ]
+      },
+      "disambiguation": "operating system identity",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cat /etc/os-release; uname -r",
+          "effect": "Shows the distribution name and version, then the kernel release.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, os-release(5)",
+              "url": "https://man7.org/linux/man-pages/man5/os-release.5.html",
+              "claim": "The /etc/os-release and /usr/lib/os-release files contain operating system identification data such as NAME, VERSION_ID and PRETTY_NAME."
+            },
+            {
+              "title": "man7.org, uname(1)",
+              "url": "https://man7.org/linux/man-pages/man1/uname.1.html",
+              "claim": "uname prints system information; -a prints all of it; -r prints the kernel release."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/etc/os-release",
+              "meaning": "distribution identification"
+            },
+            {
+              "token": "uname -r",
+              "meaning": "kernel release"
+            },
+            {
+              "token": "uname -a",
+              "meaning": "all system information"
+            }
+          ],
+          "why": {
+            "idea": "Distribution version and kernel version are different things.",
+            "mistake": "Answering \"which Linux?\" with the kernel version only."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-info-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sw_vers; uname -r",
+          "effect": "Unverified: Apple publishes no fetchable reference page for this command; checked only against the local man page on macOS 14. sw_vers prints the macOS product name and version; uname -r the Darwin kernel release.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "man7.org, uname(1)",
+              "url": "https://man7.org/linux/man-pages/man1/uname.1.html",
+              "claim": "uname prints system information; -a prints all of it; -r prints the kernel release."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "sw_vers",
+              "meaning": "macOS version"
+            },
+            {
+              "token": "uname -r",
+              "meaning": "Darwin kernel version"
+            }
+          ],
+          "why": {
+            "idea": "macOS 14 runs Darwin 23.",
+            "mistake": "Reporting the Darwin number as the macOS version."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-info-c"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ComputerInfo -Property '*version'",
+          "effect": "Returns every version property, such as WindowsVersion and OsVersion, as one object.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ComputerInfo",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-computerinfo",
+              "claim": "Get-ComputerInfo (Windows only, since 5.1) gets a consolidated object of system and operating system properties; -Property \"*version\" selects matching properties."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-ComputerInfo",
+              "meaning": "system and OS properties"
+            },
+            {
+              "token": "-Property",
+              "meaning": "names, wildcards allowed"
+            }
+          ],
+          "why": {
+            "idea": "Version and build both matter for support.",
+            "mistake": "Running Get-ComputerInfo without -Property: it is slow and very long."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-info-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "ver",
+          "effect": "Prints the Windows version number (cmd.exe only).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, ver",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/ver",
+              "claim": "ver displays the operating system version number; it is supported in cmd.exe but not in any version of PowerShell."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ver",
+              "meaning": "OS version"
+            },
+            {
+              "token": "systeminfo",
+              "meaning": "full report"
+            }
+          ],
+          "why": {
+            "idea": "ver does not exist in PowerShell.",
+            "mistake": "Typing ver in PowerShell."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-18-info-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-info-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-info-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-info-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-18-info-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.sys.memory"
+      ]
+    }
+  ]
+}

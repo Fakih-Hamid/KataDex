@@ -1,0 +1,57 @@
+{
+  "id": "soc-s01-understand",
+  "track": "soc",
+  "moduleId": "S01",
+  "skillIds": ["soc.concept.event-alert-case", "soc.time.two-clocks"],
+  "title": "Understand the SOC: one record, one copy, one alert, one case",
+  "profiles": ["soc-lab"],
+  "steps": [
+    {
+      "kind": "problem",
+      "text": "Three alerts on FILE-01 landed in the queue this morning. The third one is titled \"Possible unauthorised access to FILE-01 \\ Archive\". Before you open anything: how many changes do you think happened, and what would the alerts have to show for that to be true?"
+    },
+    {
+      "kind": "decode",
+      "answerRef": "soc.concept.event-alert-case",
+      "text": "Follow one record from the fictional file service to the case: the source event E41, its two received copies R1 and R2, the alerts A1 and A2 raised on them, and the case that holds all of it."
+    },
+    {
+      "kind": "predict",
+      "question": "R1 and R2 both carry event_id E41 with the same asset, folder, action and event time. What are they?",
+      "choices": [
+        { "id": "two-events", "label": "Two separate changes, because two alerts fired", "correct": false, "feedback": "Alerts are rules firing on rows. The source contract says one (source, event_id) pair is one change: E41 happened once." },
+        { "id": "two-copies", "label": "Two received copies of one source event", "correct": true, "feedback": "Yes. E41 reached the SOC twice (ingested 09:01Z and 09:06Z). Keep both rows; count one change." },
+        { "id": "error", "label": "A pipeline error; delete one", "correct": false, "feedback": "Copies are evidence of how the pipeline behaved. They are kept and grouped, never deleted." }
+      ]
+    },
+    {
+      "kind": "act",
+      "scenarioId": "soc-01",
+      "instruction": "Open case soc-01. Select event E41 and watch its copies and alerts highlight. Then switch the clock to UTC and sort on event time: which change happened first, and which copy arrived last?"
+    },
+    {
+      "kind": "explain",
+      "title": "What an alert establishes, and what stays unknown",
+      "text": "An alert establishes that a rule matched a received copy. It does not establish how many changes happened (group by source and event_id for that), whether the change was approved (read the register), or whether anyone read a file (that needs an access record, and none is supplied). Two clocks describe every row: the event time, kept with its original offset and normalised to UTC for ordering, and the ingestion time, which only tells you when the copy arrived.",
+      "sources": [
+        {
+          "title": "Elastic Common Schema — event fields",
+          "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+          "claim": "ECS distinguishes the time an event occurred from the time it was ingested."
+        }
+      ]
+    },
+    {
+      "kind": "independent",
+      "scenarioIds": ["soc-01-b", "soc-01-d"],
+      "instruction": "Open a transfer case. Count the distinct changes, order them on the event clock, and note which alert belongs to which change. The order of the alerts in the queue is not a clue."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "claim": "Background reading on incident handling. KataDex makes no claim of alignment."
+    }
+  ]
+}

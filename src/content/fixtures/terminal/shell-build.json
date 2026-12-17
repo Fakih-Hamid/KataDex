@@ -1,0 +1,24 @@
+{
+  "id": "shell-build",
+  "title": "A small project to build, run and deploy (Makefile, .NET project, deploy scripts)",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "08:30"
+  },
+  "entries": {
+    "build/Makefile": "app: main.c\n\tcc -o app main.c\n\nclean:\n\trm -f app\n",
+    "build/main.c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello from app 1.0\\n\");\n    return 0;\n}\n",
+    "build/app.csproj": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net8.0</TargetFramework>\n    <!-- Put app.exe next to the sources instead of bin\\Debug\\net8.0 -->\n    <OutDir>.\\</OutDir>\n  </PropertyGroup>\n</Project>\n",
+    "build/Program.cs": "Console.WriteLine(\"Hello from app 1.0\");\n",
+    "build/README.md": "# app\nBuild it, then run it. deploy.* publishes the site.\n",
+    "build/deploy.sh": "#!/usr/bin/env bash\necho \"Deploying the site...\"\necho \"warning: cache not warmed\" >&2\necho \"Deployed 3 files.\"\n",
+    "build/deploy.ps1": "Write-Output 'Deploying the site...'\nWrite-Output 'Deployed 3 files.'\n",
+    "build/deploy.cmd": "@echo off\necho Deploying the site...\necho Deployed 3 files.\n",
+    "Documents/PowerShell/powershell.config.json": "{\n  \"Microsoft.PowerShell:ExecutionPolicy\": \"RemoteSigned\"\n}\n"
+  },
+  "meta": {
+    "build/deploy.sh": {
+      "mode": "755"
+    }
+  }
+}

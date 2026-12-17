@@ -1,0 +1,47 @@
+/* Kata flow: slim strip, flat dots, pop-in cards. Riso tokens: flat colours, sharp corners, hard shadows. */
+.kata { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.title { margin: 0; font-size: 1.25rem; font-weight: 900; color: var(--ink); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: 6px 10px; border: 2px solid var(--ink); background: var(--surface); box-shadow: var(--glow-accent); }
+.task { margin: 0; flex: 1 1 16rem; min-width: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.dot { width: 12px; height: 12px; border: 2px solid var(--line-strong); background: transparent; }
+.dot[data-state="current"] { border-color: var(--accent); background: var(--accent); transform: scale(1.15); }
+.dot[data-state="done"] { border-color: var(--success); background: var(--success); }
+.dot[data-state="assisted"] { border-color: var(--amber); background: var(--amber); }
+.dot[data-state="skipped"] { border-color: var(--ink-3); border-style: dashed; }
+.hintKey { min-width: 2.4em; font-family: var(--font-mono); font-weight: 900; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 2px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2); font-family: var(--font-mono); font-size: 0.8rem; padding: 2px 10px; cursor: pointer; }
+.chip[aria-expanded="true"] { border-color: var(--accent); color: var(--ink); box-shadow: 3px 3px 0 var(--accent); }
+.chip[data-new="true"] { border-color: var(--amber); color: var(--ink); }
+.card { border: 2px solid var(--ink); background: var(--surface); padding: 8px 12px; box-shadow: var(--shadow-ink); max-width: 46rem; }
+.card p { margin: 0 0 4px; }
+.tokens, .platforms { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.platforms li[data-current="true"] strong { color: var(--accent); }
+.platformAnswer { display: inline-block; margin-right: 10px; font-family: var(--font-mono); font-size: 0.9rem; }
+.muted { color: var(--ink-3); font-size: 0.9rem; }
+.flash { margin: 0; padding: 6px 12px; border: 2px solid var(--success); background: var(--success-soft); color: var(--ink); font-weight: 700; align-self: flex-start; max-width: 100%; }
+.flash[data-miss="true"] { border-color: var(--amber); background: var(--amber-soft); }
+.hero { min-width: 0; }
+.predict { border: 2px solid var(--line-strong); padding: var(--space-3); margin: 0; display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.predictQ { font-weight: 800; padding: 0 4px; }
+.choice { font-family: var(--font-mono); }
+.done { border: 2px solid var(--ink); padding: var(--space-4); background: var(--surface); box-shadow: var(--glow-accent); display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+.doneLine { margin: 0; font-size: 1.6rem; font-weight: 900; }
+.doneActions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@media (prefers-reduced-motion: reduce) { .dot[data-state="current"] { transform: none; } }
+.picker { min-width: 0; max-width: 100%; }
+.picker :global(label), .picker :global(select) { max-width: 100%; min-width: 0; }
+.head { min-width: 0; }
+.title { min-width: 0; overflow-wrap: anywhere; }
+
+/* The challenge strip already states the task: keep the exercise's own title for screen readers only. */
+.hero [data-goal-line] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

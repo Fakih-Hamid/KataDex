@@ -1,0 +1,35 @@
+{
+  "id": "trackpad-g01-overview",
+  "track": "trackpad",
+  "moduleId": "G01",
+  "skillIds": ["trackpad.windows.overview", "trackpad.workspace.switch"],
+  "title": "Find your notes without closing the terminal",
+  "profiles": ["macos", "windows11", "gnome", "kde"],
+  "steps": [
+    { "kind": "problem", "text": "You have three windows open. A document covers the terminal and your notes. Find the notes without closing anything." },
+    { "kind": "decode", "answerRef": "trackpad.windows.overview", "text": "The gesture has a finger count and a direction. The count is a setting on macOS (three or four fingers) and fixed on Windows 11 and GNOME (three). On KDE Plasma there is no universal default: check System Settings or use the keyboard route." },
+    {
+      "kind": "predict",
+      "question": "After the overview gesture, which window is active?",
+      "choices": [
+        { "id": "none", "label": "None yet — the overview only shows the windows", "correct": true, "feedback": "Right. Swiping up reveals the windows; you still have to click one." },
+        { "id": "notes", "label": "The notes window, automatically", "correct": false, "feedback": "No gesture selects a specific window. The overview shows them; you choose." },
+        { "id": "terminal", "label": "The terminal, because it was opened first", "correct": false, "feedback": "Opening order does not matter; nothing is selected until you click." }
+      ]
+    },
+    { "kind": "act", "scenarioId": "pad-g07-overview-a", "instruction": "Use the overview gesture of your profile (or its keyboard equivalent), then choose the notes window. The terminal must still be open at the end." },
+    {
+      "kind": "explain",
+      "title": "Gestures by platform",
+      "text": "Windows 11 precision touchpads: three-finger swipe up opens Task View (keyboard: Win + Tab). macOS: swipe up with three or four fingers opens Mission Control depending on the More Gestures setting (keyboard: Control + ↑). GNOME: three-finger swipe up opens the Activities overview (keyboard: Super). KDE Plasma: verify the current profile — gestures depend on the version and on Wayland; the keyboard shortcut (Ctrl + F9 or Meta + W) is the reliable route. In every case the gesture shows the windows; it never picks one.",
+      "sources": [
+        { "title": "Touch gestures for Windows (Microsoft Support)", "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows", "claim": "Three-finger swipe up on a touchpad; some gestures only work with precision touchpads.", "profiles": ["windows11"] },
+        { "title": "Use Multi-Touch gestures on your Mac (Apple Support)", "url": "https://support.apple.com/en-us/102482", "claim": "Mission Control: swipe up with four fingers; some versions use three.", "profiles": ["macos"] },
+        { "title": "Use gestures on touchpads and touchscreens (GNOME Help)", "url": "https://help.gnome.org/users/gnome-help/stable/touchscreen-gestures.html", "claim": "Three fingers upwards opens the Activities Overview.", "profiles": ["gnome"] }
+      ]
+    },
+    { "kind": "independent", "scenarioIds": ["pad-g07-overview-b", "pad-g07-overview-c", "pad-g07-overview-d"], "instruction": "Repeat with a different arrangement and without the animated guide: new titles, two notes windows with similar names, and a notes window on another workspace." },
+    { "kind": "compare", "profiles": ["macos", "windows11", "gnome", "kde"], "text": "Three fingers up on Windows 11 and GNOME; three or four on macOS; no verified default on KDE. Keyboard equivalents: Win + Tab, Control + ↑, Super, Ctrl + F9 / Meta + W." }
+  ],
+  "sources": []
+}

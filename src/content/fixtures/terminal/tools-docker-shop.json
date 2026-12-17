@@ -1,0 +1,132 @@
+{
+  "id": "tools-docker-shop",
+  "title": "The shop project with its compose file, not started yet",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "shop/compose.yaml": "services:\n  web:\n    image: nginx:1.27\n    ports:\n      - \"8000:80\"\n    depends_on:\n      - api\n  api:\n    build: .\n    command: python app.py\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      - POSTGRES_PASSWORD=example-not-a-secret\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:\n",
+    "shop/Dockerfile": "FROM python:3.12-slim\nCOPY app.py /app/app.py\nCMD [\"python\", \"/app/app.py\"]\n",
+    "shop/app.py": "print(\"shop api\")\n"
+  },
+  "world": {
+    "containers": {
+      "containers": [
+        {
+          "id": "4f2a9c81d3e7b6a5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1",
+          "name": "web",
+          "image": "nginx:1.27",
+          "command": "\"/docker-entrypoint.…\"",
+          "status": "running",
+          "exitCode": null,
+          "created": "2025-06-14 18:00:00",
+          "ports": [
+            "0.0.0.0:8080->80/tcp"
+          ],
+          "logs": [
+            "/docker-entrypoint.sh: Configuration complete; ready for start up",
+            "192.0.2.50 - - [15/Jun/2025:08:59:01 +0000] \"GET / HTTP/1.1\" 200 615 \"-\" \"curl/8.5.0\"",
+            "192.0.2.50 - - [15/Jun/2025:08:59:07 +0000] \"GET /missing HTTP/1.1\" 404 153 \"-\" \"curl/8.5.0\""
+          ],
+          "files": {
+            "/etc/nginx/conf.d/default.conf": "server {\n    listen 80;\n    root /usr/share/nginx/html;\n}\n",
+            "/usr/share/nginx/html/index.html": "<h1>Welcome to nginx!</h1>\n"
+          }
+        },
+        {
+          "id": "7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d",
+          "name": "db",
+          "image": "postgres:16",
+          "command": "\"docker-entrypoint.s…\"",
+          "status": "running",
+          "exitCode": null,
+          "created": "2025-06-14 18:00:05",
+          "ports": [
+            "5432/tcp"
+          ],
+          "logs": [
+            "PostgreSQL init process complete; ready for start up.",
+            "LOG:  database system is ready to accept connections"
+          ],
+          "files": {}
+        },
+        {
+          "id": "9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f",
+          "name": "old-job",
+          "image": "alpine:3.20",
+          "command": "\"sh -c 'echo done'\"",
+          "status": "exited",
+          "exitCode": 0,
+          "created": "2025-06-13 07:00:00",
+          "ports": [],
+          "logs": [
+            "done"
+          ],
+          "files": {}
+        }
+      ],
+      "images": [
+        {
+          "repository": "nginx",
+          "tag": "1.27",
+          "id": "a1b2c3d4e5f6",
+          "created": "2025-05-20",
+          "sizeMb": 192
+        },
+        {
+          "repository": "postgres",
+          "tag": "16",
+          "id": "b2c3d4e5f6a1",
+          "created": "2025-05-20",
+          "sizeMb": 432
+        },
+        {
+          "repository": "alpine",
+          "tag": "3.20",
+          "id": "c3d4e5f6a1b2",
+          "created": "2025-05-20",
+          "sizeMb": 8
+        }
+      ],
+      "registry": [
+        {
+          "repository": "nginx",
+          "tag": "1.27",
+          "id": "a1b2c3d4e5f6",
+          "created": "2025-05-20",
+          "sizeMb": 192
+        },
+        {
+          "repository": "postgres",
+          "tag": "16",
+          "id": "b2c3d4e5f6a1",
+          "created": "2025-05-20",
+          "sizeMb": 432
+        },
+        {
+          "repository": "alpine",
+          "tag": "3.20",
+          "id": "c3d4e5f6a1b2",
+          "created": "2025-05-20",
+          "sizeMb": 8
+        },
+        {
+          "repository": "redis",
+          "tag": "7",
+          "id": "d4e5f6a1b2c3",
+          "created": "2025-05-20",
+          "sizeMb": 117
+        },
+        {
+          "repository": "python",
+          "tag": "3.12-slim",
+          "id": "e5f6a1b2c3d4",
+          "created": "2025-05-20",
+          "sizeMb": 151
+        }
+      ],
+      "daemonRunning": true
+    }
+  }
+}

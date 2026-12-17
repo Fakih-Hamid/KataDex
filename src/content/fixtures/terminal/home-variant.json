@@ -1,0 +1,13 @@
+{
+  "id": "home-variant",
+  "title": "Home with a folder containing a space and log files",
+  "timestamp": { "date": "2025-06-15", "time": "09:00" },
+  "entries": {
+    "Documents/notes.txt": "Meeting notes\n- buy milk\n- call the lab\n",
+    "Photos/lac.jpg": "JFIF (binary image data omitted from the fixture)\n",
+    "My notes/todo.txt": "water the plants\nreturn library books\n",
+    "Reports/app.log": "INFO démarrage\nERROR lecture\nWARN délai\nERROR écriture ERROR disque\nINFO fin\nerror réseau\n",
+    "Reports/sync.log": "[sync] start\ntimeout: retry 1, retry 2\nok\nTimeout waiting for peer\ndone (no timeout)\nTIMEOUT!\n",
+    "Archive/": null
+  }
+}

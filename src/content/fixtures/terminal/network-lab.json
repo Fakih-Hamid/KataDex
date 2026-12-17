@@ -1,0 +1,608 @@
+{
+  "id": "network-lab",
+  "title": "Lab network: servers to ping, trace, resolve and download from",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "release/app.tar.gz": "KataDex demo archive 2.1 (binary contents omitted from the fixture)\n",
+    "release/app.tar.gz.sha256": "7ab904864fd9d5000971be0fd41e7c73fdb8f3b391558b4b963df55fe1c47356  app.tar.gz\n",
+    "mirror/app.tar.gz": "KataDex demo archive 2.1 (binary contents omitted, modified on the mirror)\n",
+    "mirror/app.tar.gz.sha256": "7ab904864fd9d5000971be0fd41e7c73fdb8f3b391558b4b963df55fe1c47356  app.tar.gz\n"
+  },
+  "absolute": {
+    "posix": {
+      "/etc/hosts": "127.0.0.1\tlocalhost\n127.0.1.1\tlab\n\n# The following lines are desirable for IPv6 capable hosts\n::1\tip6-localhost ip6-loopback\n"
+    },
+    "windows": {
+      "C:\\Windows\\System32\\drivers\\etc\\hosts": "# Hosts file: one IP address and one or more host names per line.\n# Lines starting with # are comments.\n#\t127.0.0.1\tlocalhost\n#\t::1\tlocalhost\n"
+    }
+  },
+  "world": {
+    "net": {
+      "hosts": [
+        {
+          "name": "gateway",
+          "address": "192.0.2.1",
+          "reachable": true,
+          "latencies": [
+            0.412,
+            0.398,
+            0.405,
+            0.421
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.41
+            }
+          ],
+          "openPorts": [
+            53,
+            80
+          ]
+        },
+        {
+          "name": "lab.example",
+          "address": "203.0.113.10",
+          "reachable": true,
+          "latencies": [
+            12.1,
+            11.8,
+            12.4,
+            12.0
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.42
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "203.0.113.10",
+              "name": "lab.example",
+              "ms": 12.1
+            }
+          ],
+          "openPorts": [
+            22,
+            80,
+            443
+          ]
+        },
+        {
+          "name": "mail.lab.example",
+          "address": "203.0.113.25",
+          "reachable": true,
+          "latencies": [
+            14.3,
+            14.1,
+            14.6,
+            14.2
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.3
+            },
+            {
+              "address": "203.0.113.25",
+              "name": "mail.lab.example",
+              "ms": 14.3
+            }
+          ],
+          "openPorts": [
+            25,
+            587
+          ]
+        },
+        {
+          "name": "git.lab.example",
+          "address": "203.0.113.30",
+          "reachable": true,
+          "latencies": [
+            13.0,
+            12.7,
+            13.2,
+            12.9
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "203.0.113.30",
+              "name": "git.lab.example",
+              "ms": 13.0
+            }
+          ],
+          "openPorts": [
+            22,
+            443
+          ]
+        },
+        {
+          "name": "offline.lab.example",
+          "address": "198.51.100.99",
+          "reachable": false,
+          "latencies": [],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.1
+            },
+            {
+              "address": "*",
+              "ms": null
+            }
+          ],
+          "openPorts": []
+        },
+        {
+          "name": "web2.lab.example",
+          "address": "203.0.113.20",
+          "reachable": true,
+          "latencies": [],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "*",
+              "ms": null
+            }
+          ],
+          "openPorts": [
+            80,
+            443
+          ]
+        },
+        {
+          "name": "db.lab.example",
+          "address": "203.0.113.40",
+          "reachable": true,
+          "latencies": [
+            13.4,
+            13.1,
+            13.6,
+            13.3
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "203.0.113.40",
+              "name": "db.lab.example",
+              "ms": 13.4
+            }
+          ],
+          "openPorts": [
+            22
+          ]
+        },
+        {
+          "name": "newsrv.lab.example",
+          "address": "203.0.113.50",
+          "reachable": true,
+          "latencies": [
+            11.2,
+            11.0,
+            11.5,
+            11.1
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "203.0.113.50",
+              "name": "newsrv.lab.example",
+              "ms": 11.2
+            }
+          ],
+          "openPorts": [
+            22,
+            80
+          ]
+        },
+        {
+          "name": "old.lab.example",
+          "address": "203.0.113.60",
+          "reachable": true,
+          "latencies": [
+            15.2,
+            15.0,
+            15.4,
+            15.1
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "203.0.113.60",
+              "name": "old.lab.example",
+              "ms": 15.2
+            }
+          ],
+          "openPorts": [
+            80,
+            443
+          ]
+        },
+        {
+          "name": "far.lab.example",
+          "address": "203.0.113.70",
+          "reachable": true,
+          "latencies": [
+            48.2,
+            47.9,
+            48.6,
+            48.1
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "*",
+              "ms": null
+            },
+            {
+              "address": "198.51.100.77",
+              "ms": 41.3
+            },
+            {
+              "address": "203.0.113.70",
+              "name": "far.lab.example",
+              "ms": 48.2
+            }
+          ],
+          "openPorts": [
+            443
+          ]
+        }
+      ],
+      "dns": [
+        {
+          "name": "lab.example",
+          "type": "A",
+          "value": "203.0.113.10",
+          "ttl": 300
+        },
+        {
+          "name": "lab.example",
+          "type": "AAAA",
+          "value": "2001:db8::10",
+          "ttl": 300
+        },
+        {
+          "name": "lab.example",
+          "type": "MX",
+          "value": "mail.lab.example",
+          "ttl": 3600,
+          "priority": 10
+        },
+        {
+          "name": "lab.example",
+          "type": "TXT",
+          "value": "v=spf1 mx -all",
+          "ttl": 3600
+        },
+        {
+          "name": "lab.example",
+          "type": "NS",
+          "value": "ns1.lab.example",
+          "ttl": 86400
+        },
+        {
+          "name": "www.lab.example",
+          "type": "CNAME",
+          "value": "lab.example",
+          "ttl": 300
+        },
+        {
+          "name": "mail.lab.example",
+          "type": "A",
+          "value": "203.0.113.25",
+          "ttl": 3600
+        },
+        {
+          "name": "git.lab.example",
+          "type": "A",
+          "value": "203.0.113.30",
+          "ttl": 300
+        },
+        {
+          "name": "ns1.lab.example",
+          "type": "A",
+          "value": "198.51.100.53",
+          "ttl": 86400
+        },
+        {
+          "name": "offline.lab.example",
+          "type": "A",
+          "value": "198.51.100.99",
+          "ttl": 300
+        },
+        {
+          "name": "203.0.113.10",
+          "type": "PTR",
+          "value": "lab.example",
+          "ttl": 300
+        },
+        {
+          "name": "203.0.113.25",
+          "type": "PTR",
+          "value": "mail.lab.example",
+          "ttl": 3600
+        },
+        {
+          "name": "web2.lab.example",
+          "type": "A",
+          "value": "203.0.113.20",
+          "ttl": 300
+        },
+        {
+          "name": "db.lab.example",
+          "type": "A",
+          "value": "203.0.113.40",
+          "ttl": 300
+        },
+        {
+          "name": "old.lab.example",
+          "type": "A",
+          "value": "203.0.113.60",
+          "ttl": 300
+        },
+        {
+          "name": "far.lab.example",
+          "type": "A",
+          "value": "203.0.113.70",
+          "ttl": 300
+        }
+      ],
+      "http": [
+        {
+          "url": "http://lab.example/",
+          "status": 301,
+          "reason": "Moved Permanently",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/html",
+            "location": "https://lab.example/"
+          },
+          "body": "<html><body>301 Moved Permanently</body></html>\n"
+        },
+        {
+          "url": "https://lab.example/",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "64",
+            "cache-control": "no-cache"
+          },
+          "body": "<!doctype html>\n<title>Lab</title>\n<h1>Welcome to the lab</h1>\n"
+        },
+        {
+          "url": "https://lab.example/status",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "application/json"
+          },
+          "body": "{\"service\":\"web\",\"status\":\"ok\",\"version\":\"1.4.2\"}\n"
+        },
+        {
+          "url": "https://lab.example/old-page",
+          "status": 302,
+          "reason": "Found",
+          "headers": {
+            "server": "nginx",
+            "location": "/new-page"
+          },
+          "body": ""
+        },
+        {
+          "url": "https://lab.example/new-page",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/plain"
+          },
+          "body": "This page moved here.\n"
+        },
+        {
+          "url": "https://lab.example/admin",
+          "status": 403,
+          "reason": "Forbidden",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/html"
+          },
+          "body": "<html><body><h1>403 Forbidden</h1></body></html>\n"
+        },
+        {
+          "url": "https://lab.example/files/tool.txt",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/plain"
+          },
+          "body": "lab tool 1.0\n"
+        },
+        {
+          "url": "https://lab.example/app.tar.gz",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "application/gzip"
+          },
+          "body": "KataDex demo archive 2.1 (binary contents omitted from the fixture)\n"
+        },
+        {
+          "url": "https://lab.example/app.tar.gz.sha256",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/plain"
+          },
+          "body": "7ab904864fd9d5000971be0fd41e7c73fdb8f3b391558b4b963df55fe1c47356  app.tar.gz\n"
+        },
+        {
+          "url": "https://lab.example/download/latest",
+          "status": 302,
+          "reason": "Found",
+          "headers": {
+            "server": "nginx",
+            "location": "/app.tar.gz"
+          },
+          "body": ""
+        },
+        {
+          "url": "https://old.lab.example/",
+          "status": 200,
+          "reason": "OK",
+          "headers": {
+            "server": "nginx",
+            "content-type": "text/html"
+          },
+          "body": "<h1>Old lab site</h1>\n"
+        }
+      ],
+      "certs": [
+        {
+          "host": "lab.example",
+          "subject": "CN = lab.example",
+          "issuer": "C = XX, O = Example Lab CA, CN = Example Lab Issuing CA",
+          "notBefore": "2025-03-01 00:00:00",
+          "notAfter": "2025-08-29 23:59:59",
+          "serial": "0A:1B:2C:3D:4E:5F:60:71",
+          "sans": [
+            "lab.example",
+            "www.lab.example"
+          ],
+          "sha256Fingerprint": "AA:AA:EX:AM:PL:E0:00:00"
+        },
+        {
+          "host": "old.lab.example",
+          "subject": "CN = old.lab.example",
+          "issuer": "C = XX, O = Example Lab CA, CN = Example Lab Issuing CA",
+          "notBefore": "2024-06-01 00:00:00",
+          "notAfter": "2025-05-31 23:59:59",
+          "serial": "0A:1B:2C:3D:4E:5F:60:99",
+          "sans": [
+            "old.lab.example"
+          ],
+          "sha256Fingerprint": "AA:AA:EX:AM:PL:E0:00:99"
+        }
+      ],
+      "sockets": [
+        {
+          "proto": "tcp",
+          "localAddress": "0.0.0.0",
+          "localPort": 22,
+          "state": "LISTEN",
+          "pid": 612,
+          "process": "sshd"
+        },
+        {
+          "proto": "tcp",
+          "localAddress": "0.0.0.0",
+          "localPort": 80,
+          "state": "LISTEN",
+          "pid": 812,
+          "process": "nginx"
+        },
+        {
+          "proto": "tcp",
+          "localAddress": "0.0.0.0",
+          "localPort": 443,
+          "state": "LISTEN",
+          "pid": 812,
+          "process": "nginx"
+        },
+        {
+          "proto": "tcp",
+          "localAddress": "127.0.0.1",
+          "localPort": 5432,
+          "state": "LISTEN",
+          "pid": null,
+          "process": null
+        },
+        {
+          "proto": "udp",
+          "localAddress": "127.0.0.53",
+          "localPort": 53,
+          "state": "UNCONN",
+          "pid": 410,
+          "process": "systemd-resolve"
+        },
+        {
+          "proto": "tcp",
+          "localAddress": "0.0.0.0",
+          "localPort": 3000,
+          "state": "LISTEN",
+          "pid": 3100,
+          "process": "node"
+        }
+      ]
+    }
+  }
+}

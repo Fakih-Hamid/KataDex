@@ -1,0 +1,2667 @@
+{
+  "track": "infra",
+  "skills": [
+    {
+      "id": "infra.rack.read-unit",
+      "track": "infra",
+      "moduleIds": [
+        "I01"
+      ],
+      "title": "Read a rack position",
+      "formalTerm": "Rack unit (U)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "what is at U07",
+          "read rack unit numbers",
+          "how tall is this server in the rack",
+          "which equipment is in unit 7",
+          "how do I read a rack"
+        ],
+        "fr": [
+          "qu'est-ce qu'il y a en U07",
+          "lire une baie",
+          "hauteur d'un serveur en U",
+          "quel équipement en unité 7"
+        ],
+        "syntax": [],
+        "aliases": [
+          "baie",
+          "rack",
+          "U",
+          "rack unit"
+        ]
+      },
+      "disambiguation": "physical position in the rack, not a network port number",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Rack > select the unit number on the rail > read the device that spans it",
+          "spoken": "Rack, unit seven",
+          "effect": "Shows the device occupying that unit, its full height and its faceplate.",
+          "beforeAfter": {
+            "kind": "rack",
+            "before": "U08 ░░░░░░░░\nU07 ░░░░░░░░  ← which device?",
+            "after": "U08 ┌ HV-01 ┐\nU07 └ 2U    ┘  ESXi 8.0 · hosts DC-01, WEB-01"
+          },
+          "why": {
+            "idea": "Units are counted from the bottom; a 2U device covers two numbers, so U07 and U08 are the same server.",
+            "mistake": "Reading only one unit number and reporting a 2U device as 1U, or looking for a guest (DC-01) as if it had a unit of its own."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i01-unit-lookup-a"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a diagram or label is an artefact to examine, not proof of a flow."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-unit-lookup-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-unit-lookup-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-unit-lookup-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-device-height-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-device-height-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-device-height-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.rack.server-vs-guest"
+      ]
+    },
+    {
+      "id": "infra.rack.server-vs-guest",
+      "track": "infra",
+      "moduleIds": [
+        "I01"
+      ],
+      "title": "Tell a physical server from the machines it hosts",
+      "formalTerm": "Host and guest (virtual machine)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "is DC-01 a box in the rack",
+          "server versus virtual machine",
+          "which machines run on this server",
+          "is this a VM or a physical server",
+          "where is the domain controller physically"
+        ],
+        "fr": [
+          "DC-01 est-il dans la baie",
+          "serveur ou machine virtuelle",
+          "quelles VM tournent sur ce serveur",
+          "où est physiquement le contrôleur de domaine"
+        ],
+        "syntax": [],
+        "aliases": [
+          "VM",
+          "guest",
+          "invité",
+          "hôte",
+          "host"
+        ]
+      },
+      "disambiguation": "physical device with rack units vs guest hosted by it",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Rack > HV-01 > inspector 'Hosted guests' (or Virtualisation > HV-01)",
+          "effect": "Lists DC-01 and WEB-01 as guests of HV-01 on the inventory date; neither has a rack unit of its own.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "Object   | Rack unit\nHV-01    | ?\nDC-01    | ?",
+            "after": "Object   | Kind              | Position (2025-06-15)\nHV-01    | physical server   | U07–U08\nDC-01    | guest of HV-01    | none of its own"
+          },
+          "why": {
+            "idea": "A guest's position is its host's position at a given date. AD DS is a role on DC-01, not a rack device.",
+            "mistake": "Looking for an 'AD box' in the rack, or assuming a guest stays on the same host forever."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i01-server-vs-guest-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Active Directory Domain Services",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services",
+              "claim": "AD DS is a Windows Server role; a server holding the role is a domain controller."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-server-vs-guest-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-server-vs-guest-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i01-server-vs-guest-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.rack.read-unit",
+        "infra.locate.service-host",
+        "infra.concept.esxi-vs-vcenter"
+      ]
+    },
+    {
+      "id": "infra.locate.service-host",
+      "track": "infra",
+      "moduleIds": [
+        "I04",
+        "I11"
+      ],
+      "title": "Find where a service runs",
+      "formalTerm": "Service → guest → host → datastore (dated inventory)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "where does my file server run",
+          "which host runs FILE-01",
+          "locate a service in the rack",
+          "which services depend on this server",
+          "where are the shared documents hosted",
+          "what runs on HV-02"
+        ],
+        "fr": [
+          "où tourne mon serveur de fichiers",
+          "quel hôte héberge FILE-01",
+          "localiser un service dans la baie",
+          "quels services dépendent de ce serveur",
+          "où sont hébergés les documents partagés"
+        ],
+        "syntax": [],
+        "aliases": [
+          "serveur de fichiers",
+          "file server",
+          "partage",
+          "share",
+          "FILE-01",
+          "SVC-FILES"
+        ]
+      },
+      "disambiguation": "current placement on a dated inventory, not a permanent address",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Services > Shared documents (SVC-FILES) > FILE-01 > inspector 'Runs on' at 2025-06-15 → HV-02 · 'Stored on' → DS-01 (NAS-01)",
+          "spoken": "Shared documents runs on FILE-01, which runs on HV-02 on 15 June 2025",
+          "effect": "Opens FILE-01 in the inventory of 15 June 2025 and highlights HV-02 (U05–U06) and DS-01 across views.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "Service          | Guest   | Host | Datastore\nShared documents | FILE-01 | ?    | ?",
+            "after": "Date       | Service          | Guest   | Host  | Datastore\n2025-06-15 | Shared documents | FILE-01 | HV-02 | DS-01 (NAS-01)\n2025-03-01 | Shared documents | FILE-01 | HV-01 | DS-01 (NAS-01)"
+          },
+          "why": {
+            "idea": "A service is provided by guests; a guest runs on a host and stores its disks on a datastore. Each hop is a dated record, and placement can change between inventories.",
+            "mistake": "Answering from the March inventory when the question is about June, or treating 'affected' as 'down' when a service has another component elsewhere."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i04-locate-guest-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "Broadcom · vCenter inventory structure",
+              "url": "https://knowledge.broadcom.com/external/article/396592",
+              "claim": "A virtual machine is listed under the host that runs it in the Hosts and Clusters inventory."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i04-locate-guest-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i04-locate-guest-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i04-locate-guest-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-service-to-device-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-service-to-device-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-service-to-device-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-device-to-services-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-device-to-services-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-device-to-services-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.rack.server-vs-guest",
+        "infra.concept.esxi-vs-vcenter",
+        "infra.evidence.scoped-conclusion"
+      ]
+    },
+    {
+      "id": "infra.concept.esxi-vs-vcenter",
+      "track": "infra",
+      "moduleIds": [
+        "I04"
+      ],
+      "title": "ESXi or vCenter: which one am I looking at?",
+      "formalTerm": "Hypervisor (ESXi) vs central management appliance (vCenter Server)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "difference between ESXi and vCenter",
+          "is vCenter the hypervisor",
+          "which console shows all hosts",
+          "compare one host's inventory with the central inventory",
+          "why is VC-01 not the hypervisor"
+        ],
+        "fr": [
+          "différence entre ESXi et vCenter",
+          "vCenter est-il l'hyperviseur",
+          "quelle console montre tous les hôtes",
+          "comparer l'inventaire d'un hôte avec l'inventaire central",
+          "ESWi"
+        ],
+        "syntax": [],
+        "aliases": [
+          "ESXi",
+          "vCenter",
+          "hyperviseur",
+          "hypervisor",
+          "VCSA"
+        ]
+      },
+      "disambiguation": "two separate products: the hypervisor on the metal and the appliance that manages hosts",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Open console: vCenter (VC-01) > Hosts and Clusters > LAB-DC > HV-01, HV-02  —  versus  ESXi Host Client of HV-01 > Virtual Machines (own guests only)",
+          "effect": "vCenter shows both hosts and all five guests; a single ESXi host shows only the guests it runs.",
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "ESXi Host Client · HV-01\n└ Virtual Machines\n   ├ DC-01\n   └ WEB-01",
+            "after": "vCenter · LAB-DC\n├ hv-01.lab.example\n│  ├ DC-01\n│  └ WEB-01\n└ hv-02.lab.example\n   ├ DC-02\n   ├ FILE-01\n   └ VC-01  ← the appliance is itself a guest"
+          },
+          "why": {
+            "idea": "ESXi is installed directly on HV-01 and HV-02 and runs the guests. vCenter Server is an appliance (VC-01) that manages both hosts; it is hosted by HV-02. Hosting and management are two different relationships.",
+            "mistake": "Treating vCenter as 'the hypervisor', or assuming a guest missing from one host's inventory is missing from the lab."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i04-esxi-vs-vcenter-a"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Broadcom · vCenter inventory structure",
+              "url": "https://knowledge.broadcom.com/external/article/396592",
+              "claim": "vCenter presents Hosts and Clusters, VMs and Templates, Storage and Networking inventories of the managed hosts."
+            },
+            {
+              "title": "Broadcom · VM visibility in Hosts and Clusters",
+              "url": "https://knowledge.broadcom.com/external/article/400767/unable-to-view-vm-details-when-opening-t.html",
+              "claim": "A virtual machine is reached under its host in Hosts and Clusters."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i04-esxi-vs-vcenter-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i04-esxi-vs-vcenter-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i04-esxi-vs-vcenter-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.rack.server-vs-guest",
+        "infra.locate.service-host"
+      ]
+    },
+    {
+      "id": "infra.evidence.backup-vs-restore",
+      "track": "infra",
+      "moduleIds": [
+        "I10"
+      ],
+      "title": "Tell a backup job from a restore test",
+      "formalTerm": "Snapshot, backup job and documented restore test",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "is a backup proof that I can restore",
+          "difference between snapshot backup and restore",
+          "has the restore been tested",
+          "does a successful backup job mean recovery works",
+          "what counts as a restore test"
+        ],
+        "fr": [
+          "une sauvegarde prouve-t-elle la restauration",
+          "différence entre snapshot sauvegarde et restauration",
+          "la restauration a-t-elle été testée",
+          "sauvegarde réussie égale récupération"
+        ],
+        "syntax": [],
+        "aliases": [
+          "sauvegarde",
+          "backup",
+          "restauration",
+          "restore",
+          "snapshot",
+          "instantané"
+        ]
+      },
+      "disambiguation": "three different operations; only a restore test evidences recoverability",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Evidence > FILE-01: E02 backup job (14 June, success) · E03 snapshot (15 June) · E04 restore report (10 June, WEB-01) → read kind, machine, date, outcome on each",
+          "effect": "Shows that E02 and E03 concern FILE-01 but are not restore tests, and that the only restore report names WEB-01.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "Record | Says\nE02    | 'completed successfully'\nE03    | 'snapshot exists'\nE04    | 'restore successful'",
+            "after": "Record | Kind         | Machine | Date       | Answers 'restore tested for FILE-01?'\nE02    | backup job   | FILE-01 | 2025-06-14 | no: a copy was made\nE03    | snapshot     | FILE-01 | 2025-06-15 | no: disk state frozen on DS-01\nE04    | restore test | WEB-01  | 2025-06-10 | no: other machine"
+          },
+          "why": {
+            "idea": "A snapshot freezes disk state in place; a backup job copies data elsewhere; a restore test brings data back and documents service, date, scope and outcome. Only the third answers a recoverability question.",
+            "mistake": "Reading 'completed successfully' on a backup job as proof of recoverability (backup-equals-restore)."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i10-restore-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examining a record and testing a mechanism are distinct assessment methods. Background only; no formal alignment claimed."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i10-restore-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i10-restore-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i10-restore-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.evidence.scoped-conclusion",
+        "infra.locate.service-host"
+      ]
+    },
+    {
+      "id": "infra.evidence.scoped-conclusion",
+      "track": "infra",
+      "moduleIds": [
+        "I10"
+      ],
+      "title": "Conclude within the evidence",
+      "formalTerm": "Scoped conclusion with cited, dated evidence and a limitation",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how do I write an audit conclusion",
+          "what can I say when the report is missing",
+          "cannot confirm versus failed",
+          "how to hand over a finding",
+          "what is a scoped review",
+          "absence of a document is not proof of failure"
+        ],
+        "fr": [
+          "comment rédiger une conclusion d'audit",
+          "que dire quand le rapport manque",
+          "je ne peux pas confirmer ou échec",
+          "restitution d'audit",
+          "revue périmétrée"
+        ],
+        "syntax": [],
+        "aliases": [
+          "handover",
+          "restitution",
+          "worksheet",
+          "finding",
+          "limitation",
+          "constat"
+        ]
+      },
+      "disambiguation": "stating what the records support, not what probably happened",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Worksheet: scope · local criterion · evidence ID + date · observation · limitation · impact · next verification · owner  →  conclusion 'cannot confirm' when no in-scope report exists",
+          "spoken": "The FILE-01 backup succeeded on 14 June. The restore report provided concerns WEB-01. I therefore cannot confirm that a FILE-01 restore was tested during the period. I would request the dated report for FILE-01.",
+          "effect": "Produces a four-sentence handover that cites dated records, stays inside the evidence and names a next action.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "\"The restore of FILE-01 was never tested.\"  ← exceeds the evidence",
+            "after": "\"I cannot confirm that a FILE-01 restore was tested in the period: the only restore report (E04, 10 June) concerns WEB-01 and the register (E05) makes no completeness claim. Next: request the dated FILE-01 report.\""
+          },
+          "why": {
+            "idea": "An absent document is not proof that a control failed. The conclusion names what the records show, the limitation names what they cannot show, and the next action names who provides the missing record.",
+            "mistake": "Asserting 'failed' or 'never attempted' without a record (exceeded-evidence), or attaching every record to look thorough (more findings are not better)."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i10-restore-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Assessment findings are stated against defined objectives with the evidence examined. Background only; no formal alignment claimed."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i10-restore-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i10-restore-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i10-restore-e",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.evidence.backup-vs-restore",
+        "infra.locate.service-host"
+      ]
+    },
+    {
+      "id": "infra.network.cable-vlan-flow",
+      "track": "infra",
+      "moduleIds": [
+        "I03"
+      ],
+      "title": "A cable, a VLAN and a permitted flow are three different claims",
+      "formalTerm": "Physical link, network membership, permitted flow",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "can these two machines talk to each other",
+          "same switch means same network?",
+          "what does a VLAN tell me",
+          "follow a cable from the patch panel to the server",
+          "what is unknown about reachability",
+          "missing label on the cabling sheet"
+        ],
+        "fr": [
+          "ces deux machines peuvent-elles communiquer",
+          "même switch donc même réseau ?",
+          "que m'apprend un VLAN",
+          "suivre un câble du panneau de brassage au serveur",
+          "étiquette manquante"
+        ],
+        "syntax": [],
+        "aliases": [
+          "VLAN",
+          "câble",
+          "cable",
+          "flux",
+          "flow",
+          "brassage",
+          "patch panel",
+          "port group"
+        ]
+      },
+      "disambiguation": "reachability is a gateway claim, never inferred from cabling or VLAN membership",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Network > SW-01 port 3 (cable → HV-01 vmnic0) · port 3 trunk VLAN 10,20 (membership) · GW-01 zone diagram mgmt → server HTTPS, RDP, SSH (permitted flow)",
+          "effect": "Shows the three records side by side with different line styles; the unlabelled SW-01 port 8 → PP-01 F1 is flagged as 'far end not documented'.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "Statement                              | Kind?\nSW-01 3 ↔ HV-01 vmnic0                  | ?\nFILE-01 on PG-Server VLAN 20            | ?\nWS-01 can reach DC-01 over RDP          | ?",
+            "after": "Statement                              | Kind                | Source\nSW-01 3 ↔ HV-01 vmnic0                  | physical link       | cabling sheet\nFILE-01 on PG-Server VLAN 20            | network membership  | vCenter export\nWS-01 → DC-01 RDP                       | permitted flow      | gateway zone diagram (mgmt → server)"
+          },
+          "why": {
+            "idea": "Each record answers one question. A cable says two ports are joined; a VLAN says which logical segment a port or adapter belongs to; the zone diagram says which flows the gateway permits. None implies another, so none is drawn without its record.",
+            "mistake": "Inferring that two devices on the same switch can talk, or guessing the destination of an unlabelled port."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i03-claim-kind-a"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a diagram or label is an artefact to examine, not proof of a flow."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-claim-kind-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-claim-kind-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-claim-kind-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.locate.service-host"
+      ]
+    },
+    {
+      "id": "infra.cabling.follow-port",
+      "track": "infra",
+      "moduleIds": [
+        "I02"
+      ],
+      "title": "Follow a cable through the patch panel",
+      "formalTerm": "Cable tracing",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "where does this cable go",
+          "follow a cable to the switch",
+          "which switch port is this wall socket on",
+          "what is a patch panel for"
+        ],
+        "fr": [
+          "où va ce câble",
+          "suivre un câble jusqu'au switch",
+          "à quoi sert un panneau de brassage"
+        ],
+        "syntax": [],
+        "aliases": [
+          "panneau de brassage"
+        ]
+      },
+      "disambiguation": "cable path hop by hop, not VLAN or flow",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Rack (rear) > device > cable list; follow PP-01 R2 → F2 → SW-01 port 9",
+          "effect": "Shows that WS-01 reaches SW-01 port 9 through the patch panel, which only passes the cable on.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "WS-01 eth0 → ?",
+            "after": "WS-01 eth0 → PP-01 R2 │ PP-01 F2 → SW-01 port 9"
+          },
+          "why": {
+            "idea": "A patch panel joins a rear position to the front position with the same number; it is never the end point.",
+            "mistake": "Stopping at the patch panel, or jumping to a neighbouring port."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i02-follow-port-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53 Rev. 5 · CM-8 System component inventory",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "CM-8 asks for a documented inventory of system components that is accurate and kept current."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-follow-port-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-follow-port-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-follow-port-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.cabling.missing-label",
+        "infra.network.cable-vlan-flow"
+      ]
+    },
+    {
+      "id": "infra.cabling.missing-label",
+      "track": "infra",
+      "moduleIds": [
+        "I02"
+      ],
+      "title": "Flag an undocumented cable instead of guessing",
+      "formalTerm": "Documentation gap",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "the cable has no label",
+          "far end not documented",
+          "what to do with an unlabelled port",
+          "cable sheet incomplete"
+        ],
+        "fr": [
+          "câble sans étiquette",
+          "extrémité non documentée",
+          "port non étiqueté"
+        ],
+        "syntax": [],
+        "aliases": [
+          "unlabelled",
+          "non étiqueté"
+        ]
+      },
+      "disambiguation": "record the gap, not a guess",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Rack (rear) > PP-01 R1 / SW-01 port 8: record \"not documented\"",
+          "effect": "The finding states what the sheet records and names the missing part, without inventing a destination.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "PP-01 R1 → WS-01 (guess)",
+            "after": "PP-01 R1 → far end not documented: flag for a site check"
+          },
+          "why": {
+            "idea": "A gap in the records is itself a finding; filling it from memory makes the inventory wrong.",
+            "mistake": "Copying the neighbour's destination, or treating \"no label\" as \"no cable\"."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i02-missing-label-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53 Rev. 5 · CM-8 System component inventory",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "CM-8 asks for a documented inventory of system components that is accurate and kept current."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-missing-label-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-missing-label-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-missing-label-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.cabling.follow-port"
+      ]
+    },
+    {
+      "id": "infra.power.path",
+      "track": "infra",
+      "moduleIds": [
+        "I02"
+      ],
+      "title": "Read which UPS outlet powers a device",
+      "formalTerm": "Power path",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which outlet powers this server",
+          "is this server on the UPS",
+          "does HV-01 have redundant power",
+          "power cable versus network cable"
+        ],
+        "fr": [
+          "quelle prise alimente ce serveur",
+          "ce serveur est-il sur l'onduleur",
+          "alimentation redondante"
+        ],
+        "syntax": [],
+        "aliases": [
+          "UPS",
+          "onduleur",
+          "PSU"
+        ]
+      },
+      "disambiguation": "power cables, not network links",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Rack (rear, power shown) > device > psu1 → UPS-01 outN",
+          "effect": "Gives the single recorded power path of each device; no second supply is on record.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "HV-02 power → ?",
+            "after": "HV-02 psu1 → UPS-01 out4 (one supply recorded)"
+          },
+          "why": {
+            "idea": "Power is its own set of cables; redundancy exists only if a second supply is recorded.",
+            "mistake": "Assuming every server has two supplies, or reading a network cable as power."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i02-power-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53 Rev. 5 · PE-11 Emergency power",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "PE-11 covers uninterruptible power for system components; whether a component has it is a documented fact, not an assumption."
+            },
+            {
+              "title": "NIST SP 800-53 Rev. 5 · CM-8 System component inventory",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "CM-8 asks for a documented inventory of system components that is accurate and kept current."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-power-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-power-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i02-power-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.cabling.follow-port"
+      ]
+    },
+    {
+      "id": "infra.network.adapter-to-port",
+      "track": "infra",
+      "moduleIds": [
+        "I03"
+      ],
+      "title": "Trace a guest adapter to its switch port",
+      "formalTerm": "Port group and uplink",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which VLAN is this VM on",
+          "which switch port carries the VM traffic",
+          "port group to physical port",
+          "what is vmnic0"
+        ],
+        "fr": [
+          "dans quel VLAN est cette VM",
+          "quel port du switch porte le trafic de la VM",
+          "groupe de ports"
+        ],
+        "syntax": [],
+        "aliases": [
+          "vmnic",
+          "uplink"
+        ]
+      },
+      "disambiguation": "guest adapter → port group → uplink → switch port",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Network > guest adapter > port group (VLAN) > vSwitch uplink > SW-01 port",
+          "effect": "Follows FILE-01 or WEB-01 to the port group, its VLAN and the switch port of the uplink.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "WEB-01 adapter → ?",
+            "after": "WEB-01 → PG-Server (VLAN 20) → vSwitch0 → vmnic0 → SW-01 port 3"
+          },
+          "why": {
+            "idea": "Guest traffic uses guest port groups; Management and Storage port groups carry the host's own (VMkernel) traffic.",
+            "mistake": "Taking a VMkernel port group or the storage uplink for the guest path."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i03-adapter-port-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Broadcom · vCenter inventory structure",
+              "url": "https://knowledge.broadcom.com/external/article/396592",
+              "claim": "A virtual machine is listed under the host that runs it in the Hosts and Clusters inventory."
+            },
+            {
+              "title": "NIST SP 800-53 Rev. 5 · CM-8 System component inventory",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "CM-8 asks for a documented inventory of system components that is accurate and kept current."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-adapter-port-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-adapter-port-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-adapter-port-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.network.cable-vlan-flow",
+        "infra.network.reachability-unknown"
+      ]
+    },
+    {
+      "id": "infra.network.reachability-unknown",
+      "track": "infra",
+      "moduleIds": [
+        "I03"
+      ],
+      "title": "Say \"unknown\" when records cannot show reachability",
+      "formalTerm": "Documented vs tested reachability",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "does the server answer",
+          "is the portal reachable",
+          "flow permitted means it works",
+          "can I reach FILE-01 from my desk"
+        ],
+        "fr": [
+          "le serveur répond-il",
+          "le portail est-il joignable",
+          "flux autorisé veut dire que ça marche"
+        ],
+        "syntax": [],
+        "aliases": [
+          "reachability",
+          "joignabilité"
+        ]
+      },
+      "disambiguation": "permitted is not tested",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Network > GW-01 > permitted flows; conclusion \"not shown by these records\"",
+          "effect": "Separates what the records permit from what only a test could show.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "mgmt → server HTTPS permitted ⇒ portal works",
+            "after": "mgmt → server HTTPS permitted; whether the portal answers is not recorded"
+          },
+          "why": {
+            "idea": "Cable, VLAN and permitted flow describe what may happen; only a test or a log shows that it did.",
+            "mistake": "Calling a service reachable because a flow is permitted."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i03-reach-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-115 · Technical guide to information security testing",
+              "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+              "claim": "Documentation review and technical testing are distinct techniques; a review does not show that a service responds."
+            },
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a document is examined, it does not prove a behaviour."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-reach-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-reach-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i03-reach-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.network.cable-vlan-flow",
+        "infra.network.adapter-to-port"
+      ]
+    },
+    {
+      "id": "infra.winserver.roles",
+      "track": "infra",
+      "moduleIds": [
+        "I05"
+      ],
+      "title": "Read a server's roles in Server Manager",
+      "formalTerm": "Server roles",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which server is the domain controller",
+          "what roles does this server have",
+          "is FILE-01 a DC",
+          "where is DNS running"
+        ],
+        "fr": [
+          "quel serveur est contrôleur de domaine",
+          "quels rôles a ce serveur",
+          "où tourne le DNS"
+        ],
+        "syntax": [],
+        "aliases": [
+          "role",
+          "rôle",
+          "Server Manager"
+        ]
+      },
+      "disambiguation": "roles column, not the server name",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Server Manager > All Servers > Roles column",
+          "effect": "Shows AD DS and DNS on DC-01 and DC-02, File Services on FILE-01.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "FILE-01 → DC?",
+            "after": "DC-01, DC-02 → AD DS, DNS │ FILE-01 → File Services"
+          },
+          "why": {
+            "idea": "A server is what its installed roles say; its name is only a label.",
+            "mistake": "Guessing a role from the name, or giving the hosts the guests' roles."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i05-roles-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Install or uninstall roles, role services or features",
+              "url": "https://learn.microsoft.com/en-us/windows-server/administration/server-manager/install-or-uninstall-roles-role-services-or-features",
+              "claim": "Server Manager lists and installs the roles of each managed server."
+            },
+            {
+              "title": "Microsoft Learn · Active Directory Domain Services",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services",
+              "claim": "AD DS is a Windows Server role; a server holding the role is a domain controller."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i05-roles-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i05-roles-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i05-roles-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.winserver.event-to-server",
+        "infra.ad.dc-vs-fileserver"
+      ]
+    },
+    {
+      "id": "infra.winserver.event-to-server",
+      "track": "infra",
+      "moduleIds": [
+        "I05"
+      ],
+      "title": "Tie an event to its server and date",
+      "formalTerm": "Event source",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which server logged this event",
+          "when did this event happen",
+          "event viewer which machine",
+          "read Server Manager events"
+        ],
+        "fr": [
+          "quel serveur a enregistré cet événement",
+          "quand a eu lieu cet événement",
+          "observateur d'événements"
+        ],
+        "syntax": [],
+        "aliases": [
+          "event",
+          "événement"
+        ]
+      },
+      "disambiguation": "one event, one server, one time stamp",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Server Manager > Events > Server name + Date and Time",
+          "effect": "Reads the server and the date of each event before drawing any conclusion.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "EVT-01 → ?",
+            "after": "EVT-01 → FILE-01, 2025-06-14"
+          },
+          "why": {
+            "idea": "An event belongs to the server that logged it at its own time stamp.",
+            "mistake": "Attributing an event to a neighbouring server or to the day it was read."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i05-event-to-server-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · View and configure performance, event and service data",
+              "url": "https://learn.microsoft.com/en-us/windows-server/administration/server-manager/view-and-configure-performance-event-and-service-data",
+              "claim": "Server Manager shows events per server, each with its server name and time stamp."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i05-event-to-server-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i05-event-to-server-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i05-event-to-server-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.winserver.roles",
+        "infra.rack.server-vs-guest"
+      ]
+    },
+    {
+      "id": "infra.ad.ou-vs-group",
+      "track": "infra",
+      "moduleIds": [
+        "I06"
+      ],
+      "title": "Tell where an account sits from what it can open",
+      "formalTerm": "Organizational unit vs group",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "does the OU give access",
+          "OU or group for permissions",
+          "moved the user to another OU",
+          "where do I see the user's groups"
+        ],
+        "fr": [
+          "l'unité d'organisation donne-t-elle des droits",
+          "UO ou groupe pour les permissions",
+          "où voir les groupes d'un utilisateur"
+        ],
+        "syntax": [],
+        "aliases": [
+          "OU",
+          "UO",
+          "Member Of"
+        ]
+      },
+      "disambiguation": "container vs membership",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Active Directory Users and Computers > account > Member Of",
+          "effect": "Shows that access comes from groups; the OU only places the object.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "helpdesk-01 in OU IT ⇒ access?",
+            "after": "OU IT: placement only │ Member Of: GG-Helpdesk → DL-Reports-Read"
+          },
+          "why": {
+            "idea": "OUs organise objects and carry policy links; groups are what access lists name.",
+            "mistake": "Expecting an OU, or a move between OUs, to grant or remove access."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i06-ou-group-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Delegating administration by using OU objects",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects",
+              "claim": "Organizational units are containers used to organise objects and delegate administration; they are not security principals."
+            },
+            {
+              "title": "Microsoft Learn · Active Directory security groups",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups",
+              "claim": "Security groups are used to assign permissions to shared resources."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-ou-group-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-ou-group-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-ou-group-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.ad.effective-access",
+        "infra.policy.scope"
+      ]
+    },
+    {
+      "id": "infra.ad.effective-access",
+      "track": "infra",
+      "moduleIds": [
+        "I06"
+      ],
+      "title": "Work out access through nested groups",
+      "formalTerm": "Effective access (group nesting)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "can this user open the share",
+          "nested group membership",
+          "why does this user have access",
+          "follow member of to the ACL"
+        ],
+        "fr": [
+          "cet utilisateur peut-il ouvrir le partage",
+          "groupes imbriqués",
+          "pourquoi cet utilisateur a-t-il accès"
+        ],
+        "syntax": [],
+        "aliases": [
+          "nesting",
+          "imbrication"
+        ]
+      },
+      "disambiguation": "follow Member Of up to the access list",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "ADUC > user > Member Of > group > Member Of … until a group on \\\\FILE-01\\Reports",
+          "effect": "Gives the right and the chain: user → GG-Staff → DL-Reports-Read (Read).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "user → Reports?",
+            "after": "user → GG-Staff → DL-Reports-Read → Read"
+          },
+          "why": {
+            "idea": "Access lists name groups; a member of a nested group gets the right of the listed group.",
+            "mistake": "Stopping at the first group, or overstating Read as Modify."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i06-effective-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Active Directory security groups",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups",
+              "claim": "Groups can be nested; a member of a nested group receives the permissions assigned to the group that contains it."
+            },
+            {
+              "title": "Microsoft Learn · Access control lists",
+              "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists",
+              "claim": "An access control list is a list of entries, each naming a trustee and the access rights allowed or denied."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-effective-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-effective-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-effective-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.ad.ou-vs-group",
+        "infra.ad.security-vs-distribution",
+        "infra.storage.permission-summary"
+      ]
+    },
+    {
+      "id": "infra.ad.dc-vs-fileserver",
+      "track": "infra",
+      "moduleIds": [
+        "I06"
+      ],
+      "title": "Tell a domain controller from a member server",
+      "formalTerm": "Domain controller vs member server",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which server is the DC",
+          "is the file server a domain controller",
+          "joined to the domain means DC",
+          "where is the share stored"
+        ],
+        "fr": [
+          "quel serveur est le DC",
+          "le serveur de fichiers est-il contrôleur de domaine",
+          "joint au domaine veut dire DC"
+        ],
+        "syntax": [],
+        "aliases": [
+          "DC",
+          "member server",
+          "serveur membre"
+        ]
+      },
+      "disambiguation": "AD DS role vs joined member",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "ADUC > Domain Controllers OU; share path \\\\FILE-01\\Reports",
+          "effect": "Places DC-01 and DC-02 as domain controllers and FILE-01 as the member server holding the share.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "FILE-01 → DC?",
+            "after": "DC-01, DC-02 → Domain Controllers │ FILE-01 → Servers (member)"
+          },
+          "why": {
+            "idea": "Joining a domain makes a member; only the AD DS role makes a domain controller.",
+            "mistake": "Calling every joined server a DC, or looking for the share on the DC."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i06-dc-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Active Directory Domain Services",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services",
+              "claim": "AD DS is a Windows Server role; a server holding the role is a domain controller."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-dc-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-dc-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-dc-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.winserver.roles",
+        "infra.ad.ou-vs-group"
+      ]
+    },
+    {
+      "id": "infra.ad.disabled-vs-deleted",
+      "track": "infra",
+      "moduleIds": [
+        "I06"
+      ],
+      "title": "Tell a disabled account from a deleted one",
+      "formalTerm": "Disabled account",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "is a disabled account deleted",
+          "can a disabled user sign in",
+          "what happens to groups when disabled",
+          "reactivate an account"
+        ],
+        "fr": [
+          "un compte désactivé est-il supprimé",
+          "un utilisateur désactivé peut-il se connecter",
+          "réactiver un compte"
+        ],
+        "syntax": [],
+        "aliases": [
+          "disabled",
+          "désactivé"
+        ]
+      },
+      "disambiguation": "switched off, still there",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "ADUC > Disabled > temp-contractor > Account / Member Of",
+          "effect": "Shows the object, its kept memberships, and that it cannot sign in.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "temp-contractor → gone?",
+            "after": "temp-contractor → exists, disabled, still in GG-Staff"
+          },
+          "why": {
+            "idea": "Disabling blocks sign-in but keeps the object and its groups; enabling it again restores its access.",
+            "mistake": "Treating disabled as deleted, or memberships as still usable."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i06-disabled-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Disable-ADAccount",
+              "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/disable-adaccount",
+              "claim": "Disable-ADAccount disables an account: the object remains in the directory."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-disabled-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-disabled-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-disabled-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.ad.effective-access"
+      ]
+    },
+    {
+      "id": "infra.ad.security-vs-distribution",
+      "track": "infra",
+      "moduleIds": [
+        "I06"
+      ],
+      "title": "Tell a security group from a mailing list",
+      "formalTerm": "Security vs distribution group",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "can a mailing list grant access",
+          "security group or distribution group",
+          "what is a distribution group",
+          "group type versus group scope"
+        ],
+        "fr": [
+          "une liste de diffusion donne-t-elle des droits",
+          "groupe de sécurité ou de distribution",
+          "type et étendue de groupe"
+        ],
+        "syntax": [],
+        "aliases": [
+          "distribution group",
+          "groupe de distribution"
+        ]
+      },
+      "disambiguation": "type (security/distribution) vs scope",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "ADUC > group > General > Group type",
+          "effect": "All-Staff-Mail is a distribution group: it can never appear on an access list.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "All-Staff-Mail → access?",
+            "after": "All-Staff-Mail → Distribution: none │ GG-Staff → Security: via DL-Reports-Read"
+          },
+          "why": {
+            "idea": "Only security groups can be named in access lists; distribution groups are for email.",
+            "mistake": "Granting access through a distribution group, or confusing scope (Universal) with type."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i06-group-type-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Active Directory security groups",
+              "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups",
+              "claim": "Distribution groups are used to create email distribution lists; security groups are used to assign permissions."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-group-type-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-group-type-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i06-group-type-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.ad.effective-access"
+      ]
+    },
+    {
+      "id": "infra.netsvc.dns-vs-dhcp",
+      "track": "infra",
+      "moduleIds": [
+        "I07"
+      ],
+      "title": "Tell name resolution from address assignment",
+      "formalTerm": "DNS vs DHCP",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "difference between DNS and DHCP",
+          "who gave this PC its address",
+          "which record gives the server address",
+          "what is a CNAME"
+        ],
+        "fr": [
+          "différence entre DNS et DHCP",
+          "qui a donné son adresse à ce PC",
+          "qu'est-ce qu'un CNAME"
+        ],
+        "syntax": [],
+        "aliases": [
+          "DNS",
+          "DHCP",
+          "CNAME",
+          "bail"
+        ]
+      },
+      "disambiguation": "names → addresses vs handing out addresses",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "DNS Manager > lab.example records; DHCP > Address Leases",
+          "effect": "file-01 resolves through an A record; WS-01's address comes from a DHCP lease.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "192.0.2.120 → ?",
+            "after": "DNS ws-01 A 192.0.2.120 (name) │ DHCP lease 192.0.2.120 (assigned)"
+          },
+          "why": {
+            "idea": "DNS answers \"what address has this name?\"; DHCP answers \"which address may this client use?\".",
+            "mistake": "Expecting DHCP to resolve names, or DNS to hand out addresses."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i07-dns-dhcp-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "RFC 1034 · Domain names: concepts and facilities",
+              "url": "https://www.rfc-editor.org/rfc/rfc1034",
+              "claim": "DNS maps domain names to resource records such as host addresses and aliases (CNAME)."
+            },
+            {
+              "title": "RFC 2131 · Dynamic Host Configuration Protocol",
+              "url": "https://www.rfc-editor.org/rfc/rfc2131",
+              "claim": "DHCP allocates network addresses to hosts for a lease period."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-dns-dhcp-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-dns-dhcp-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-dns-dhcp-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.policy.scope"
+      ]
+    },
+    {
+      "id": "infra.policy.scope",
+      "track": "infra",
+      "moduleIds": [
+        "I07"
+      ],
+      "title": "Read which OU a Group Policy targets",
+      "formalTerm": "GPO link scope",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which computers get this policy",
+          "where is the GPO linked",
+          "does this policy apply to servers",
+          "GPO scope"
+        ],
+        "fr": [
+          "quels ordinateurs reçoivent cette stratégie",
+          "où est liée la GPO",
+          "portée d'une GPO"
+        ],
+        "syntax": [],
+        "aliases": [
+          "GPO",
+          "stratégie de groupe"
+        ]
+      },
+      "disambiguation": "linked OU, not the whole domain",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Group Policy Management > GPO > Linked to",
+          "effect": "Workstation lock screen targets Workstations only; FILE-01 in Servers is out of its scope.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "Workstation lock screen → FILE-01?",
+            "after": "Linked to Workstations │ FILE-01 in Servers → not in scope"
+          },
+          "why": {
+            "idea": "A GPO applies to the objects in the container it is linked to, not to the whole domain.",
+            "mistake": "Assuming domain-wide reach, or targeting a group's members instead of an OU."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i07-scope-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Group Policy overview",
+              "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831791(v=ws.11)",
+              "claim": "Group Policy objects are linked to sites, domains or organizational units and apply to the users and computers in them."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-scope-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-scope-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-scope-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.policy.applied-evidence",
+        "infra.ad.ou-vs-group"
+      ]
+    },
+    {
+      "id": "infra.policy.applied-evidence",
+      "track": "infra",
+      "moduleIds": [
+        "I07"
+      ],
+      "title": "Ask for proof that a policy applied",
+      "formalTerm": "Resultant Set of Policy",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "did the policy apply",
+          "is a linked GPO proof",
+          "how to check applied policies",
+          "gpresult evidence"
+        ],
+        "fr": [
+          "la stratégie s'est-elle appliquée",
+          "une GPO liée est-elle une preuve",
+          "vérifier les stratégies appliquées"
+        ],
+        "syntax": [],
+        "aliases": [
+          "gpresult",
+          "RSoP"
+        ]
+      },
+      "disambiguation": "link is scope; result is evidence",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Ask for a dated gpresult report from the machine",
+          "effect": "Without a result from WS-01 the conclusion stays \"cannot confirm\".",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "GPO linked + enabled ⇒ applied",
+            "after": "GPO linked (scope) │ applied? only a gpresult from WS-01 shows it"
+          },
+          "why": {
+            "idea": "Configuration says what should happen; a report from the machine says what did.",
+            "mistake": "Treating a link as proof, or a missing report as a failure."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i07-applied-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · gpresult",
+              "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult",
+              "claim": "gpresult displays the Resultant Set of Policy information for a user and computer."
+            },
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a document is examined, it does not prove a behaviour."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-applied-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-applied-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i07-applied-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.policy.scope",
+        "infra.evidence.scoped-conclusion"
+      ]
+    },
+    {
+      "id": "infra.linux.status-vs-history",
+      "track": "infra",
+      "moduleIds": [
+        "I08"
+      ],
+      "title": "Tell a service's state now from its past failures",
+      "formalTerm": "Unit state vs journal history",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "is nginx running now",
+          "it failed this morning is it down",
+          "systemctl status versus journal",
+          "did the service ever fail"
+        ],
+        "fr": [
+          "nginx tourne-t-il maintenant",
+          "il a planté ce matin est-il arrêté",
+          "statut ou historique du service"
+        ],
+        "syntax": [],
+        "aliases": [
+          "active (running)",
+          "journal"
+        ]
+      },
+      "disambiguation": "state now vs history",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "systemctl status nginx (now) · journalctl -u nginx (history)",
+          "effect": "\"active (running) since 07:42\" is the current state; the journal keeps the failures at 07:31 and 07:36.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "nginx failed at 07:31 ⇒ down",
+            "after": "Active: active (running) since 07:42 │ journal: failed 07:31, 07:36"
+          },
+          "why": {
+            "idea": "The Active line describes now; the journal is a dated history.",
+            "mistake": "Reading an old failure as the current state, or the current state as \"never failed\"."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "term-18-infra-now-vs-history-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "freedesktop.org · systemctl(1)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html",
+              "claim": "systemctl status shows the runtime status of a unit, followed by its most recent journal lines."
+            },
+            {
+              "title": "freedesktop.org · journalctl(1)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html",
+              "claim": "journalctl -u shows the journal entries of the given unit."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-now-vs-history-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-now-vs-history-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-now-vs-history-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.linux.status-fields",
+        "infra.linux.journal-errors"
+      ]
+    },
+    {
+      "id": "infra.linux.status-fields",
+      "track": "infra",
+      "moduleIds": [
+        "I08"
+      ],
+      "title": "Read the fields of systemctl status",
+      "formalTerm": "Loaded, Active, Main PID",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "what does systemctl status show",
+          "main PID of a service",
+          "will the service start at boot",
+          "which unit failed"
+        ],
+        "fr": [
+          "que montre systemctl status",
+          "PID principal d'un service",
+          "le service démarre-t-il au boot"
+        ],
+        "syntax": [],
+        "aliases": [
+          "Main PID",
+          "enabled",
+          "systemctl --failed"
+        ]
+      },
+      "disambiguation": "boot setting vs state now vs PID",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "systemctl status nginx · systemctl is-enabled nginx · systemctl --failed",
+          "effect": "Reads Main PID 812, \"enabled\" for boot, and portal-backup.service as the failed unit.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "nginx fields → ?",
+            "after": "Loaded: enabled (boot) │ Active: active (running) │ Main PID: 812"
+          },
+          "why": {
+            "idea": "enabled is about boot; active is about now; Main PID is the parent process, not a worker.",
+            "mistake": "Taking a worker PID for the main one, or \"enabled\" for \"running\"."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "term-18-infra-status-fields-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "freedesktop.org · systemctl(1)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html",
+              "claim": "systemctl is-enabled reports whether a unit is enabled to start at boot; --failed lists units in a failed state."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-status-fields-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-status-fields-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-status-fields-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.linux.status-vs-history"
+      ]
+    },
+    {
+      "id": "infra.linux.journal-errors",
+      "track": "infra",
+      "moduleIds": [
+        "I08"
+      ],
+      "title": "Find the cause in one unit's error lines",
+      "formalTerm": "journalctl unit and priority filters",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "why did the backup fail",
+          "show only errors in the journal",
+          "journalctl for one service",
+          "find the cause of a failed unit"
+        ],
+        "fr": [
+          "pourquoi la sauvegarde a échoué",
+          "afficher seulement les erreurs du journal",
+          "journal d'un seul service"
+        ],
+        "syntax": [],
+        "aliases": [
+          "journalctl -p err",
+          "journalctl -u"
+        ]
+      },
+      "disambiguation": "unit filter + priority filter",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "journalctl -u portal-backup -p err",
+          "effect": "Shows \"No space left on device\" as the cause of the failed backup.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "journalctl (everything)",
+            "after": "journalctl -u portal-backup -p err → tar: Cannot write: No space left on device"
+          },
+          "why": {
+            "idea": "-u narrows to one unit, -p err to error lines; the cause is in those lines, not in the last few.",
+            "mistake": "Using the script name as the unit, or reading the last lines as \"the errors\"."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "term-18-infra-journal-cause-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "freedesktop.org · journalctl(1)",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html",
+              "claim": "journalctl -u filters by unit; -p filters by message priority, e.g. err."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-journal-cause-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-journal-cause-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-journal-cause-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.linux.status-vs-history",
+        "infra.linux.disk-df-du"
+      ]
+    },
+    {
+      "id": "infra.linux.disk-df-du",
+      "track": "infra",
+      "moduleIds": [
+        "I08"
+      ],
+      "title": "Tell a full filesystem from the folder that fills it",
+      "formalTerm": "df vs du",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which disk is full",
+          "what fills /var",
+          "df versus du",
+          "how much space is left"
+        ],
+        "fr": [
+          "quel disque est plein",
+          "qu'est-ce qui remplit /var",
+          "différence entre df et du"
+        ],
+        "syntax": [],
+        "aliases": [
+          "df -h",
+          "du -h"
+        ]
+      },
+      "disambiguation": "filesystem fullness vs folder usage",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "df -h (which filesystem) · du -h -d 1 /var (which folder)",
+          "effect": "df shows /var at 96 %, 422M free; du shows /var/backups using 8.5G.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "/var full? why?",
+            "after": "df: /dev/sdb1 /var 96% (422M free) │ du: /var/backups 8.5G"
+          },
+          "why": {
+            "idea": "df reports a filesystem's size, use and free space; du adds up what folders use.",
+            "mistake": "Reading a folder total as free space, or the root filesystem for /var."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "term-18-infra-df-du-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org · df(1)",
+              "url": "https://man7.org/linux/man-pages/man1/df.1.html",
+              "claim": "df reports file system disk space usage."
+            },
+            {
+              "title": "man7.org · du(1)",
+              "url": "https://man7.org/linux/man-pages/man1/du.1.html",
+              "claim": "du estimates the space used by files and directories."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-df-du-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-df-du-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "term-18-infra-df-du-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.linux.journal-errors"
+      ]
+    },
+    {
+      "id": "infra.storage.disk-to-datastore",
+      "track": "infra",
+      "moduleIds": [
+        "I09"
+      ],
+      "title": "Follow a guest's disks to the storage device",
+      "formalTerm": "Virtual disk, datastore, storage device",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "where are the VM disks",
+          "which device backs the datastore",
+          "is the NAS the file server",
+          "datastore versus host"
+        ],
+        "fr": [
+          "où sont les disques de la VM",
+          "quel équipement porte le datastore",
+          "le NAS est-il le serveur de fichiers"
+        ],
+        "syntax": [],
+        "aliases": [
+          "datastore",
+          "NFS",
+          "NAS"
+        ]
+      },
+      "disambiguation": "guest → datastore → storage device",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "vCenter > VM > Datastore; Storage > DS-01 > Backed by",
+          "effect": "FILE-01's disks are on DS-01, an NFS datastore served by NAS-01; FILE-01 still serves the share.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "FILE-01 disks → ?",
+            "after": "FILE-01 → DS-01 (datastore) → NAS-01 (device)"
+          },
+          "why": {
+            "idea": "The host runs the guest, the datastore holds its disks, the storage device holds the datastore.",
+            "mistake": "Taking the host or the NAS for the datastore, or the NAS for the file server."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i09-datastore-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Broadcom · vCenter inventory structure",
+              "url": "https://knowledge.broadcom.com/external/article/396592",
+              "claim": "A virtual machine is listed under the host that runs it in the Hosts and Clusters inventory."
+            },
+            {
+              "title": "NIST SP 800-53 Rev. 5 · CM-8 System component inventory",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "CM-8 asks for a documented inventory of system components that is accurate and kept current."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i09-datastore-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i09-datastore-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i09-datastore-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.locate.service-host",
+        "infra.storage.permission-summary"
+      ]
+    },
+    {
+      "id": "infra.storage.permission-summary",
+      "track": "infra",
+      "moduleIds": [
+        "I09"
+      ],
+      "title": "Read a share permissions summary within its limits",
+      "formalTerm": "Access control list summary",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "who can modify the share",
+          "does the summary cover subfolders",
+          "permission means the backup ran",
+          "read a share ACL"
+        ],
+        "fr": [
+          "qui peut modifier le partage",
+          "le résumé couvre-t-il les sous-dossiers",
+          "lire les droits d'un partage"
+        ],
+        "syntax": [],
+        "aliases": [
+          "ACL",
+          "NTFS"
+        ]
+      },
+      "disambiguation": "what it lists, nothing more",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Directory > \\\\FILE-01\\Reports > Security + limits",
+          "effect": "Names who may read and modify, and states the summary's limits: top level, NTFS only, no activity.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "svc-backup can read ⇒ backup ran",
+            "after": "svc-backup: Read (permission) │ backup ran? needs a job record"
+          },
+          "why": {
+            "idea": "A permissions summary says who may; it says nothing about who did, or about folders it does not list.",
+            "mistake": "Treating a permission as activity, or the top level as the whole tree."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i09-permissions-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn · Access control lists",
+              "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists",
+              "claim": "An access control list is a list of entries, each naming a trustee and the access rights allowed or denied."
+            },
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a document is examined, it does not prove a behaviour."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i09-permissions-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i09-permissions-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i09-permissions-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.ad.effective-access",
+        "infra.storage.disk-to-datastore"
+      ]
+    },
+    {
+      "id": "infra.continuity.placement-change",
+      "track": "infra",
+      "moduleIds": [
+        "I11"
+      ],
+      "title": "Read placement as dated: guests move",
+      "formalTerm": "Dated placement",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "did the VM move",
+          "two inventories disagree",
+          "where was the server in March",
+          "is placement permanent"
+        ],
+        "fr": [
+          "la VM a-t-elle été déplacée",
+          "deux inventaires différents",
+          "où était le serveur en mars"
+        ],
+        "syntax": [],
+        "aliases": [
+          "migration",
+          "vMotion"
+        ]
+      },
+      "disambiguation": "placement at a date",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Virtualization > guest > switch inventory date",
+          "effect": "FILE-01 was on HV-01 on 1 March and on HV-02 on 15 June.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "FILE-01 host → ?",
+            "after": "2025-03-01 → HV-01 │ 2025-06-15 → HV-02"
+          },
+          "why": {
+            "idea": "Each inventory is true at its own date; a guest can be moved between hosts.",
+            "mistake": "Assuming placement is fixed, or that one of two dated inventories must be wrong."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i11-placement-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Broadcom · vCenter inventory structure",
+              "url": "https://knowledge.broadcom.com/external/article/396592",
+              "claim": "A virtual machine is listed under the host that runs it in the Hosts and Clusters inventory."
+            },
+            {
+              "title": "NIST SP 800-53 Rev. 5 · CM-8 System component inventory",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "CM-8 asks for a documented inventory of system components that is accurate and kept current."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-placement-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-placement-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-placement-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.locate.service-host",
+        "infra.continuity.logical-dependency"
+      ]
+    },
+    {
+      "id": "infra.continuity.logical-dependency",
+      "track": "infra",
+      "moduleIds": [
+        "I11"
+      ],
+      "title": "Tell a dependency from a shared host",
+      "formalTerm": "Logical dependency",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "what breaks if the DCs stop",
+          "does the web server depend on the file server",
+          "dependency versus same host",
+          "impact of losing directory"
+        ],
+        "fr": [
+          "qu'est-ce qui casse si les DC s'arrêtent",
+          "dépendance ou même hôte",
+          "impact de la perte de l'annuaire"
+        ],
+        "syntax": [],
+        "aliases": [
+          "dependency",
+          "dépendance"
+        ]
+      },
+      "disambiguation": "recorded need, not co-location",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Services > guest > application dependencies",
+          "effect": "WEB-01, FILE-01 and VC-01 depend on SVC-DIR; WEB-01 does not depend on FILE-01.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "DCs stop → ?",
+            "after": "SVC-DIR down → files (auth), portal (names), management affected"
+          },
+          "why": {
+            "idea": "A dependency is a recorded need of one service on another, wherever both run.",
+            "mistake": "Reading co-location as dependency, or ignoring a dependency on another host."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i11-dependency-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-34 Rev. 1 · Contingency planning guide",
+              "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+              "claim": "A business impact analysis identifies the dependencies and interdependencies between system components."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-dependency-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-dependency-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i11-dependency-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.continuity.placement-change",
+        "infra.locate.service-host"
+      ]
+    },
+    {
+      "id": "infra.handover.parts",
+      "track": "infra",
+      "moduleIds": [
+        "I12"
+      ],
+      "title": "Write a handover with evidence, limit and next step",
+      "formalTerm": "Scoped handover",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "how to write the handover",
+          "what goes in the conclusion",
+          "what limitation should I state",
+          "next action after a finding"
+        ],
+        "fr": [
+          "comment rédiger la passation",
+          "quelle limite indiquer",
+          "prochaine action après un constat"
+        ],
+        "syntax": [],
+        "aliases": [
+          "passation"
+        ]
+      },
+      "disambiguation": "scope, evidence, conclusion, limit, next action",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Evidence > records → one limitation + one next action",
+          "effect": "States what the records show, one limitation (no completeness claim) and the record to request.",
+          "beforeAfter": {
+            "kind": "text",
+            "before": "FILE-01 non-compliant (audit opinion)",
+            "after": "Scoped review: no FILE-01 restore test in the register │ limit: no completeness claim │ next: request a dated report"
+          },
+          "why": {
+            "idea": "A handover reports the scope and the records; it never awards an opinion or a certification.",
+            "mistake": "Overreaching (\"failed\", \"non-compliant\") or attaching everything instead of naming the gap."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i12-handover-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a document is examined, it does not prove a behaviour."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i12-handover-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i12-handover-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i12-handover-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.evidence.scoped-conclusion",
+        "infra.handover.changed-data"
+      ]
+    },
+    {
+      "id": "infra.handover.changed-data",
+      "track": "infra",
+      "moduleIds": [
+        "I12"
+      ],
+      "title": "Re-read the conclusion when a record is added",
+      "formalTerm": "Updated evidence",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "a new report arrived",
+          "does the new record change the conclusion",
+          "update the finding",
+          "late restore report"
+        ],
+        "fr": [
+          "un nouveau rapport est arrivé",
+          "le nouvel élément change-t-il la conclusion",
+          "mettre à jour le constat"
+        ],
+        "syntax": [],
+        "aliases": [
+          "updated evidence",
+          "nouvel élément"
+        ]
+      },
+      "disambiguation": "subject, date, outcome of the new record",
+      "answers": [
+        {
+          "profile": "infra-lab",
+          "answer": "Evidence > new record: subject, date, outcome → conclusion",
+          "effect": "A new in-period success confirms; an expired or failed report changes the answer differently.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "new report → ?",
+            "after": "in period + success → confirmed │ expired → cannot confirm │ failed → restore failed"
+          },
+          "why": {
+            "idea": "Each new record is read for its subject, date and outcome before the conclusion changes.",
+            "mistake": "Keeping the old conclusion, or accepting a report outside the period."
+          },
+          "tryScene": {
+            "engine": "infra",
+            "scenarioId": "infra-i12-changed-data-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53A Rev. 5 · assessment methods (background)",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+              "claim": "Examine, interview and test are distinct assessment methods; a document is examined, it does not prove a behaviour."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i12-changed-data-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i12-changed-data-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "infra",
+          "scenarioId": "infra-i12-changed-data-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "infra.handover.parts",
+        "infra.evidence.backup-vs-restore"
+      ]
+    }
+  ]
+}

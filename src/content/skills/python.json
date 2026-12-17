@@ -1,0 +1,3485 @@
+{
+  "track": "python",
+  "skills": [
+    {
+      "id": "python.names.assign",
+      "track": "python",
+      "moduleIds": [
+        "P01"
+      ],
+      "title": "Give a value a name",
+      "formalTerm": "Assignment (name binding)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "store a value in a variable",
+          "assign a variable in python",
+          "what does b = a do",
+          "swap two variables",
+          "rebind a variable"
+        ],
+        "fr": [
+          "créer une variable en python",
+          "affecter une valeur",
+          "échanger deux variables"
+        ],
+        "syntax": [
+          "x = 5",
+          "a, b = b, a"
+        ],
+        "aliases": [
+          "variable",
+          "assignment",
+          "binding"
+        ]
+      },
+      "disambiguation": "binding a name, not comparing (==)",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "total = 0\na, b = b, a",
+          "effect": "Binds the name on the left to the value on the right; a, b = b, a swaps two names.",
+          "tokens": [
+            {
+              "token": "total",
+              "meaning": "the name"
+            },
+            {
+              "token": "=",
+              "meaning": "bind (not \"equals\")"
+            },
+            {
+              "token": "0",
+              "meaning": "the value"
+            }
+          ],
+          "why": {
+            "idea": "A name points to a value; assigning again moves the name, other names keep their value.",
+            "mistake": "Swapping with a = b then b = a: the first line loses a's value."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p01-rebind-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Numbers and variables",
+              "url": "https://docs.python.org/3/tutorial/introduction.html#numbers",
+              "claim": "The equal sign (=) is used to assign a value to a variable."
+            },
+            {
+              "title": "Language reference · Assignment statements",
+              "url": "https://docs.python.org/3/reference/simple_stmts.html#assignment-statements",
+              "claim": "Assignment binds names to objects; the right side is evaluated first."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-rebind-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-rebind-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-rebind-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.list.alias",
+        "python.function.scope"
+      ]
+    },
+    {
+      "id": "python.numbers.division",
+      "track": "python",
+      "moduleIds": [
+        "P01"
+      ],
+      "title": "Divide, floor-divide and get a remainder",
+      "formalTerm": "True division, floor division, modulo",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "divide two numbers in python",
+          "integer division",
+          "get the remainder of a division",
+          "why does 7 / 2 give 3.5",
+          "round down a division"
+        ],
+        "fr": [
+          "division entière en python",
+          "reste de la division",
+          "modulo python"
+        ],
+        "syntax": [
+          "7 / 2",
+          "7 // 2",
+          "7 % 2"
+        ],
+        "aliases": [
+          "modulo",
+          "floor division",
+          "//",
+          "%"
+        ]
+      },
+      "disambiguation": "arithmetic, not string formatting with %",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "q = n // d\nr = n % d",
+          "effect": "/ always returns a float; // floors to a whole number; % gives the remainder.",
+          "tokens": [
+            {
+              "token": "/",
+              "meaning": "true division (float)"
+            },
+            {
+              "token": "//",
+              "meaning": "floor division"
+            },
+            {
+              "token": "%",
+              "meaning": "remainder"
+            }
+          ],
+          "why": {
+            "idea": "n == d * (n // d) + n % d holds for any ints.",
+            "mistake": "Expecting 7 / 2 to be 3, or // to round to the nearest."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p01-division-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Numbers",
+              "url": "https://docs.python.org/3/tutorial/introduction.html#numbers",
+              "claim": "Division (/) always returns a float; // does floor division and % returns the remainder."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-division-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-division-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-division-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.types.convert"
+      ]
+    },
+    {
+      "id": "python.types.check",
+      "track": "python",
+      "moduleIds": [
+        "P01"
+      ],
+      "title": "Check what type a value is",
+      "formalTerm": "type() and isinstance()",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "check the type of a variable",
+          "what type is this value",
+          "is this a string or a number",
+          "check if a value is an int",
+          "type of a variable python"
+        ],
+        "fr": [
+          "connaître le type d'une variable",
+          "vérifier si c'est un entier",
+          "type d'une valeur python"
+        ],
+        "syntax": [
+          "type(x)",
+          "isinstance(x, int)"
+        ],
+        "aliases": [
+          "type",
+          "isinstance",
+          "str",
+          "int",
+          "float",
+          "bool"
+        ]
+      },
+      "disambiguation": "the value's type, not its contents",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "type(value)\nisinstance(value, int)",
+          "effect": "type() names the class of a value; isinstance() tests it (bool counts as int).",
+          "tokens": [
+            {
+              "token": "type(value)",
+              "meaning": "<class 'str'>, <class 'int'>…"
+            },
+            {
+              "token": "isinstance(v, int)",
+              "meaning": "True or False"
+            }
+          ],
+          "why": {
+            "idea": "How a literal is written decides its type: quotes → str, a point → float.",
+            "mistake": "Thinking \"7\" (with quotes) is a number."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p01-type-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in functions · type",
+              "url": "https://docs.python.org/3/library/functions.html#type",
+              "claim": "With one argument, return the type of an object."
+            },
+            {
+              "title": "Built-in functions · isinstance",
+              "url": "https://docs.python.org/3/library/functions.html#isinstance",
+              "claim": "Return True if the object argument is an instance of the classinfo argument."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-type-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-type-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-type-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.types.convert"
+      ]
+    },
+    {
+      "id": "python.types.convert",
+      "track": "python",
+      "moduleIds": [
+        "P01"
+      ],
+      "title": "Turn text into a number (and back)",
+      "formalTerm": "Type conversion: int(), float(), str()",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "convert a string to an int",
+          "turn text into a number",
+          "convert number to string python",
+          "int from string",
+          "why does \"3\" * 4 give 3333"
+        ],
+        "fr": [
+          "convertir une chaîne en entier",
+          "transformer un texte en nombre",
+          "convertir un nombre en texte"
+        ],
+        "syntax": [
+          "int(\"42\")",
+          "float(\"2.5\")",
+          "str(10)"
+        ],
+        "aliases": [
+          "cast",
+          "conversion",
+          "int()",
+          "str()"
+        ]
+      },
+      "disambiguation": "changing a value's type, not rounding",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "n = int(text)\nlabel = str(n)",
+          "effect": "int() and float() read numbers from text; str() turns a value into text.",
+          "tokens": [
+            {
+              "token": "int(text)",
+              "meaning": "text → int (ValueError if not a number)"
+            },
+            {
+              "token": "str(n)",
+              "meaning": "value → text"
+            }
+          ],
+          "why": {
+            "idea": "Python never converts silently: \"3\" + 1 is a TypeError, \"3\" * 4 repeats text.",
+            "mistake": "Adding text and numbers, or multiplying text by an int by accident."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p01-convert-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in functions · int",
+              "url": "https://docs.python.org/3/library/functions.html#int",
+              "claim": "Return an integer object constructed from a number or a string."
+            },
+            {
+              "title": "Built-in functions · str",
+              "url": "https://docs.python.org/3/library/functions.html#func-str",
+              "claim": "Return a str version of object."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-convert-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-convert-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p01-convert-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.error.type-error",
+        "python.types.check"
+      ]
+    },
+    {
+      "id": "python.fstring.basic",
+      "track": "python",
+      "moduleIds": [
+        "P02"
+      ],
+      "title": "Build a message with an f-string",
+      "formalTerm": "Formatted string literal (f-string)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "insert a variable in a string",
+          "print a variable inside text",
+          "format a string with variables",
+          "string interpolation python",
+          "combine text and numbers in print"
+        ],
+        "fr": [
+          "insérer une variable dans une chaîne",
+          "f-string python",
+          "afficher une variable dans un texte"
+        ],
+        "syntax": [
+          "f\"{name}\"",
+          "f\"Hello {name}!\""
+        ],
+        "aliases": [
+          "f-string",
+          "interpolation",
+          "formatted string"
+        ]
+      },
+      "disambiguation": "text with values inserted, not the format spec",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "f\"{name} scored {score} points\"",
+          "effect": "Each {expression} inside f\"…\" is evaluated and its text is inserted.",
+          "tokens": [
+            {
+              "token": "f\"…\"",
+              "meaning": "an f-string: the f goes before the quote"
+            },
+            {
+              "token": "{name}",
+              "meaning": "replaced by the value of name"
+            }
+          ],
+          "why": {
+            "idea": "f-strings convert values for you: no str() or + needed.",
+            "mistake": "Forgetting the f: the braces stay as plain text."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p02-fstring-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Formatted string literals",
+              "url": "https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals",
+              "claim": "Prefix the string with f and write expressions as {expression}."
+            },
+            {
+              "title": "Lexical analysis · f-strings",
+              "url": "https://docs.python.org/3/reference/lexical_analysis.html#f-strings",
+              "claim": "Replacement fields are expressions delimited by curly braces."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-fstring-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-fstring-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-fstring-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.fstring.format-spec",
+        "python.types.convert"
+      ]
+    },
+    {
+      "id": "python.fstring.format-spec",
+      "track": "python",
+      "moduleIds": [
+        "P02"
+      ],
+      "title": "Round and align values in text",
+      "formalTerm": "Format specification mini-language",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show a number with 2 decimals",
+          "round a float when printing",
+          "align text in columns",
+          "pad a number with zeros",
+          "format a price in python"
+        ],
+        "fr": [
+          "afficher 2 décimales",
+          "aligner du texte en colonnes",
+          "formater un prix"
+        ],
+        "syntax": [
+          "f\"{x:.2f}\"",
+          "f\"{name:<8}\"",
+          "f\"{n:05d}\"",
+          "f\"{n:,}\""
+        ],
+        "aliases": [
+          "format spec",
+          ".2f",
+          "padding",
+          "alignment"
+        ]
+      },
+      "disambiguation": "display formatting, not round()",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "f\"{price:.2f}\"\nf\"{item:<8}{price:>6.2f}\"",
+          "effect": "After a colon: alignment (< > ^), width, then .Nf for N decimals.",
+          "tokens": [
+            {
+              "token": ":.2f",
+              "meaning": "fixed point, 2 decimals"
+            },
+            {
+              "token": ":<8",
+              "meaning": "left-aligned in 8 columns"
+            },
+            {
+              "token": ":>6",
+              "meaning": "right-aligned in 6"
+            }
+          ],
+          "why": {
+            "idea": "The spec changes only how the value is shown; the value itself is unchanged.",
+            "mistake": "Reading .2f as \"two digits in total\"."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p02-format-spec-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "string · Format specification mini-language",
+              "url": "https://docs.python.org/3/library/string.html#formatspec",
+              "claim": "The general form is [[fill]align][sign][width][,][.precision][type]."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-format-spec-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-format-spec-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-format-spec-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.fstring.basic"
+      ]
+    },
+    {
+      "id": "python.str.split-join",
+      "track": "python",
+      "moduleIds": [
+        "P02"
+      ],
+      "title": "Split text into a list, join it back",
+      "formalTerm": "str.split() and str.join()",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "split a string by comma",
+          "turn a sentence into a list of words",
+          "join a list into a string",
+          "split text into words python",
+          "join with a separator"
+        ],
+        "fr": [
+          "découper une chaîne",
+          "séparer par une virgule",
+          "joindre une liste en texte"
+        ],
+        "syntax": [
+          "line.split(\",\")",
+          "\" \".join(words)"
+        ],
+        "aliases": [
+          "split",
+          "join",
+          "csv line"
+        ]
+      },
+      "disambiguation": "text ↔ list, not slicing",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "parts = line.split(\",\")\n\" | \".join(parts)",
+          "effect": "split(sep) cuts text into a list; sep.join(list) glues strings with sep between.",
+          "tokens": [
+            {
+              "token": "split(\",\")",
+              "meaning": "cut at each comma"
+            },
+            {
+              "token": "split()",
+              "meaning": "cut at runs of spaces"
+            },
+            {
+              "token": "\" | \".join(xs)",
+              "meaning": "glue with \" | \""
+            }
+          ],
+          "why": {
+            "idea": "split() with no argument splits on whitespace and drops empty pieces.",
+            "mistake": "Calling split() on a comma-separated line and getting one piece."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p02-split-join-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in types · str.split",
+              "url": "https://docs.python.org/3/library/stdtypes.html#str.split",
+              "claim": "Return a list of the words in the string, using sep as the delimiter string."
+            },
+            {
+              "title": "Built-in types · str.join",
+              "url": "https://docs.python.org/3/library/stdtypes.html#str.join",
+              "claim": "Return a string which is the concatenation of the strings in iterable."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-split-join-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-split-join-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-split-join-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.str.methods"
+      ]
+    },
+    {
+      "id": "python.str.index-slice",
+      "track": "python",
+      "moduleIds": [
+        "P02"
+      ],
+      "title": "Read a letter or a piece of text",
+      "formalTerm": "Indexing and slicing strings",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "get the first letter of a string",
+          "get the last character",
+          "take part of a string",
+          "substring in python",
+          "characters 1 to 3 of a word"
+        ],
+        "fr": [
+          "premier caractère d'une chaîne",
+          "dernière lettre",
+          "extraire une partie du texte"
+        ],
+        "syntax": [
+          "s[0]",
+          "s[-1]",
+          "s[1:3]"
+        ],
+        "aliases": [
+          "substring",
+          "character"
+        ]
+      },
+      "disambiguation": "reading text by position, not searching it",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "word[0]\nword[-1]\nword[1:3]",
+          "effect": "Indexes start at 0, -1 is the last; a slice [start:stop] stops before stop.",
+          "tokens": [
+            {
+              "token": "word[0]",
+              "meaning": "first character"
+            },
+            {
+              "token": "word[-1]",
+              "meaning": "last character"
+            },
+            {
+              "token": "word[1:3]",
+              "meaning": "indexes 1 and 2"
+            }
+          ],
+          "why": {
+            "idea": "Think of indexes as pointing between characters: [1:3] keeps two.",
+            "mistake": "Starting to count at 1, or expecting the stop to be included."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p02-index-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Text (strings)",
+              "url": "https://docs.python.org/3/tutorial/introduction.html#text",
+              "claim": "Strings can be indexed, with the first character having index 0; slicing obtains substrings."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-index-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-index-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-index-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.slice.step",
+        "python.list.index"
+      ]
+    },
+    {
+      "id": "python.str.methods",
+      "track": "python",
+      "moduleIds": [
+        "P02"
+      ],
+      "title": "Clean text with string methods",
+      "formalTerm": "str methods return new strings",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "remove spaces around text",
+          "make a string uppercase",
+          "replace text in a string",
+          "why does upper() not change my string",
+          "trim whitespace python"
+        ],
+        "fr": [
+          "enlever les espaces autour",
+          "mettre en majuscules",
+          "remplacer du texte dans une chaîne"
+        ],
+        "syntax": [
+          "s.strip()",
+          "s.upper()",
+          "s.replace(\"a\", \"b\")"
+        ],
+        "aliases": [
+          "strip",
+          "upper",
+          "lower",
+          "replace",
+          "immutable"
+        ]
+      },
+      "disambiguation": "cleaning text, not splitting it",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "text = text.strip().lower()",
+          "effect": "strip(), lower(), replace()… return a new string; keep it by assigning.",
+          "tokens": [
+            {
+              "token": "strip()",
+              "meaning": "remove surrounding whitespace"
+            },
+            {
+              "token": "lower()",
+              "meaning": "lowercase copy"
+            },
+            {
+              "token": "text = …",
+              "meaning": "keep the result"
+            }
+          ],
+          "why": {
+            "idea": "Strings are immutable: a method never changes the string it is called on.",
+            "mistake": "Calling text.upper() on its own line and expecting text to change."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p02-methods-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in types · String methods",
+              "url": "https://docs.python.org/3/library/stdtypes.html#string-methods",
+              "claim": "Strings implement all of the common sequence operations, along with additional methods."
+            },
+            {
+              "title": "Python tutorial · Text (strings)",
+              "url": "https://docs.python.org/3/tutorial/introduction.html#text",
+              "claim": "Python strings cannot be changed: they are immutable."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-methods-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-methods-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p02-methods-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.str.split-join"
+      ]
+    },
+    {
+      "id": "python.list.append",
+      "track": "python",
+      "moduleIds": [
+        "P03"
+      ],
+      "title": "Add an item to a list",
+      "formalTerm": "list.append()",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "add an item to a list",
+          "append to a list in python",
+          "grow a list in a loop",
+          "add element at the end of a list",
+          "push to a list python"
+        ],
+        "fr": [
+          "ajouter un élément à une liste",
+          "append python",
+          "remplir une liste dans une boucle"
+        ],
+        "syntax": [
+          "xs.append(x)",
+          "xs.extend(more)"
+        ],
+        "aliases": [
+          "append",
+          "push",
+          "add to list"
+        ]
+      },
+      "disambiguation": "adds one item to the same list; returns None",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "squares.append(n * n)",
+          "effect": "Adds the value at the end of the same list object, and returns None.",
+          "tokens": [
+            {
+              "token": "squares",
+              "meaning": "the list (same object)"
+            },
+            {
+              "token": ".append(x)",
+              "meaning": "add x at the end"
+            }
+          ],
+          "why": {
+            "idea": "append changes the list in place: every name for that list sees the new item.",
+            "mistake": "Writing squares = squares.append(x): it stores None."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p03-append-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · More on lists",
+              "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
+              "claim": "list.append(x): add an item to the end of the list."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-append-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-append-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-append-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.list.alias",
+        "python.loop.for"
+      ]
+    },
+    {
+      "id": "python.loop.for",
+      "track": "python",
+      "moduleIds": [
+        "P03"
+      ],
+      "title": "Loop over every item of a list",
+      "formalTerm": "for loop",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "loop over a list",
+          "for each item in a list",
+          "iterate through a list python",
+          "sum the numbers of a list",
+          "repeat for every element"
+        ],
+        "fr": [
+          "parcourir une liste",
+          "boucle for python",
+          "pour chaque élément"
+        ],
+        "syntax": [
+          "for x in xs:"
+        ],
+        "aliases": [
+          "for loop",
+          "iterate",
+          "each"
+        ]
+      },
+      "disambiguation": "one pass per item; not a while loop",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "for x in prices:\n    total = total + x",
+          "effect": "Runs the indented block once per item, x naming each item in turn.",
+          "tokens": [
+            {
+              "token": "for x in prices:",
+              "meaning": "x takes each item"
+            },
+            {
+              "token": "indented block",
+              "meaning": "runs once per item"
+            }
+          ],
+          "why": {
+            "idea": "Only the indented lines repeat; the first non-indented line runs after the loop.",
+            "mistake": "Indenting print inside the loop, or overwriting total each pass."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p03-for-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · for statements",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements",
+              "claim": "Python's for statement iterates over the items of any sequence, in order."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-for-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-for-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-for-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.loop.range",
+        "python.loop.while"
+      ]
+    },
+    {
+      "id": "python.loop.range",
+      "track": "python",
+      "moduleIds": [
+        "P03"
+      ],
+      "title": "Count with range()",
+      "formalTerm": "range(start, stop, step)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "loop n times",
+          "count from 1 to 10 in python",
+          "range with a step",
+          "numbers from 0 to n",
+          "for i in range"
+        ],
+        "fr": [
+          "répéter n fois",
+          "compter de 1 à 10",
+          "range python"
+        ],
+        "syntax": [
+          "range(5)",
+          "range(1, 11)",
+          "range(0, 10, 2)"
+        ],
+        "aliases": [
+          "range",
+          "counter",
+          "loop n times"
+        ]
+      },
+      "disambiguation": "a counting sequence; stop is excluded",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "for i in range(1, 11):",
+          "effect": "Produces start, start + step, … and stops before stop.",
+          "tokens": [
+            {
+              "token": "range(5)",
+              "meaning": "0, 1, 2, 3, 4"
+            },
+            {
+              "token": "range(1, 11)",
+              "meaning": "1 … 10"
+            },
+            {
+              "token": "range(0, 10, 2)",
+              "meaning": "0, 2, 4, 6, 8"
+            }
+          ],
+          "why": {
+            "idea": "range(n) gives exactly n numbers, from 0 to n - 1: the valid indexes of a list of length n.",
+            "mistake": "Expecting the stop value to be included."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p03-range-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · The range() function",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#the-range-function",
+              "claim": "The given end point is never part of the generated sequence."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-range-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-range-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-range-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.loop.for",
+        "python.error.index-error"
+      ]
+    },
+    {
+      "id": "python.list.index",
+      "track": "python",
+      "moduleIds": [
+        "P03"
+      ],
+      "title": "Read an item of a list by position",
+      "formalTerm": "List indexing (0-based)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "get the last item of a list",
+          "get the first element of a list",
+          "list index in python",
+          "access an element by position",
+          "second item of a list"
+        ],
+        "fr": [
+          "dernier élément d'une liste",
+          "accéder à un élément par sa position",
+          "indice d'une liste"
+        ],
+        "syntax": [
+          "xs[0]",
+          "xs[-1]",
+          "len(xs)"
+        ],
+        "aliases": [
+          "index",
+          "position",
+          "last item"
+        ]
+      },
+      "disambiguation": "reading by position, not finding a position (.index())",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "fruits[0]\nfruits[-1]",
+          "effect": "Indexes run from 0 to len - 1; negative indexes count from the end.",
+          "tokens": [
+            {
+              "token": "fruits[0]",
+              "meaning": "first item"
+            },
+            {
+              "token": "fruits[-1]",
+              "meaning": "last item"
+            },
+            {
+              "token": "fruits[len(fruits)]",
+              "meaning": "IndexError: one past the end"
+            }
+          ],
+          "why": {
+            "idea": "A list of length n has indexes 0 … n - 1, so xs[len(xs)] is always out of range.",
+            "mistake": "Using xs[len(xs)] for the last item."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p03-index-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Lists",
+              "url": "https://docs.python.org/3/tutorial/introduction.html#lists",
+              "claim": "Lists can be indexed and sliced, like strings."
+            },
+            {
+              "title": "Built-in exceptions · IndexError",
+              "url": "https://docs.python.org/3/library/exceptions.html#IndexError",
+              "claim": "Raised when a sequence subscript is out of range."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-index-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-index-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-index-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.error.index-error",
+        "python.str.index-slice"
+      ]
+    },
+    {
+      "id": "python.list.alias",
+      "track": "python",
+      "moduleIds": [
+        "P03"
+      ],
+      "title": "Know when two names share one list",
+      "formalTerm": "Aliasing (same object, two names)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "why did my other list change too",
+          "copy a list in python",
+          "two variables same list",
+          "b = a changed a",
+          "list changed unexpectedly"
+        ],
+        "fr": [
+          "copier une liste",
+          "pourquoi ma liste a changé",
+          "deux variables même liste"
+        ],
+        "syntax": [
+          "b = a",
+          "b = a.copy()"
+        ],
+        "aliases": [
+          "alias",
+          "copy",
+          "reference",
+          "same object"
+        ]
+      },
+      "disambiguation": "one list, two names; not a copy",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "b = a          # same list\nc = a.copy()   # new list",
+          "effect": "b = a gives the same list a second name; a.copy() makes a new list.",
+          "tokens": [
+            {
+              "token": "b = a",
+              "meaning": "one list, two names (same #id)"
+            },
+            {
+              "token": "a.copy()",
+              "meaning": "a second, independent list"
+            }
+          ],
+          "why": {
+            "idea": "Assignment never copies: changes through one name show through every other name.",
+            "mistake": "Expecting b = a to make a copy."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p03-alias-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Programming FAQ · Why did changing list y also change list x?",
+              "url": "https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x",
+              "claim": "Assignment creates a reference to the same object; it never copies."
+            },
+            {
+              "title": "Data model · Objects, values and types",
+              "url": "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types",
+              "claim": "Every object has an identity; the is operator compares identities."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-alias-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-alias-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-alias-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.compare.eq-vs-is",
+        "python.list.append"
+      ]
+    },
+    {
+      "id": "python.loop.while",
+      "track": "python",
+      "moduleIds": [
+        "P03"
+      ],
+      "title": "Repeat while a condition holds",
+      "formalTerm": "while loop",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "repeat until a condition",
+          "while loop in python",
+          "my loop never stops",
+          "count down with a loop",
+          "infinite loop python"
+        ],
+        "fr": [
+          "boucle while python",
+          "répéter tant que",
+          "ma boucle ne s'arrête jamais"
+        ],
+        "syntax": [
+          "while count > 0:",
+          "break"
+        ],
+        "aliases": [
+          "while",
+          "loop until",
+          "infinite loop"
+        ]
+      },
+      "disambiguation": "repeats on a condition, not over items",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "while count > 0:\n    count = count - 1",
+          "effect": "Re-checks the condition before each pass; stops when it is False.",
+          "tokens": [
+            {
+              "token": "while count > 0:",
+              "meaning": "test before each pass"
+            },
+            {
+              "token": "count = count - 1",
+              "meaning": "move toward the stop"
+            }
+          ],
+          "why": {
+            "idea": "Something inside the loop must change the condition, or the loop never ends.",
+            "mistake": "Forgetting to update the counter, or updating it outside the loop."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p03-while-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · First steps towards programming",
+              "url": "https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming",
+              "claim": "The while loop executes as long as the condition remains true."
+            },
+            {
+              "title": "Python tutorial · break and continue",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements-and-else-clauses-on-loops",
+              "claim": "break exits the innermost enclosing loop."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-while-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-while-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p03-while-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.loop.for"
+      ]
+    },
+    {
+      "id": "python.if.elif-else",
+      "track": "python",
+      "moduleIds": [
+        "P04"
+      ],
+      "title": "Choose between branches",
+      "formalTerm": "if / elif / else",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "if else in python",
+          "several conditions in a row",
+          "elif statement",
+          "choose a branch based on a value",
+          "if elif else order"
+        ],
+        "fr": [
+          "condition si sinon",
+          "if elif else python",
+          "plusieurs conditions"
+        ],
+        "syntax": [
+          "if x > 0:",
+          "elif x == 0:",
+          "else:"
+        ],
+        "aliases": [
+          "if",
+          "elif",
+          "else",
+          "branch"
+        ]
+      },
+      "disambiguation": "one branch runs: the first true one",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "if score >= 90:\n    grade = \"top\"\nelif score >= 50:\n    grade = \"pass\"\nelse:\n    grade = \"retry\"",
+          "effect": "Tests from the top; the first true test runs its block, the rest is skipped.",
+          "tokens": [
+            {
+              "token": "if",
+              "meaning": "first test"
+            },
+            {
+              "token": "elif",
+              "meaning": "tested only if everything above was False"
+            },
+            {
+              "token": "else",
+              "meaning": "runs when no test was True"
+            }
+          ],
+          "why": {
+            "idea": "Put the strictest test first: later branches never run after a match.",
+            "mistake": "Testing score >= 50 before score >= 90."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p04-branch-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · if statements",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements",
+              "claim": "There can be zero or more elif parts, and the else part is optional."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-branch-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-branch-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-branch-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.bool.and-or",
+        "python.bool.truthiness"
+      ]
+    },
+    {
+      "id": "python.bool.truthiness",
+      "track": "python",
+      "moduleIds": [
+        "P04"
+      ],
+      "title": "Know what counts as true or false",
+      "formalTerm": "Truth value testing (truthiness)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "is an empty list false",
+          "check if a list is empty",
+          "what is falsy in python",
+          "if not my_list",
+          "is \"0\" true"
+        ],
+        "fr": [
+          "liste vide est fausse",
+          "tester si une liste est vide",
+          "valeurs fausses en python"
+        ],
+        "syntax": [
+          "if items:",
+          "if not text:",
+          "bool(x)"
+        ],
+        "aliases": [
+          "truthy",
+          "falsy",
+          "empty"
+        ]
+      },
+      "disambiguation": "emptiness, not equality with False",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "if items:\n    print(\"not empty\")",
+          "effect": "Empty containers, 0, 0.0, \"\" and None are false; everything else is true.",
+          "tokens": [
+            {
+              "token": "if items:",
+              "meaning": "True when items is not empty"
+            },
+            {
+              "token": "bool(x)",
+              "meaning": "shows the truth value"
+            }
+          ],
+          "why": {
+            "idea": "\"0\", \" \" and [0] are not empty, so they are true.",
+            "mistake": "Thinking text like \"0\" or \"False\" is false."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p04-truthy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in types · Truth value testing",
+              "url": "https://docs.python.org/3/library/stdtypes.html#truth-value-testing",
+              "claim": "Empty sequences and collections, zero numbers and None are considered false."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-truthy-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-truthy-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-truthy-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.if.elif-else"
+      ]
+    },
+    {
+      "id": "python.compare.eq-vs-is",
+      "track": "python",
+      "moduleIds": [
+        "P04"
+      ],
+      "title": "Compare values with == (and identity with is)",
+      "formalTerm": "== versus is",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "difference between == and is",
+          "compare two lists in python",
+          "when to use is None",
+          "is vs equals",
+          "check if two variables are the same object"
+        ],
+        "fr": [
+          "différence entre == et is",
+          "comparer deux listes",
+          "tester None en python"
+        ],
+        "syntax": [
+          "a == b",
+          "a is b",
+          "x is None"
+        ],
+        "aliases": [
+          "is",
+          "==",
+          "identity",
+          "equality"
+        ]
+      },
+      "disambiguation": "value equality versus same object",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "a == b       # same value?\nx is None    # same object?",
+          "effect": "== compares values; is compares identity (the same object, same #id).",
+          "tokens": [
+            {
+              "token": "==",
+              "meaning": "equal values"
+            },
+            {
+              "token": "is",
+              "meaning": "same object"
+            },
+            {
+              "token": "is None",
+              "meaning": "the usual identity check"
+            }
+          ],
+          "why": {
+            "idea": "Two lists built separately can be equal (==) without being the same object (is).",
+            "mistake": "Using is to compare numbers or strings."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p04-is-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Language reference · Identity comparisons",
+              "url": "https://docs.python.org/3/reference/expressions.html#is-not",
+              "claim": "x is y is true if and only if x and y are the same object."
+            },
+            {
+              "title": "Language reference · Value comparisons",
+              "url": "https://docs.python.org/3/reference/expressions.html#value-comparisons",
+              "claim": "The operators <, >, ==, >=, <=, and != compare the values of two objects."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-is-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-is-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-is-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.list.alias"
+      ]
+    },
+    {
+      "id": "python.bool.and-or",
+      "track": "python",
+      "moduleIds": [
+        "P04"
+      ],
+      "title": "Combine conditions with and / or",
+      "formalTerm": "Boolean operators",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "two conditions in one if",
+          "and or in python",
+          "check both conditions",
+          "either condition is true",
+          "combine conditions python"
+        ],
+        "fr": [
+          "deux conditions dans un if",
+          "et ou en python",
+          "combiner des conditions"
+        ],
+        "syntax": [
+          "a and b",
+          "a or b",
+          "not a"
+        ],
+        "aliases": [
+          "and",
+          "or",
+          "not",
+          "boolean"
+        ]
+      },
+      "disambiguation": "logic between tests, not bitwise & |",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "if age >= 18 and member:",
+          "effect": "and needs both sides true; or needs at least one; not flips.",
+          "tokens": [
+            {
+              "token": "and",
+              "meaning": "both must be true"
+            },
+            {
+              "token": "or",
+              "meaning": "at least one"
+            },
+            {
+              "token": "not",
+              "meaning": "opposite"
+            }
+          ],
+          "why": {
+            "idea": "and / or stop early and return one of their operands: 0 or \"default\" gives \"default\".",
+            "mistake": "Writing or where both conditions are required."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p04-and-or-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Language reference · Boolean operations",
+              "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations",
+              "claim": "x and y: if x is false, return x; otherwise evaluate and return y."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-and-or-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-and-or-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p04-and-or-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.if.elif-else"
+      ]
+    },
+    {
+      "id": "python.function.def-return",
+      "track": "python",
+      "moduleIds": [
+        "P05"
+      ],
+      "title": "Define a function that returns a value",
+      "formalTerm": "def and return",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "define a function in python",
+          "return a value from a function",
+          "write my own function",
+          "function with parameters",
+          "def return python"
+        ],
+        "fr": [
+          "définir une fonction",
+          "retourner une valeur",
+          "créer une fonction python"
+        ],
+        "syntax": [
+          "def area(w, h):",
+          "return w * h"
+        ],
+        "aliases": [
+          "def",
+          "function",
+          "return",
+          "parameter"
+        ]
+      },
+      "disambiguation": "returning a value, not printing it",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "def area(w, h):\n    return w * h",
+          "effect": "def names a block with parameters; return hands a value back to the caller.",
+          "tokens": [
+            {
+              "token": "def area(w, h):",
+              "meaning": "name and parameters"
+            },
+            {
+              "token": "return w * h",
+              "meaning": "value given back to the call"
+            }
+          ],
+          "why": {
+            "idea": "Each call gets its own frame on the call stack; return pops it.",
+            "mistake": "Printing inside the function instead of returning."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p05-def-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Defining functions",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+              "claim": "The keyword def introduces a function definition; return returns with a value."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-def-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-def-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-def-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.function.print-vs-return",
+        "python.function.arguments"
+      ]
+    },
+    {
+      "id": "python.function.print-vs-return",
+      "track": "python",
+      "moduleIds": [
+        "P05"
+      ],
+      "title": "Know print from return",
+      "formalTerm": "print() versus return",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "why does my function return none",
+          "difference between print and return",
+          "function prints but result is None",
+          "return vs print python",
+          "None after calling my function"
+        ],
+        "fr": [
+          "différence entre print et return",
+          "ma fonction renvoie None",
+          "pourquoi None python"
+        ],
+        "syntax": [
+          "return x",
+          "print(x)"
+        ],
+        "aliases": [
+          "None",
+          "print"
+        ]
+      },
+      "disambiguation": "showing a value versus giving it back",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "return x * 2   # not print(x * 2)",
+          "effect": "print shows text on screen; return gives a value to the caller. No return means None.",
+          "tokens": [
+            {
+              "token": "print(...)",
+              "meaning": "display only"
+            },
+            {
+              "token": "return ...",
+              "meaning": "value of the call"
+            },
+            {
+              "token": "(no return)",
+              "meaning": "the call gives None"
+            }
+          ],
+          "why": {
+            "idea": "A function without return statement returns None.",
+            "mistake": "Using a function that prints as if it returned the value."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p05-print-return-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Defining functions",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+              "claim": "Falling off the end of a function returns None."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-print-return-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-print-return-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-print-return-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.function.def-return"
+      ]
+    },
+    {
+      "id": "python.function.default-args",
+      "track": "python",
+      "moduleIds": [
+        "P05"
+      ],
+      "title": "Give a parameter a default value",
+      "formalTerm": "Default argument values",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "optional parameter in python",
+          "default value for an argument",
+          "function with a default parameter",
+          "make an argument optional",
+          "keyword argument default"
+        ],
+        "fr": [
+          "paramètre par défaut",
+          "argument optionnel python",
+          "valeur par défaut d'un paramètre"
+        ],
+        "syntax": [
+          "def greet(name, greeting=\"Hello\"):"
+        ],
+        "aliases": [
+          "default",
+          "optional argument",
+          "keyword argument"
+        ]
+      },
+      "disambiguation": "used only when the call leaves it out",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "def greet(name, greeting=\"Hello\"):",
+          "effect": "A parameter with = value is optional; a passed argument replaces the default.",
+          "tokens": [
+            {
+              "token": "greeting=\"Hello\"",
+              "meaning": "default used when omitted"
+            },
+            {
+              "token": "greet(\"x\", \"Hi\")",
+              "meaning": "\"Hi\" replaces the default"
+            }
+          ],
+          "why": {
+            "idea": "Defaults are evaluated once, at def time: never use a mutable default like [].",
+            "mistake": "Expecting the default to win over a passed argument."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p05-default-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Default argument values",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+              "claim": "The default value is evaluated only once."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-default-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-default-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-default-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.function.arguments"
+      ]
+    },
+    {
+      "id": "python.function.scope",
+      "track": "python",
+      "moduleIds": [
+        "P05"
+      ],
+      "title": "Know local from global names",
+      "formalTerm": "Local and global scope",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "why did my variable not change in a function",
+          "local vs global variable",
+          "change a global variable in a function",
+          "variable scope python",
+          "UnboundLocalError"
+        ],
+        "fr": [
+          "variable locale ou globale",
+          "portée des variables python",
+          "modifier une variable globale"
+        ],
+        "syntax": [
+          "global count"
+        ],
+        "aliases": [
+          "scope",
+          "local",
+          "global",
+          "namespace"
+        ]
+      },
+      "disambiguation": "which frame a name lives in",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "def bump():\n    count = 100   # local to bump",
+          "effect": "A name assigned in a function is local to that call; the global name is untouched.",
+          "tokens": [
+            {
+              "token": "count = 100 (inside)",
+              "meaning": "a new local name"
+            },
+            {
+              "token": "global count",
+              "meaning": "opt in to the global name"
+            }
+          ],
+          "why": {
+            "idea": "Each call has its own frame: watch it appear and vanish in the frames panel.",
+            "mistake": "Expecting an assignment inside a function to change the global variable."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p05-scope-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Python scopes and namespaces",
+              "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+              "claim": "Assignments always go into the innermost scope unless declared global."
+            },
+            {
+              "title": "Execution model · Naming and binding",
+              "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding",
+              "claim": "If a name is bound in a block, it is a local variable of that block."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-scope-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-scope-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-scope-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.function.def-return",
+        "python.names.assign"
+      ]
+    },
+    {
+      "id": "python.function.arguments",
+      "track": "python",
+      "moduleIds": [
+        "P05"
+      ],
+      "title": "Call a function with the right arguments",
+      "formalTerm": "Positional and keyword arguments",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "missing required positional argument",
+          "pass arguments to a function",
+          "takes 1 positional argument but 2 were given",
+          "call a function with keyword arguments",
+          "wrong number of arguments"
+        ],
+        "fr": [
+          "argument manquant",
+          "passer des arguments à une fonction",
+          "nombre d'arguments incorrect"
+        ],
+        "syntax": [
+          "total(3, 4)",
+          "total(price=3, qty=4)"
+        ],
+        "aliases": [
+          "argument",
+          "positional",
+          "keyword"
+        ]
+      },
+      "disambiguation": "matching a call to its parameters",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "total(price, qty)\ntotal(qty=4, price=3)",
+          "effect": "Positional arguments fill parameters in order; keyword arguments by name.",
+          "tokens": [
+            {
+              "token": "total(3, 4)",
+              "meaning": "price=3, qty=4"
+            },
+            {
+              "token": "total(qty=4, price=3)",
+              "meaning": "by name, any order"
+            }
+          ],
+          "why": {
+            "idea": "The TypeError message names exactly which parameter is missing or extra.",
+            "mistake": "Leaving out an argument, or passing a number as text."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p05-args-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Keyword arguments",
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments",
+              "claim": "In a function call, keyword arguments must follow positional arguments."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-args-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-args-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p05-args-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.function.default-args",
+        "python.error.type-error"
+      ]
+    },
+    {
+      "id": "python.dict.lookup",
+      "track": "python",
+      "moduleIds": [
+        "P06"
+      ],
+      "title": "Store and look up by key",
+      "formalTerm": "Dictionary (dict)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "store values by name in python",
+          "create a dictionary",
+          "add a key to a dict",
+          "get a value from a dict",
+          "update a value in a dictionary"
+        ],
+        "fr": [
+          "créer un dictionnaire",
+          "ajouter une clé",
+          "lire une valeur par sa clé"
+        ],
+        "syntax": [
+          "d = {\"tea\": 3}",
+          "d[\"cake\"] = 5",
+          "d[\"tea\"]"
+        ],
+        "aliases": [
+          "dict",
+          "dictionary",
+          "key",
+          "map",
+          "hash map"
+        ]
+      },
+      "disambiguation": "lookup by key, not by position",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "prices[\"juice\"] = 4\nprices[\"cake\"]",
+          "effect": "d[key] = value stores (or replaces); d[key] reads; keys are unique.",
+          "tokens": [
+            {
+              "token": "prices[\"juice\"] = 4",
+              "meaning": "store under a key"
+            },
+            {
+              "token": "prices[\"cake\"]",
+              "meaning": "read by key"
+            }
+          ],
+          "why": {
+            "idea": "A key appears once and keeps its place; dicts remember insertion order.",
+            "mistake": "Looking up by position (d[0]) or calling append on a dict."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p06-lookup-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Dictionaries",
+              "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+              "claim": "Dictionaries are indexed by keys; storing with a key already in use replaces the old value."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-lookup-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-lookup-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-lookup-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.dict.missing-key",
+        "python.dict.items"
+      ]
+    },
+    {
+      "id": "python.dict.count",
+      "track": "python",
+      "moduleIds": [
+        "P06"
+      ],
+      "title": "Count things with a dict",
+      "formalTerm": "Counting with dict.get()",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "count words in a text",
+          "count occurrences in a list",
+          "word frequency python",
+          "how many times each item appears",
+          "counter with a dictionary"
+        ],
+        "fr": [
+          "compter les mots d'un texte",
+          "compter les occurrences",
+          "fréquence des mots"
+        ],
+        "syntax": [
+          "counts[w] = counts.get(w, 0) + 1"
+        ],
+        "aliases": [
+          "count",
+          "frequency",
+          "tally"
+        ]
+      },
+      "disambiguation": "counting with a dict, not list.count()",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "counts[w] = counts.get(w, 0) + 1",
+          "effect": "Starts unseen keys at 0 and adds 1 each time a key appears.",
+          "tokens": [
+            {
+              "token": "counts.get(w, 0)",
+              "meaning": "current count, 0 if new"
+            },
+            {
+              "token": "+ 1",
+              "meaning": "one more"
+            }
+          ],
+          "why": {
+            "idea": "get(key, 0) avoids the KeyError a new key would raise with counts[w].",
+            "mistake": "Using counts[w] + 1 before the key exists."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p06-count-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in types · dict.get",
+              "url": "https://docs.python.org/3/library/stdtypes.html#dict.get",
+              "claim": "Return the value for key if key is in the dictionary, else default."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-count-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.dict.missing-key"
+      ]
+    },
+    {
+      "id": "python.dict.items",
+      "track": "python",
+      "moduleIds": [
+        "P06"
+      ],
+      "title": "Loop over keys and values",
+      "formalTerm": "dict.items()",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "loop over a dictionary",
+          "iterate keys and values python",
+          "for key value in dict",
+          "print each key and value",
+          "dict items loop"
+        ],
+        "fr": [
+          "parcourir un dictionnaire",
+          "boucle sur clés et valeurs",
+          "afficher chaque clé et valeur"
+        ],
+        "syntax": [
+          "for k, v in d.items():"
+        ],
+        "aliases": [
+          "items",
+          "iterate dict",
+          "key value pairs"
+        ]
+      },
+      "disambiguation": "pairs, not keys only",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "for name, qty in stock.items():",
+          "effect": ".items() gives (key, value) pairs; unpack each into two names.",
+          "tokens": [
+            {
+              "token": "stock.items()",
+              "meaning": "(key, value) pairs"
+            },
+            {
+              "token": "for name, qty in …",
+              "meaning": "unpack each pair"
+            }
+          ],
+          "why": {
+            "idea": "Looping over a dict directly gives only its keys.",
+            "mistake": "Writing for k, v in d: and getting a ValueError."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p06-items-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Looping techniques",
+              "url": "https://docs.python.org/3/tutorial/datastructures.html#looping-techniques",
+              "claim": "The key and value can be retrieved at the same time using the items() method."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-items-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-items-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-items-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.dict.lookup"
+      ]
+    },
+    {
+      "id": "python.dict.missing-key",
+      "track": "python",
+      "moduleIds": [
+        "P06"
+      ],
+      "title": "Handle a missing key",
+      "formalTerm": "dict.get() and in",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "avoid KeyError",
+          "default value when key is missing",
+          "check if a key exists in a dict",
+          "get with default python",
+          "key not in dictionary"
+        ],
+        "fr": [
+          "éviter KeyError",
+          "valeur par défaut si la clé manque",
+          "vérifier si une clé existe"
+        ],
+        "syntax": [
+          "d.get(k, 0)",
+          "k in d"
+        ],
+        "aliases": [
+          "get",
+          "in"
+        ]
+      },
+      "disambiguation": "a missing key, not a missing variable",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "stock.get(item, 0)\nif item in stock:",
+          "effect": "get() returns None or your default instead of raising KeyError; in tests membership.",
+          "tokens": [
+            {
+              "token": "d.get(k)",
+              "meaning": "None if missing"
+            },
+            {
+              "token": "d.get(k, 0)",
+              "meaning": "0 if missing"
+            },
+            {
+              "token": "k in d",
+              "meaning": "True or False"
+            }
+          ],
+          "why": {
+            "idea": "d[key] raises KeyError for a missing key; get() and in never do.",
+            "mistake": "Expecting get(key) without a default to return 0."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p06-get-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in types · Mapping types (dict)",
+              "url": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+              "claim": "d[key] raises a KeyError if key is not in the map; get() returns a default."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-get-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-get-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p06-get-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.error.key-error",
+        "python.dict.count"
+      ]
+    },
+    {
+      "id": "python.comprehension.list",
+      "track": "python",
+      "moduleIds": [
+        "P07"
+      ],
+      "title": "Filter and transform a list in one line",
+      "formalTerm": "List comprehension",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "list comprehension python",
+          "filter a list in one line",
+          "transform every item of a list",
+          "make a new list from another",
+          "one line for loop"
+        ],
+        "fr": [
+          "compréhension de liste",
+          "filtrer une liste en une ligne",
+          "transformer chaque élément"
+        ],
+        "syntax": [
+          "[x * 2 for x in xs]",
+          "[x for x in xs if x > 0]"
+        ],
+        "aliases": [
+          "comprehension",
+          "filter"
+        ]
+      },
+      "disambiguation": "builds a new list; for dicts see dict comprehension",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "[n * 10 for n in nums if n % 2 == 0]",
+          "effect": "[expression for item in items if condition] builds a new list.",
+          "tokens": [
+            {
+              "token": "n * 10",
+              "meaning": "what goes in"
+            },
+            {
+              "token": "for n in nums",
+              "meaning": "where it comes from"
+            },
+            {
+              "token": "if n % 2 == 0",
+              "meaning": "which items to keep"
+            }
+          ],
+          "why": {
+            "idea": "A comprehension is a loop with append, written as one expression.",
+            "mistake": "Forgetting the if filter, or the transformation."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p07-listcomp-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · List comprehensions",
+              "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+              "claim": "A list comprehension consists of brackets containing an expression followed by a for clause."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-listcomp-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-listcomp-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-listcomp-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.comprehension.dict",
+        "python.list.append"
+      ]
+    },
+    {
+      "id": "python.slice.step",
+      "track": "python",
+      "moduleIds": [
+        "P07"
+      ],
+      "title": "Slice with start:stop:step",
+      "formalTerm": "Slicing with a step",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "reverse a list in python",
+          "every second item of a list",
+          "reverse a string",
+          "slice with a step",
+          "remove first and last character"
+        ],
+        "fr": [
+          "inverser une liste",
+          "un élément sur deux",
+          "inverser une chaîne"
+        ],
+        "syntax": [
+          "xs[::-1]",
+          "xs[::2]",
+          "s[1:-1]"
+        ],
+        "aliases": [
+          "slice",
+          "reverse",
+          "step"
+        ]
+      },
+      "disambiguation": "start:stop:step; stop excluded",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "s[::2]\ns[::-1]\ns[1:-1]",
+          "effect": "Blank start/stop mean \"from the edge\"; a negative step walks backwards.",
+          "tokens": [
+            {
+              "token": "[::2]",
+              "meaning": "every second item"
+            },
+            {
+              "token": "[::-1]",
+              "meaning": "reversed copy"
+            },
+            {
+              "token": "[1:-1]",
+              "meaning": "drop first and last"
+            }
+          ],
+          "why": {
+            "idea": "Slicing never raises IndexError and always returns a new sequence.",
+            "mistake": "Thinking [::2] starts at the second item."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p07-slice-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in types · Common sequence operations",
+              "url": "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations",
+              "claim": "s[i:j:k] is the slice of s from i to j with step k."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-slice-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-slice-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-slice-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.str.index-slice"
+      ]
+    },
+    {
+      "id": "python.sort.key",
+      "track": "python",
+      "moduleIds": [
+        "P07"
+      ],
+      "title": "Sort by length, by a field, or backwards",
+      "formalTerm": "sorted(key=…, reverse=True)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "sort a list by length",
+          "sort in descending order",
+          "sort a list of tuples by second item",
+          "custom sort python",
+          "sort by a key function"
+        ],
+        "fr": [
+          "trier par longueur",
+          "trier dans l'ordre décroissant",
+          "tri personnalisé python"
+        ],
+        "syntax": [
+          "sorted(xs, key=len)",
+          "sorted(xs, reverse=True)",
+          "sorted(pairs, key=lambda p: p[1])"
+        ],
+        "aliases": [
+          "lambda",
+          "custom sort"
+        ]
+      },
+      "disambiguation": "what to compare, not where to store",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "sorted(words, key=len, reverse=True)",
+          "effect": "key= gives the value to compare for each item; reverse=True flips the order.",
+          "tokens": [
+            {
+              "token": "key=len",
+              "meaning": "compare lengths"
+            },
+            {
+              "token": "reverse=True",
+              "meaning": "largest first"
+            },
+            {
+              "token": "key=lambda p: p[1]",
+              "meaning": "compare second fields"
+            }
+          ],
+          "why": {
+            "idea": "Python sorts are stable: equal keys keep their original order.",
+            "mistake": "Using reverse=True alone and getting reverse alphabetical order."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p07-sort-key-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Sorting techniques · Key functions",
+              "url": "https://docs.python.org/3/howto/sorting.html#key-functions",
+              "claim": "The key parameter specifies a function to be called on each list element prior to comparisons."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-sort-key-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-sort-key-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-sort-key-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.sort.sorted-vs-sort"
+      ]
+    },
+    {
+      "id": "python.sort.sorted-vs-sort",
+      "track": "python",
+      "moduleIds": [
+        "P07"
+      ],
+      "title": "Use sorted() or list.sort() correctly",
+      "formalTerm": "sorted() versus list.sort()",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "sort returns none",
+          "why is my sorted list None",
+          "sorted vs sort python",
+          "sort a list without changing it",
+          "sort a list in place"
+        ],
+        "fr": [
+          "sort renvoie None",
+          "trier sans modifier la liste",
+          "différence sorted et sort"
+        ],
+        "syntax": [
+          "sorted(xs)",
+          "xs.sort()"
+        ],
+        "aliases": [
+          "sorted",
+          "in place"
+        ]
+      },
+      "disambiguation": "new list versus in-place change",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "ranked = sorted(scores)\nscores.sort()",
+          "effect": "sorted() returns a new list; list.sort() sorts the list itself and returns None.",
+          "tokens": [
+            {
+              "token": "sorted(scores)",
+              "meaning": "new sorted list"
+            },
+            {
+              "token": "scores.sort()",
+              "meaning": "changes scores, returns None"
+            }
+          ],
+          "why": {
+            "idea": "Methods that change a list in place (sort, append, reverse) return None.",
+            "mistake": "Writing ranked = scores.sort() and getting None."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p07-sort-none-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in functions · sorted",
+              "url": "https://docs.python.org/3/library/functions.html#sorted",
+              "claim": "Return a new sorted list from the items in iterable."
+            },
+            {
+              "title": "Built-in types · list.sort",
+              "url": "https://docs.python.org/3/library/stdtypes.html#list.sort",
+              "claim": "This method sorts the list in place and returns None."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-sort-none-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-sort-none-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-sort-none-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.sort.key",
+        "python.list.append"
+      ]
+    },
+    {
+      "id": "python.comprehension.dict",
+      "track": "python",
+      "moduleIds": [
+        "P07"
+      ],
+      "title": "Build a dict in one line",
+      "formalTerm": "Dict comprehension",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "dict comprehension python",
+          "make a dictionary from a list",
+          "map each word to its length",
+          "build a dict in one line",
+          "invert a dictionary"
+        ],
+        "fr": [
+          "compréhension de dictionnaire",
+          "créer un dictionnaire à partir d'une liste",
+          "associer chaque mot à sa longueur"
+        ],
+        "syntax": [
+          "{k: v for k in xs}",
+          "{n: len(n) for n in names}"
+        ],
+        "aliases": [
+          "dict comprehension",
+          "mapping"
+        ]
+      },
+      "disambiguation": "braces with key: value",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "{n: len(n) for n in names}",
+          "effect": "{key: value for item in items} builds a dict in one expression.",
+          "tokens": [
+            {
+              "token": "n:",
+              "meaning": "the key"
+            },
+            {
+              "token": "len(n)",
+              "meaning": "the value"
+            },
+            {
+              "token": "for n in names",
+              "meaning": "one entry per name"
+            }
+          ],
+          "why": {
+            "idea": "The part before the colon is the key; a repeated key keeps the last value.",
+            "mistake": "Swapping key and value, or expecting a list of pairs."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p07-dictcomp-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Dictionaries",
+              "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+              "claim": "Dict comprehensions can be used to create dictionaries from arbitrary key and value expressions."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-dictcomp-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-dictcomp-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p07-dictcomp-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.comprehension.list",
+        "python.dict.lookup"
+      ]
+    },
+    {
+      "id": "python.traceback.last-line",
+      "track": "python",
+      "moduleIds": [
+        "P08"
+      ],
+      "title": "Read a traceback",
+      "formalTerm": "Traceback (last line first)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "read a python error message",
+          "what does this traceback mean",
+          "where did my program crash",
+          "understand a python error",
+          "traceback most recent call last"
+        ],
+        "fr": [
+          "lire un message d'erreur python",
+          "comprendre une traceback",
+          "où mon programme a planté"
+        ],
+        "syntax": [
+          "Traceback (most recent call last):"
+        ],
+        "aliases": [
+          "traceback",
+          "stack trace",
+          "error message",
+          "exception"
+        ]
+      },
+      "disambiguation": "reading the error, not catching it",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "ZeroDivisionError: division by zero   ← read this first",
+          "effect": "Read bottom-up: the last line names the error; the last File line is where it broke.",
+          "tokens": [
+            {
+              "token": "last line",
+              "meaning": "ErrorType: reason"
+            },
+            {
+              "token": "last File … line N",
+              "meaning": "the line that raised"
+            },
+            {
+              "token": "lines above",
+              "meaning": "the callers"
+            }
+          ],
+          "why": {
+            "idea": "Tracebacks list calls from the outside in, so the failing line is at the bottom.",
+            "mistake": "Reading only the first File line and fixing the wrong place."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p08-last-line-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python tutorial · Errors and exceptions",
+              "url": "https://docs.python.org/3/tutorial/errors.html",
+              "claim": "The last line of the error message indicates what happened; the preceding part shows the context."
+            },
+            {
+              "title": "Built-in exceptions",
+              "url": "https://docs.python.org/3/library/exceptions.html",
+              "claim": "The built-in exception classes and what raises them."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-last-line-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-last-line-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-last-line-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.error.name-error",
+        "python.error.type-error"
+      ]
+    },
+    {
+      "id": "python.error.name-error",
+      "track": "python",
+      "moduleIds": [
+        "P08"
+      ],
+      "title": "Fix a NameError",
+      "formalTerm": "NameError",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "name is not defined python",
+          "fix NameError",
+          "did you mean in python error",
+          "variable not defined error",
+          "typo in variable name"
+        ],
+        "fr": [
+          "corriger NameError",
+          "variable non définie",
+          "name is not defined"
+        ],
+        "syntax": [
+          "NameError: name 'x' is not defined"
+        ],
+        "aliases": [
+          "NameError",
+          "undefined variable",
+          "typo"
+        ]
+      },
+      "disambiguation": "a name never assigned (often a typo)",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "print(message)   # not mesage",
+          "effect": "The name was never assigned: usually a typo; Python suggests the closest name.",
+          "tokens": [
+            {
+              "token": "NameError: name 'mesage'…",
+              "meaning": "this name does not exist"
+            },
+            {
+              "token": "Did you mean: 'message'?",
+              "meaning": "the closest known name"
+            }
+          ],
+          "why": {
+            "idea": "Names are case-sensitive and must be assigned before they are read.",
+            "mistake": "Putting the name in quotes, which prints the text instead."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p08-name-error-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in exceptions · NameError",
+              "url": "https://docs.python.org/3/library/exceptions.html#NameError",
+              "claim": "Raised when a local or global name is not found."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-name-error-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-name-error-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-name-error-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.traceback.last-line"
+      ]
+    },
+    {
+      "id": "python.error.type-error",
+      "track": "python",
+      "moduleIds": [
+        "P08"
+      ],
+      "title": "Fix a TypeError",
+      "formalTerm": "TypeError",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "can only concatenate str not int",
+          "fix TypeError in python",
+          "unsupported operand type",
+          "add a number to a string",
+          "object is not callable"
+        ],
+        "fr": [
+          "corriger TypeError",
+          "concaténer texte et nombre",
+          "type incompatible python"
+        ],
+        "syntax": [
+          "str(n)",
+          "f\"{n}\""
+        ],
+        "aliases": [
+          "TypeError",
+          "concatenate",
+          "unsupported operand"
+        ]
+      },
+      "disambiguation": "an operation on the wrong type",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "\"Next year: \" + str(age + 1)",
+          "effect": "The operation does not accept this type: convert (str(), int()) or use an f-string.",
+          "tokens": [
+            {
+              "token": "can only concatenate str (not \"int\")",
+              "meaning": "text + number"
+            },
+            {
+              "token": "str(age + 1)",
+              "meaning": "compute, then convert"
+            }
+          ],
+          "why": {
+            "idea": "Python never converts types silently in + or *.",
+            "mistake": "Converting too early: str(age) + str(1) glues \"25\" and \"1\"."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p08-type-error-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in exceptions · TypeError",
+              "url": "https://docs.python.org/3/library/exceptions.html#TypeError",
+              "claim": "Raised when an operation or function is applied to an object of inappropriate type."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-type-error-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-type-error-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-type-error-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.types.convert",
+        "python.fstring.basic"
+      ]
+    },
+    {
+      "id": "python.error.index-error",
+      "track": "python",
+      "moduleIds": [
+        "P08"
+      ],
+      "title": "Fix an IndexError",
+      "formalTerm": "IndexError",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "list index out of range",
+          "fix IndexError python",
+          "off by one error in a loop",
+          "index out of range in for loop",
+          "loop goes one too far"
+        ],
+        "fr": [
+          "corriger IndexError",
+          "indice hors limites",
+          "erreur de décalage d'un"
+        ],
+        "syntax": [
+          "range(len(xs))"
+        ],
+        "aliases": [
+          "IndexError",
+          "out of range",
+          "off by one"
+        ]
+      },
+      "disambiguation": "an index past the end of a sequence",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "for i in range(len(queue)):\n    print(queue[i])",
+          "effect": "Valid indexes are 0 … len - 1; looping over the items avoids indexes altogether.",
+          "tokens": [
+            {
+              "token": "range(len(xs))",
+              "meaning": "exactly the valid indexes"
+            },
+            {
+              "token": "for x in xs:",
+              "meaning": "no index needed"
+            }
+          ],
+          "why": {
+            "idea": "Off-by-one errors usually come from starting at 1 or stopping at len(xs) + 1.",
+            "mistake": "Looping range(1, len(xs) + 1)."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p08-index-error-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in exceptions · IndexError",
+              "url": "https://docs.python.org/3/library/exceptions.html#IndexError",
+              "claim": "Raised when a sequence subscript is out of range."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-index-error-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-index-error-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-index-error-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.list.index",
+        "python.loop.range"
+      ]
+    },
+    {
+      "id": "python.error.key-error",
+      "track": "python",
+      "moduleIds": [
+        "P08"
+      ],
+      "title": "Fix a KeyError",
+      "formalTerm": "KeyError",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "fix KeyError in python",
+          "KeyError when reading a dict",
+          "key does not exist error",
+          "dictionary key error",
+          "handle missing dictionary key"
+        ],
+        "fr": [
+          "corriger KeyError",
+          "clé inexistante dans un dictionnaire",
+          "erreur de clé python"
+        ],
+        "syntax": [
+          "KeyError: 'colour'"
+        ],
+        "aliases": [
+          "KeyError",
+          "missing key"
+        ]
+      },
+      "disambiguation": "the traceback for a missing key",
+      "answers": [
+        {
+          "profile": "python-lab",
+          "answer": "stock.get(item, 0)",
+          "effect": "KeyError names the missing key: use get(key, default) or test key in d first.",
+          "tokens": [
+            {
+              "token": "KeyError: 'colour'",
+              "meaning": "this key is not in the dict"
+            },
+            {
+              "token": "get(item, 0)",
+              "meaning": "0 instead of an error"
+            }
+          ],
+          "why": {
+            "idea": "The last line shows the key exactly, quotes included: compare its spelling with the dict.",
+            "mistake": "Hard-coding the default instead of reading the dict."
+          },
+          "tryScene": {
+            "engine": "python",
+            "scenarioId": "py-p08-key-error-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Built-in exceptions · KeyError",
+              "url": "https://docs.python.org/3/library/exceptions.html#KeyError",
+              "claim": "Raised when a mapping (dictionary) key is not found in the set of existing keys."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-key-error-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-key-error-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "python",
+          "scenarioId": "py-p08-key-error-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "python.dict.missing-key",
+        "python.traceback.last-line"
+      ]
+    }
+  ]
+}

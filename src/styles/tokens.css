@@ -1,0 +1,99 @@
+/*
+ * KataDex design tokens — "riso-print dojo".
+ * Ink black, warm off-white, a vermilion seal, flat vivid accents per destination.
+ * Sharp corners, 2px rules, hard offset shadows, monospace uppercase labels.
+ * No gradients, no glows, no glass. Old names (--paper, --slate, --gradient-*) stay as flat aliases.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: warm ink */
+  --bg: #0f0e0c;
+  --bg-2: #151411;
+  --surface: #1c1a17;
+  --surface-2: #26231f;
+  --surface-3: #312d28;
+  --line: #3c3730;
+  --line-strong: #5c554b;
+
+  /* Ink: washi */
+  --ink: #f4efe6;
+  --ink-2: #d9d2c4;
+  --ink-3: #a79e8d;
+
+  /* Brand: the seal */
+  --seal: #ff4a2d;
+  --seal-soft: rgba(255, 74, 45, 0.16);
+  --brand-a: var(--seal);
+  --brand-b: var(--seal);
+  --brand-c: var(--seal);
+  --gradient-brand: linear-gradient(0deg, var(--seal), var(--seal));
+  --gradient-soft: linear-gradient(0deg, var(--seal-soft), var(--seal-soft));
+
+  /* Destination accents: riso inks */
+  --accent-terminal: #2fd77a;   /* phosphor green */
+  --accent-input: #3d7bff;      /* electric blue */
+  --accent-code: #ff6fb5;       /* fluorescent pink */
+  --accent-infra: #ffcf33;      /* sun yellow */
+  --accent-soc: #ff4a2d;        /* vermilion */
+  --accent: var(--seal);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --on-accent: #0f0e0c;
+
+  /* Semantic */
+  --jade: #2fd77a;
+  --jade-soft: rgba(47, 215, 122, 0.16);
+  --amber: #ffcf33;
+  --amber-soft: rgba(255, 207, 51, 0.16);
+  --slate: #7fa6ff;
+  --slate-soft: rgba(127, 166, 255, 0.14);
+  --danger: #ff4a2d;
+  --danger-soft: rgba(255, 74, 45, 0.16);
+  --success: #2fd77a;
+  --success-soft: rgba(47, 215, 122, 0.16);
+  --focus: #ffcf33;
+
+  /* Terminal */
+  --terminal-bg: #0a0a09;
+  --terminal-fg: #f4efe6;
+  --terminal-dim: #8f877a;
+
+  /* Aliases for existing modules */
+  --paper: var(--bg);
+  --paper-2: var(--surface);
+  --paper-3: var(--surface-2);
+
+  --font-sans: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-label: var(--font-mono);
+
+  --radius: 3px;
+  --radius-sm: 2px;
+  --radius-lg: 4px;
+  --rule: 2px solid var(--line-strong);
+  --shadow-1: 4px 4px 0 var(--line);
+  --shadow-2: 6px 6px 0 var(--line);
+  --shadow-ink: 4px 4px 0 var(--ink);
+  --glow-accent: 4px 4px 0 var(--accent);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --motion: 160ms cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+}
+
+/* Destination accent scopes */
+[data-destination="terminal"] { --accent: var(--accent-terminal); }
+[data-destination="input"] { --accent: var(--accent-input); }
+[data-destination="code"] { --accent: var(--accent-code); }
+[data-destination="infra"] { --accent: var(--accent-infra); }
+[data-destination="soc"] { --accent: var(--accent-soc); }

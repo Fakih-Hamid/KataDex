@@ -1,0 +1,1449 @@
+{
+  "track": "trackpad",
+  "skills": [
+    {
+      "id": "trackpad.windows.overview",
+      "track": "trackpad",
+      "moduleIds": [
+        "G01"
+      ],
+      "title": "See all your windows and pick one",
+      "formalTerm": "Window overview (Mission Control, Task View, Activities, Present Windows)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "see all my windows",
+          "show every open window",
+          "find a window hidden behind another",
+          "switch window with the trackpad",
+          "window overview"
+        ],
+        "fr": [
+          "voir toutes mes fenetres",
+          "voir toutes mes fenêtres",
+          "retrouver une fenetre cachee",
+          "changer de fenetre",
+          "afficher toutes les fenetres"
+        ],
+        "syntax": [
+          "Win+Tab",
+          "Control+Up",
+          "Super",
+          "Ctrl+F9"
+        ],
+        "aliases": [
+          "mission control",
+          "task view",
+          "activities",
+          "present windows",
+          "exposé"
+        ]
+      },
+      "disambiguation": "showing all windows, not switching workspaces",
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Swipe up with three fingers (or four, per the Mission Control setting)",
+          "spoken": "Three-finger swipe up",
+          "effect": "Opens Mission Control: every window of the current desktop fans out. Nothing is chosen until you click a window.",
+          "beforeAfter": {
+            "kind": "desktop",
+            "before": "Document covers Terminal and Notes",
+            "after": "All three windows laid out side by side; click Notes"
+          },
+          "tokens": [
+            {
+              "token": "3 or 4 fingers",
+              "meaning": "finger count follows System Settings > Trackpad > More Gestures > Mission Control"
+            },
+            {
+              "token": "up",
+              "meaning": "swipe towards the screen"
+            }
+          ],
+          "why": {
+            "idea": "Swiping up lifts the windows apart; swiping down with the same fingers (App Exposé) shows only the current app's windows.",
+            "mistake": "The gesture shows windows; it never selects one. Apple's page lists four fingers first and notes that some versions use three."
+          },
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use Multi-Touch gestures on your Mac (Apple Support)",
+              "url": "https://support.apple.com/en-us/102482",
+              "claim": "Mission Control: Swipe up with four fingers. In some versions of macOS, this gesture uses three fingers instead of four.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "macos",
+          "answer": "Control + ↑",
+          "spoken": "Control-Up Arrow",
+          "effect": "Keyboard equivalent: opens Mission Control.",
+          "tokens": [
+            {
+              "token": "Control",
+              "meaning": "Mission Control shortcuts use Control + arrows"
+            },
+            {
+              "token": "↑",
+              "meaning": "up = all windows; ← / → = move between spaces"
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Mac keyboard shortcuts (Apple Support)",
+              "url": "https://support.apple.com/en-us/102650",
+              "claim": "Control-Up Arrow opens Mission Control (Mission Control section).",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "windows11",
+          "answer": "Swipe up with three fingers",
+          "spoken": "Three-finger swipe up",
+          "effect": "Opens Task View on a precision touchpad: every open window is shown. Click one to switch.",
+          "beforeAfter": {
+            "kind": "desktop",
+            "before": "Document covers Terminal and Notes",
+            "after": "All windows shown as tiles; click Notes"
+          },
+          "tokens": [
+            {
+              "token": "3 fingers",
+              "meaning": "Settings > Bluetooth & devices > Touchpad > Three-finger gestures (default: Switch apps and show desktop)"
+            },
+            {
+              "token": "up",
+              "meaning": "swipe towards the screen"
+            }
+          ],
+          "why": {
+            "idea": "Three fingers = windows and apps; four fingers = desktops (by default).",
+            "mistake": "Some touchpads are not precision touchpads and ignore three-finger gestures: use Win + Tab."
+          },
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Touch gestures for Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows",
+              "claim": "Three-finger swipe up: Swipe with three fingers up on the touchpad. Some of these touchpad gestures only work with precision touchpads.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "windows11",
+          "answer": "Win + Tab",
+          "spoken": "Windows-Tab",
+          "effect": "Keyboard equivalent: opens Task View.",
+          "tokens": [
+            {
+              "token": "Win",
+              "meaning": "system shortcuts"
+            },
+            {
+              "token": "Tab",
+              "meaning": "window overview (Alt + Tab is the quick switcher)"
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "Keyboard shortcuts in Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+              "claim": "Windows+Tab: Open Task view.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "gnome",
+          "answer": "Swipe up with three fingers",
+          "spoken": "Three-finger swipe up",
+          "effect": "Opens the Activities overview with the windows of the current workspace. A second swipe up opens the Applications view.",
+          "beforeAfter": {
+            "kind": "desktop",
+            "before": "Document covers Terminal and Notes",
+            "after": "Overview shows all three windows; click Notes"
+          },
+          "tokens": [
+            {
+              "token": "3 fingers",
+              "meaning": "fixed in GNOME Shell 40+ (touchpad and touchscreen)"
+            },
+            {
+              "token": "up",
+              "meaning": "opens the overview; left/right switch workspace"
+            }
+          ],
+          "why": {
+            "idea": "GNOME maps vertical three-finger swipes to the overview and horizontal ones to workspaces.",
+            "mistake": "Swiping up twice lands in the Applications grid, not the windows."
+          },
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "Use gestures on touchpads and touchscreens (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/touchscreen-gestures.html",
+              "claim": "Place three fingers on the touchpad or touchscreen and gesture upwards to open the Activities Overview.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "gnome",
+          "answer": "Super",
+          "spoken": "Super key",
+          "effect": "Keyboard equivalent: switch between the Activities overview and desktop.",
+          "tokens": [
+            {
+              "token": "Super",
+              "meaning": "the Windows/⌘ key"
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "Useful keyboard shortcuts (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/shell-keyboard-shortcuts.html",
+              "claim": "Super key: Switch between the Activities overview and desktop.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "kde",
+          "answer": "No universal default gesture — check System Settings",
+          "effect": "Plasma touchpad gestures depend on the version and on a Wayland session; they are configured per desktop effect.",
+          "tokens": [
+            {
+              "token": "System Settings > Window Management > Desktop Effects",
+              "meaning": "Overview / Present Windows effects and their triggers"
+            },
+            {
+              "token": "Wayland",
+              "meaning": "touchpad gestures are not available in an X11 session"
+            }
+          ],
+          "unsupported": "No default touchpad gesture could be verified for KDE Plasma. Use the keyboard shortcut and verify your Plasma profile.",
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "KWin and touchpad handbooks could not be fetched during authoring.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "kde",
+          "answer": "Ctrl + F9 (Present Windows, Plasma 5) / Meta + W (Overview, Plasma 6)",
+          "spoken": "Control-F9 or Meta-W",
+          "effect": "Keyboard route to the window overview. Verify in System Settings > Shortcuts > KWin.",
+          "tokens": [
+            {
+              "token": "Ctrl + F9",
+              "meaning": "Present Windows — current desktop (Plasma 5 default)"
+            },
+            {
+              "token": "Meta + W",
+              "meaning": "Overview effect (Plasma 6 default)"
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-overview-a"
+          },
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "Default KWin shortcuts could not be fetched during authoring.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-overview-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-overview-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-overview-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-overview-a",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.workspace.switch"
+      ]
+    },
+    {
+      "id": "trackpad.workspace.switch",
+      "track": "trackpad",
+      "moduleIds": [
+        "G02"
+      ],
+      "title": "Switch workspace and come back",
+      "formalTerm": "Virtual desktops / Spaces / Workspaces",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "switch desktop",
+          "go to the next workspace",
+          "change virtual desktop",
+          "my window is on another desktop"
+        ],
+        "fr": [
+          "changer de bureau",
+          "bureau virtuel",
+          "ma fenetre est sur un autre bureau"
+        ],
+        "syntax": [
+          "Win+Ctrl+Left",
+          "Control+Left",
+          "Super+Page Down"
+        ],
+        "aliases": [
+          "spaces",
+          "virtual desktops"
+        ]
+      },
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Swipe left or right with four fingers (three in some configurations)",
+          "effect": "Moves between desktops and full-screen apps. Keyboard: Control + ← / →.",
+          "tokens": [
+            {
+              "token": "3 or 4 fingers",
+              "meaning": "same count as Mission Control"
+            },
+            {
+              "token": "left/right",
+              "meaning": "content follows the fingers"
+            }
+          ],
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use Multi-Touch gestures on your Mac (Apple Support)",
+              "url": "https://support.apple.com/en-us/102482",
+              "claim": "Swipe between full-screen apps: Swipe left or right with four fingers.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-workspace-a"
+          }
+        },
+        {
+          "profile": "windows11",
+          "answer": "Swipe with four fingers to the left or right",
+          "effect": "Switches virtual desktops (default four-finger setting). Keyboard: Win + Ctrl + ← / →.",
+          "tokens": [
+            {
+              "token": "4 fingers",
+              "meaning": "Settings > Touchpad > Four-finger gestures"
+            }
+          ],
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Touch gestures for Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows",
+              "claim": "Four-finger swipe left or right: Swipe with four fingers to the left or right on the touchpad.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-workspace-a"
+          }
+        },
+        {
+          "profile": "gnome",
+          "answer": "Swipe left or right with three fingers",
+          "effect": "Switches workspace. Keyboard: Super + Page Up / Page Down.",
+          "tokens": [
+            {
+              "token": "3 fingers",
+              "meaning": "horizontal = workspaces, vertical = overview"
+            }
+          ],
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "Use gestures on touchpads and touchscreens (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/touchscreen-gestures.html",
+              "claim": "Switch workspace: Place three fingers on the touchpad or touchscreen and gesture left or right.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-workspace-a"
+          }
+        },
+        {
+          "profile": "kde",
+          "answer": "No universal default — System Settings > Window Management > Virtual Desktops",
+          "effect": "Gesture depends on the Plasma version and session.",
+          "unsupported": "No default touchpad gesture could be verified for Plasma. Use the configured keyboard shortcut.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "Could not be fetched during authoring.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-workspace-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-workspace-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-workspace-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.windows.overview"
+      ],
+      "disambiguation": "moving between virtual desktops by gesture, not between windows or apps"
+    },
+    {
+      "id": "trackpad.windows.show-desktop",
+      "track": "trackpad",
+      "moduleIds": [
+        "G01"
+      ],
+      "title": "Show the desktop with a gesture",
+      "formalTerm": "Show desktop gesture",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show the desktop with a gesture",
+          "spread fingers to see the desktop",
+          "three finger swipe down",
+          "reveal the desktop",
+          "get to the desktop with the trackpad"
+        ],
+        "fr": [
+          "afficher le bureau par un geste",
+          "ecarter les doigts pour voir le bureau",
+          "balayer vers le bas a trois doigts"
+        ],
+        "syntax": [],
+        "aliases": [
+          "show desktop",
+          "spread gesture"
+        ]
+      },
+      "disambiguation": "revealing the desktop surface, not switching workspaces; the keyboard route is a keyboard skill",
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Spread your thumb and three fingers apart",
+          "effect": "Pushes the windows aside to show the desktop; pinch them back together to return.",
+          "tokens": [
+            {
+              "token": "thumb + 3 fingers, spread",
+              "meaning": "Show desktop (System Settings > Trackpad > More Gestures)"
+            },
+            {
+              "token": "thumb + 3 fingers, pinch",
+              "meaning": "Apps (Launchpad) instead"
+            }
+          ],
+          "why": {
+            "idea": "The show-desktop gesture moves every window out of the way at once.",
+            "mistake": "Pinching the same four fingers together opens the apps grid, not the desktop."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use Multi-Touch gestures on Mac (Apple Support)",
+              "url": "https://support.apple.com/en-us/102482",
+              "claim": "Show desktop: Spread your thumb and three fingers apart to show your desktop. Apps: Pinch your thumb and three fingers together to show your installed apps.",
+              "profiles": [
+                "macos"
+              ]
+            },
+            {
+              "title": "Change Trackpad settings on Mac (Mac User Guide)",
+              "url": "https://support.apple.com/guide/mac-help/change-trackpad-settings-mchlp1226/mac",
+              "claim": "Show Desktop: Spread your thumb and three fingers to reveal your computer's desktop.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-show-desktop-a"
+          }
+        },
+        {
+          "profile": "windows11",
+          "answer": "Swipe with three fingers down",
+          "effect": "Shows the desktop; swipe three fingers up to bring the windows back or open Task View.",
+          "tokens": [
+            {
+              "token": "3 fingers, swipe down",
+              "meaning": "show the desktop"
+            },
+            {
+              "token": "3 fingers, swipe up",
+              "meaning": "show all open windows"
+            }
+          ],
+          "why": {
+            "idea": "Down hides, up reveals: the direction matches where the windows go."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Touch gestures for Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows",
+              "claim": "Show the desktop: Swipe with three fingers down on the touchpad.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-show-desktop-a"
+          }
+        },
+        {
+          "profile": "gnome",
+          "answer": "No gesture — the \"Hide all normal windows\" shortcut is disabled by default",
+          "effect": "GNOME has no show-desktop gesture; use the overview or assign a key in Settings > Keyboard > Keyboard Shortcuts.",
+          "unsupported": "No show-desktop gesture in GNOME, and the keyboard action is Disabled by default. Use the Activities overview (three fingers up).",
+          "tokens": [
+            {
+              "token": "3 fingers, swipe up",
+              "meaning": "Activities overview as the alternative"
+            }
+          ],
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Set keyboard shortcuts (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/keyboard-shortcuts-set.html",
+              "claim": "Hide all normal windows: Disabled",
+              "profiles": [
+                "gnome"
+              ]
+            },
+            {
+              "title": "Use gestures on touchpads and touchscreens (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/touchscreen-gestures.html",
+              "claim": "Place three fingers on the touchpad or touchscreen and gesture upwards to open the Activities Overview.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "kde",
+          "answer": "No verified default gesture — Ctrl + F12 \"Peek at Desktop\" or Meta + D on the keyboard",
+          "effect": "Plasma touchpad gestures depend on the version and session; the keyboard route is documented in the Plasma 5 handbook.",
+          "tokens": [
+            {
+              "token": "Ctrl + F12",
+              "meaning": "Peek at Desktop (Plasma 5.20 handbook)"
+            }
+          ],
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "Shortcuts (Plasma Desktop Handbook)",
+              "url": "https://docs.kde.org/stable_kf6/en/plasma-desktop/plasma-desktop/shortcuts.html",
+              "claim": "No KDE page documenting a show-desktop touchpad gesture could be fetched; unverified.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-show-desktop-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-show-desktop-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-show-desktop-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-show-desktop-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.windows.overview",
+        "trackpad.windows.app-expose"
+      ]
+    },
+    {
+      "id": "trackpad.windows.app-expose",
+      "track": "trackpad",
+      "moduleIds": [
+        "G01"
+      ],
+      "title": "See all windows of the current app (App Exposé)",
+      "formalTerm": "App Exposé",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "see all windows of this app",
+          "app expose",
+          "swipe down with four fingers",
+          "show windows of the current application",
+          "find the other window of the same app"
+        ],
+        "fr": [
+          "voir toutes les fenetres de cette application",
+          "app expose",
+          "balayer vers le bas a quatre doigts"
+        ],
+        "syntax": [
+          "Control+Down"
+        ],
+        "aliases": [
+          "app exposé",
+          "application windows"
+        ]
+      },
+      "disambiguation": "windows of one app, not every window (Mission Control) and not the desktop",
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Swipe down with four fingers (three in some versions) — keyboard: Control + ↓",
+          "effect": "Shows all windows of the app you are using so you can pick one.",
+          "tokens": [
+            {
+              "token": "4 (or 3) fingers, swipe down",
+              "meaning": "App Exposé (System Settings > Trackpad > More Gestures)"
+            },
+            {
+              "token": "Control + ↓",
+              "meaning": "keyboard equivalent"
+            }
+          ],
+          "why": {
+            "idea": "Up is everything (Mission Control), down is just this app.",
+            "mistake": "The finger count follows the Mission Control setting: if that is three fingers, so is App Exposé."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use Multi-Touch gestures on Mac (Apple Support)",
+              "url": "https://support.apple.com/en-us/102482",
+              "claim": "App Exposé: Swipe down with four fingers to see all windows of the app you're using. In some versions of macOS, this gesture uses three fingers instead of four.",
+              "profiles": [
+                "macos"
+              ]
+            },
+            {
+              "title": "Mac keyboard shortcuts (Apple Support)",
+              "url": "https://support.apple.com/en-us/102650",
+              "claim": "Control–Down Arrow: Show all windows of the front app.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-expose-a"
+          }
+        },
+        {
+          "profile": "windows11",
+          "answer": "Not available — three fingers down shows the desktop; use Task View or hover the taskbar icon",
+          "effect": "Windows has no per-app exposé gesture; the downward three-finger swipe shows the desktop instead.",
+          "unsupported": "No App Exposé gesture on Windows. Swipe three fingers up for all windows, or hover the app's taskbar icon for its windows.",
+          "tokens": [
+            {
+              "token": "3 fingers, swipe down",
+              "meaning": "show the desktop, not the app's windows"
+            }
+          ],
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Touch gestures for Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows",
+              "claim": "Show the desktop: Swipe with three fingers down on the touchpad. Show all open windows: Swipe with three fingers up on the touchpad.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "gnome",
+          "answer": "Not available as a gesture — Super + ` or Alt + F6 cycle the app's windows",
+          "effect": "GNOME lists no per-app gesture; the overview groups windows per app and the keyboard cycles them.",
+          "unsupported": "No App Exposé gesture in GNOME. Use Super + ` to switch between windows of the same application.",
+          "tokens": [
+            {
+              "token": "Super + `",
+              "meaning": "switch between windows from the same application"
+            }
+          ],
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Useful keyboard shortcuts (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/shell-keyboard-shortcuts.html",
+              "claim": "Super+` (grave): Switch between windows from the same application, or from the selected application after Super+Tab.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "kde",
+          "answer": "Not available by default — Present Windows (current application) is a configurable effect",
+          "effect": "KWin can present the windows of the current application, but no default gesture or key could be verified.",
+          "unsupported": "No verified App Exposé gesture on Plasma. Configure the Overview or Present Windows effect in System Settings > Window Management.",
+          "tokens": [],
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "No KDE page listing this default could be fetched during authoring (docs.kde.org serves handbooks under /stable_kf6/; no global-shortcut table was found). The answer is the common Plasma default and is unverified.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-expose-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-expose-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-expose-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.windows.overview",
+        "keyboard.window.cycle-same-app",
+        "trackpad.windows.show-desktop"
+      ]
+    },
+    {
+      "id": "trackpad.windows.switch-apps-swipe",
+      "track": "trackpad",
+      "moduleIds": [
+        "G02"
+      ],
+      "title": "Switch apps or desktops with a horizontal swipe",
+      "formalTerm": "Three- and four-finger horizontal swipes",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "swipe left to switch apps",
+          "three finger swipe sideways",
+          "four finger swipe",
+          "what does a horizontal swipe do",
+          "switch between apps with the touchpad"
+        ],
+        "fr": [
+          "balayer a trois doigts pour changer d application",
+          "balayage horizontal a quatre doigts",
+          "que fait un balayage lateral"
+        ],
+        "syntax": [],
+        "aliases": [
+          "horizontal swipe",
+          "three-finger swipe",
+          "four-finger swipe"
+        ]
+      },
+      "disambiguation": "what a sideways multi-finger swipe does on each desktop: apps on Windows, desktops on macOS and GNOME",
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Four fingers left or right = desktops and full-screen apps (not apps)",
+          "effect": "Moves between desktops and full-screen apps; macOS has no swipe that cycles applications.",
+          "tokens": [
+            {
+              "token": "4 (or 3) fingers, swipe left/right",
+              "meaning": "swipe between full-screen apps and desktops"
+            },
+            {
+              "token": "Command + Tab",
+              "meaning": "the app switcher is keyboard-only"
+            }
+          ],
+          "why": {
+            "idea": "Finger count and direction decide whether a swipe changes window, app or desktop.",
+            "mistake": "Expecting the Windows behaviour: on a Mac the horizontal swipe changes space, not app."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use Multi-Touch gestures on Mac (Apple Support)",
+              "url": "https://support.apple.com/en-us/102482",
+              "claim": "Swipe between full-screen apps: Swipe left or right with four fingers to move between desktops and full-screen apps. In some versions of macOS, this gesture uses three fingers instead of four.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-swipe-apps-a"
+          }
+        },
+        {
+          "profile": "windows11",
+          "answer": "Three fingers left or right = switch apps · four fingers = switch desktops",
+          "effect": "A three-finger horizontal swipe switches between open apps or windows; four fingers switch virtual desktops.",
+          "tokens": [
+            {
+              "token": "3 fingers, swipe left/right",
+              "meaning": "switch between open apps or windows"
+            },
+            {
+              "token": "4 fingers, swipe left/right",
+              "meaning": "switch desktops"
+            }
+          ],
+          "why": {
+            "idea": "Finger count picks the level: three for windows, four for desktops."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Touch gestures for Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows",
+              "claim": "Switch between open apps or windows: Swipe with three fingers left or right on the touchpad. Switch desktops: Swipe with four fingers to the left or right on the touchpad.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-swipe-apps-a"
+          }
+        },
+        {
+          "profile": "gnome",
+          "answer": "Three fingers left or right = switch workspace (no app swipe)",
+          "effect": "Switches workspace; GNOME has no horizontal swipe that cycles applications.",
+          "tokens": [
+            {
+              "token": "3 fingers, swipe left/right",
+              "meaning": "switch workspace"
+            },
+            {
+              "token": "Super + Tab",
+              "meaning": "the app switcher is keyboard-only"
+            }
+          ],
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use gestures on touchpads and touchscreens (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/touchscreen-gestures.html",
+              "claim": "Switch Workspace: Place three fingers on the touchpad or touchscreen and gesture left or right.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-swipe-apps-a"
+          }
+        },
+        {
+          "profile": "kde",
+          "answer": "No verified default — depends on the Plasma version and Wayland session",
+          "effect": "Plasma maps touchpad swipes per effect; nothing universal could be verified.",
+          "unsupported": "No verified horizontal-swipe default on Plasma. Use Alt + Tab for apps and the configured desktop shortcuts.",
+          "tokens": [],
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "No KDE page listing this default could be fetched during authoring (docs.kde.org serves handbooks under /stable_kf6/; no global-shortcut table was found). The answer is the common Plasma default and is unverified.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-swipe-apps-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-swipe-apps-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-swipe-apps-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.workspace.switch"
+      ]
+    },
+    {
+      "id": "trackpad.windows.notification-centre",
+      "track": "trackpad",
+      "moduleIds": [
+        "G02"
+      ],
+      "title": "Open the notification centre or widgets",
+      "formalTerm": "Notification Center / notification list",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "open notification center",
+          "swipe from the right edge",
+          "see my notifications",
+          "widgets panel gesture",
+          "notification list"
+        ],
+        "fr": [
+          "ouvrir le centre de notifications",
+          "balayer depuis le bord droit",
+          "voir mes notifications"
+        ],
+        "syntax": [
+          "Win+N",
+          "Win+W",
+          "Super+V"
+        ],
+        "aliases": [
+          "notification center",
+          "action center",
+          "widgets"
+        ]
+      },
+      "disambiguation": "the system notification panel, not an app's own alerts",
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Swipe left from the right edge with two fingers",
+          "effect": "Shows Notification Center over the right side of the screen.",
+          "tokens": [
+            {
+              "token": "2 fingers, from the right edge",
+              "meaning": "Notification Center (System Settings > Trackpad > More Gestures)"
+            }
+          ],
+          "why": {
+            "idea": "The notification panel slides in from a screen edge, so the gesture starts at that edge.",
+            "mistake": "Start the swipe off the edge of the trackpad; a swipe that starts inside scrolls or goes back a page."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Use Multi-Touch gestures on Mac (Apple Support)",
+              "url": "https://support.apple.com/en-us/102482",
+              "claim": "Open Notification Center: Swipe left from the right edge with two fingers to show Notification Center.",
+              "profiles": [
+                "macos"
+              ]
+            },
+            {
+              "title": "Change Trackpad settings on Mac (Mac User Guide)",
+              "url": "https://support.apple.com/guide/mac-help/change-trackpad-settings-mchlp1226/mac",
+              "claim": "Notification Center: Swipe left from the right edge of the trackpad to show Notification Center.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-notifications-a"
+          }
+        },
+        {
+          "profile": "windows11",
+          "answer": "Win + N (notifications) · Win + W (widgets) — touchscreen: swipe in from the right or left edge",
+          "effect": "No touchpad gesture is listed for Windows 11; the keyboard opens notification center and calendar, and touchscreens swipe from the edges.",
+          "tokens": [
+            {
+              "token": "Win + N",
+              "meaning": "open notification center and calendar"
+            },
+            {
+              "token": "Win + W",
+              "meaning": "open Widgets"
+            },
+            {
+              "token": "touchscreen: 1 finger from the right edge",
+              "meaning": "open notification center"
+            }
+          ],
+          "why": {
+            "idea": "The notification panel slides in from a screen edge, so the gesture starts at that edge.",
+            "mistake": "The Windows 10 four-finger tap opened Action Center; Windows 11's touchpad table no longer lists it."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Keyboard shortcuts in Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+              "claim": "Windows key+N | Open notification center and calendar. Windows key+W | Open Widgets.",
+              "profiles": [
+                "windows11"
+              ]
+            },
+            {
+              "title": "Touch gestures for Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows",
+              "claim": "Open notification center: Swipe with one finger in from the right edge of the screen. See widgets: Swipe with one finger in from the left edge of screen. (Touchscreen table.)",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-notifications-a"
+          }
+        },
+        {
+          "profile": "gnome",
+          "answer": "Super + V (no gesture)",
+          "effect": "Shows the notification list; press Super + V again or Esc to close it.",
+          "tokens": [
+            {
+              "token": "Super + V",
+              "meaning": "show the notification list"
+            }
+          ],
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Useful keyboard shortcuts (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/shell-keyboard-shortcuts.html",
+              "claim": "Super+V: Show the notification list. Press Super+V again or Esc to close.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-notifications-a"
+          }
+        },
+        {
+          "profile": "kde",
+          "answer": "Click the notifications icon in the system tray (no verified gesture or key)",
+          "effect": "Plasma shows notifications from the system tray; no default gesture or shortcut could be verified.",
+          "tokens": [],
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "No KDE page listing this default could be fetched during authoring (docs.kde.org serves handbooks under /stable_kf6/; no global-shortcut table was found). The answer is the common Plasma default and is unverified.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g07-notifications-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-notifications-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-notifications-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g07-notifications-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.windows.show-desktop",
+        "keyboard.app.launcher-search"
+      ]
+    },
+    {
+      "id": "trackpad.windows.recover-offscreen",
+      "track": "trackpad",
+      "moduleIds": [
+        "G01"
+      ],
+      "title": "Recover a window that is off-screen or lost",
+      "formalTerm": "Window recovery",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "my window is off the screen",
+          "window disappeared",
+          "bring a window back on screen",
+          "window stuck on another monitor",
+          "cannot reach the title bar"
+        ],
+        "fr": [
+          "ma fenetre est hors de l ecran",
+          "la fenetre a disparu",
+          "ramener une fenetre a l ecran",
+          "fenetre coincee sur un autre ecran"
+        ],
+        "syntax": [
+          "Fn+Control+C",
+          "Alt+Space",
+          "Win+Shift+Left",
+          "Alt+F7",
+          "Super+Up"
+        ],
+        "aliases": [
+          "lost window",
+          "off-screen window",
+          "window center"
+        ]
+      },
+      "disambiguation": "getting an existing window back into view, not reopening a closed one",
+      "answers": [
+        {
+          "profile": "macos",
+          "answer": "Window menu > Center (Fn + Control + C) or Fill (Fn + Control + F) · Mission Control shows it",
+          "effect": "The Window menu's Move & Resize commands reposition the active window even when its title bar is off-screen; Mission Control (Control + ↑) reveals where it went.",
+          "beforeAfter": {
+            "kind": "desktop",
+            "before": "Notes window mostly beyond the right edge",
+            "after": "Notes window centred on the desktop"
+          },
+          "tokens": [
+            {
+              "token": "Fn + Control + C",
+              "meaning": "Center the active window"
+            },
+            {
+              "token": "Fn + Control + F",
+              "meaning": "Fill the desktop with the active window"
+            },
+            {
+              "token": "Control + ↑",
+              "meaning": "Mission Control to find the window"
+            }
+          ],
+          "why": {
+            "idea": "Keyboard tiling commands act on the active window wherever it is.",
+            "mistake": "Dragging needs a visible title bar; the menu does not."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Mac window tiling icons and keyboard shortcuts (Mac User Guide)",
+              "url": "https://support.apple.com/guide/mac-help/mac-window-tiling-icons-keyboard-shortcuts-mchl9674d0b0/mac",
+              "claim": "Center: Fn-Control-C. Fill: Fn-Control-F.",
+              "profiles": [
+                "macos"
+              ]
+            },
+            {
+              "title": "Tile windows on Mac (Mac User Guide)",
+              "url": "https://support.apple.com/guide/mac-help/tile-app-windows-mchlef287e5d/mac",
+              "claim": "Center the active window on the desktop: Choose Center. Fill the desktop with the active window: Choose Fill.",
+              "profiles": [
+                "macos"
+              ]
+            },
+            {
+              "title": "Mac keyboard shortcuts (Apple Support)",
+              "url": "https://support.apple.com/en-us/102650",
+              "claim": "Control–Up Arrow: Open Mission Control.",
+              "profiles": [
+                "macos"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g08-recover-a"
+          }
+        },
+        {
+          "profile": "windows11",
+          "answer": "Alt + Space, then Move (M) and the arrow keys · Win + ↑ · Win + Shift + ← / → to pull it from another monitor",
+          "effect": "The window menu moves the window with the keyboard; Win + ↑ maximizes it back into view; Win + Shift + arrow moves it to another monitor.",
+          "beforeAfter": {
+            "kind": "desktop",
+            "before": "Notes window beyond the right edge",
+            "after": "Notes window maximized on the main monitor"
+          },
+          "tokens": [
+            {
+              "token": "Alt + Space",
+              "meaning": "open the context menu for the active window"
+            },
+            {
+              "token": "M, then arrows",
+              "meaning": "Move command (menu letter not on the cited page)"
+            },
+            {
+              "token": "Win + ↑",
+              "meaning": "maximize the active window"
+            },
+            {
+              "token": "Win + Shift + ← / →",
+              "meaning": "move the window to the monitor on the left or right"
+            }
+          ],
+          "why": {
+            "idea": "A window left on an unplugged monitor comes back with Win + Shift + arrow."
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Keyboard shortcuts in Windows (Microsoft Support)",
+              "url": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+              "claim": "Alt+Spacebar | Open the context menu for the active window. Windows key+Up arrow | Maximize the active window. Windows key+Shift+Left arrow | Move the active window to the monitor on the left. Windows key+Shift+Right arrow | Move the active window to the monitor on the right.",
+              "profiles": [
+                "windows11"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g08-recover-a"
+          }
+        },
+        {
+          "profile": "gnome",
+          "answer": "Alt + F7 then arrows (move) · Super + ↑ (maximize) · overview or Super + Tab to find it",
+          "effect": "Alt + F7 moves the window with the arrow keys and Enter; the Activities overview and Super + Tab locate a window on any workspace.",
+          "beforeAfter": {
+            "kind": "desktop",
+            "before": "Notes window beyond the right edge",
+            "after": "Notes window maximized"
+          },
+          "tokens": [
+            {
+              "token": "Alt + F7",
+              "meaning": "move the current window; arrows, Enter to finish, Esc to cancel"
+            },
+            {
+              "token": "Super + ↑",
+              "meaning": "maximize a window"
+            },
+            {
+              "token": "Super + Tab",
+              "meaning": "window switcher"
+            },
+            {
+              "token": "Shift + Super + ← / →",
+              "meaning": "move the window one monitor left or right"
+            }
+          ],
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Keyboard navigation (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/keyboard-nav.html",
+              "claim": "Alt+F7: Move the current window. Then use the arrow keys, Enter to finish, Esc to cancel. Alt+F10 or Super+↑: Maximize a window.",
+              "profiles": [
+                "gnome"
+              ]
+            },
+            {
+              "title": "Find a lost window (GNOME Help)",
+              "url": "https://help.gnome.org/users/gnome-help/stable/shell-windows-lost.html",
+              "claim": "Open the Activities overview. Click different workspaces in the workspace selector to try to find your window. Right-click the application in the dash and its open windows will be listed. Press Super+Tab to bring up the window switcher.",
+              "profiles": [
+                "gnome"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g08-recover-a"
+          }
+        },
+        {
+          "profile": "kde",
+          "answer": "Alt + F3 > More Actions > Move, then arrows · Meta + Page Up (maximize) — defaults unverified",
+          "effect": "KWin's window operations menu offers Move and Maximize from the keyboard; the default shortcuts could not be verified.",
+          "tokens": [
+            {
+              "token": "Alt + F3",
+              "meaning": "window operations menu (unverified)"
+            },
+            {
+              "token": "Meta + Page Up",
+              "meaning": "Maximize Window (unverified)"
+            }
+          ],
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "KDE documentation",
+              "url": "https://docs.kde.org/",
+              "claim": "No KDE page listing this default could be fetched during authoring (docs.kde.org serves handbooks under /stable_kf6/; no global-shortcut table was found). The answer is the common Plasma default and is unverified.",
+              "profiles": [
+                "kde"
+              ]
+            }
+          ],
+          "tryScene": {
+            "engine": "trackpad",
+            "scenarioId": "pad-g08-recover-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g08-recover-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g08-recover-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "trackpad",
+          "scenarioId": "pad-g08-recover-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "trackpad.windows.overview",
+        "keyboard.window.snap-left-right",
+        "keyboard.focus.menu-bar"
+      ]
+    }
+  ]
+}

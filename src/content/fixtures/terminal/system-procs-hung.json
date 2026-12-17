@@ -1,0 +1,32 @@
+{
+  "id": "system-procs-hung",
+  "title": "A backup-sync process (pid 4242) that has stopped responding",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "backup-sync.log": "08:50:02 sync started\n08:50:09 waiting for /mnt/share...\n"
+  },
+  "world": {
+    "procs": {
+      "nextPid": 4300,
+      "extra": [
+        {
+          "pid": 4242,
+          "ppid": 1,
+          "user": "user",
+          "name": "backup-sync",
+          "command": "backup-sync --watch /home/user/Documents",
+          "cpu": 0.0,
+          "mem": 0.3,
+          "rssKb": 24576,
+          "state": "S",
+          "start": "08:50",
+          "tty": "?",
+          "handlesTerm": true
+        }
+      ]
+    }
+  }
+}

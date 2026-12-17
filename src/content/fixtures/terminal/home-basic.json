@@ -1,0 +1,9 @@
+{
+  "id": "home-basic",
+  "title": "Home with Documents and Photos",
+  "timestamp": { "date": "2025-06-15", "time": "09:00" },
+  "entries": {
+    "Documents/notes.txt": "Meeting notes\n- buy milk\n- call the lab\n",
+    "Photos/lac.jpg": "JFIF (binary image data omitted from the fixture)\n"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "infra-i10-restore",
+  "track": "infra",
+  "moduleId": "I10",
+  "skillIds": ["infra.evidence.backup-vs-restore", "infra.evidence.scoped-conclusion"],
+  "title": "Has the restore of FILE-01 been tested?",
+  "profiles": ["infra-lab"],
+  "steps": [
+    {
+      "kind": "problem",
+      "text": "The file services team says FILE-01 is 'backed up every night'. A colleague asks you a narrower question: has the restore of FILE-01 been tested in the 90 days before 15 June 2025? You have five records (E01–E05) and a local exercise criterion. This is a scoped review, not an audit opinion."
+    },
+    {
+      "kind": "decode",
+      "answerRef": "infra.evidence.backup-vs-restore",
+      "text": "Read each record's kind, machine, date and outcome. E02 is a backup job for FILE-01 (14 June, success). E03 is a snapshot of FILE-01 (15 June). E04 is a restore report (10 June, success) that names WEB-01. E05 says the register holds no other restore report and makes no completeness claim. E01 only places FILE-01 on HV-02."
+    },
+    {
+      "kind": "predict",
+      "question": "Which record, if any, satisfies the criterion 'one documented successful restore test of FILE-01 within the preceding 90 days'?",
+      "choices": [
+        { "id": "e02", "label": "E02: the backup job completed successfully", "correct": false, "feedback": "A backup job shows a copy was made. It does not show the data can be brought back. Backup is not restore." },
+        { "id": "e03", "label": "E03: a snapshot exists on 15 June", "correct": false, "feedback": "A snapshot freezes disk state on the same datastore. It is neither a backup nor a restore test." },
+        { "id": "e04", "label": "E04: the successful restore report of 10 June", "correct": false, "feedback": "E04 is a restore test, in period and successful, but it names WEB-01. A report about another machine cannot satisfy the criterion for FILE-01." },
+        { "id": "none", "label": "None of them", "correct": true, "feedback": "Right. No record is a successful restore test of FILE-01 in the period. That supports 'cannot confirm', not 'failed' or 'never attempted'." }
+      ]
+    },
+    {
+      "kind": "act",
+      "scenarioId": "infra-i10-restore-a",
+      "instruction": "Follow the guided route: select HV-02 in the rack, open its guest list, select FILE-01, compare the backup and snapshot records, then open the restore report and read its subject and date. Attach the records that bear on the question and choose a conclusion."
+    },
+    {
+      "kind": "explain",
+      "title": "Why 'cannot confirm' is the only conclusion the records support",
+      "text": "The handover has four sentences: 'The FILE-01 backup succeeded on 14 June. The restore report provided concerns WEB-01. I therefore cannot confirm that a FILE-01 restore was tested during the period. I would request the dated report for FILE-01.' Saying the restore failed or was never attempted exceeds the evidence: the register (E05) makes no claim that every test was recorded, so an absent document is not proof that the control failed. Attaching E01 and E03 as well does not strengthen the conclusion; relevance, not volume, is the skill.",
+      "sources": [
+        {
+          "title": "NIST SP 800-53A Rev. 5 · assessment methods",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+          "claim": "Examine, interview and test are distinct assessment methods; findings are stated against the evidence examined. Background only; no formal alignment claimed."
+        }
+      ]
+    },
+    {
+      "kind": "independent",
+      "scenarioIds": ["infra-i10-restore-b", "infra-i10-restore-c", "infra-i10-restore-d", "infra-i10-restore-e"],
+      "instruction": "The records change. Decide again from the evidence: a FILE-01 report may be in period, expired, or document a failed test, and one variant concerns a service excluded from the criterion. Cite the deciding record, write a one-sentence limitation and a next action. The model answer is not shown in this mode."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Broadcom · vCenter inventory structure",
+      "url": "https://knowledge.broadcom.com/external/article/396592",
+      "claim": "Guests are reached under their host in the Hosts and Clusters inventory."
+    }
+  ]
+}

@@ -1,0 +1,5128 @@
+{
+  "track": "terminal",
+  "skills": [
+    {
+      "id": "terminal.help.manual",
+      "track": "terminal",
+      "moduleIds": [
+        "01"
+      ],
+      "title": "Read the manual for a command",
+      "formalTerm": "Manual pages and built-in help",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how do i use this command",
+          "show help for a command",
+          "open the manual",
+          "what options does ls have",
+          "read the docs for a command in the terminal",
+          "man page"
+        ],
+        "fr": [
+          "afficher l'aide d'une commande",
+          "lire le manuel",
+          "quelles options pour cette commande"
+        ],
+        "syntax": [
+          "man",
+          "man -k",
+          "--help",
+          "Get-Help",
+          "help",
+          "/?"
+        ],
+        "aliases": [
+          "apropos",
+          "help",
+          "man"
+        ]
+      },
+      "disambiguation": "documentation of a command, not which file runs it",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "man ls",
+          "effect": "Opens the manual page of ls in a pager; ls --help prints a shorter usage list and man -k keyword searches page descriptions.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, man(1)",
+              "url": "https://man7.org/linux/man-pages/man1/man.1.html",
+              "claim": "man is the system manual pager; man -k searches the short manual page descriptions for keywords (equivalent to apropos); section 1 holds executable programs or shell commands."
+            },
+            {
+              "title": "GNU Coreutils manual, Common options",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/Common-options.html",
+              "claim": "--help prints a usage message listing all available options, then exits successfully; -- delimits the option list so later arguments are operands even if they begin with -."
+            },
+            {
+              "title": "GNU Bash manual, Bash Builtins (help, type)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+              "claim": "help displays helpful information about builtin commands; type indicates how each name would be interpreted if used as a command name; type -t prints alias, keyword, function, builtin or file; type -a returns all the places that contain a command named name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "man",
+              "meaning": "the system manual pager"
+            },
+            {
+              "token": "ls",
+              "meaning": "the page to open (section 1: commands)"
+            },
+            {
+              "token": "ls --help",
+              "meaning": "GNU tools print their option list and exit"
+            },
+            {
+              "token": "man -k word",
+              "meaning": "search manual descriptions, same as apropos"
+            }
+          ],
+          "why": {
+            "idea": "man is the full reference, --help the quick reminder, man -k finds a command whose name you forgot.",
+            "mistake": "Looking for builtins such as cd in man: in Bash they are documented by help cd."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-manual-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "man ls",
+          "effect": "Opens the manual page of ls in a pager; man -k keyword searches the descriptions.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, man",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/man.html",
+              "claim": "man writes information about each named utility; man -k interprets the names as keywords and searches a summary database."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "man",
+              "meaning": "the system manual pager"
+            },
+            {
+              "token": "ls",
+              "meaning": "the page to open"
+            },
+            {
+              "token": "man -k word",
+              "meaning": "search the summary database"
+            }
+          ],
+          "why": {
+            "idea": "On macOS the manual pages describe the BSD versions of the tools, which differ from the GNU options seen in Linux tutorials.",
+            "mistake": "Typing ls --help: BSD ls rejects it (\"unrecognized option\") and prints only a one-line usage. Use man."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-manual-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Help Get-ChildItem -Examples",
+          "effect": "Shows the help of Get-ChildItem restricted to its examples; -Full shows everything and -Online opens the web page.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Help",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-help",
+              "claim": "Get-Help displays information about PowerShell concepts and commands; -Examples, -Full and -Online select views; help files for Windows modules are downloaded with Update-Help; <cmdlet> -? is identical to Get-Help for cmdlets."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Help",
+              "meaning": "help for cmdlets and about_ topics"
+            },
+            {
+              "token": "Get-ChildItem",
+              "meaning": "the command to document"
+            },
+            {
+              "token": "-Examples",
+              "meaning": "show only the examples"
+            },
+            {
+              "token": "help / man",
+              "meaning": "functions that page Get-Help one screen at a time"
+            }
+          ],
+          "why": {
+            "idea": "Help files are separate from the cmdlets: Update-Help downloads them; -Online always works.",
+            "mistake": "Concluding a cmdlet has no help because Get-Help shows only the syntax: the local help files were never downloaded."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-manual-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir /?",
+          "effect": "Prints the built-in help of dir: syntax and switches. help alone lists the cmd.exe commands.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, help (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/help",
+              "claim": "help displays a list of the available commands or detailed help information on a specified command; every command page documents /? as \"Displays help at the command prompt\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dir",
+              "meaning": "the command to document"
+            },
+            {
+              "token": "/?",
+              "meaning": "display help at the command prompt"
+            },
+            {
+              "token": "help dir",
+              "meaning": "same help through the help command"
+            }
+          ],
+          "why": {
+            "idea": "Every cmd.exe command answers /? with its own syntax.",
+            "mistake": "Typing dir --help or dir -h: cmd.exe switches start with a slash."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-manual-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-manual-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-manual-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-manual-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-manual-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.help.which-command"
+      ]
+    },
+    {
+      "id": "terminal.help.which-command",
+      "track": "terminal",
+      "moduleIds": [
+        "01"
+      ],
+      "title": "Which program does this name run?",
+      "formalTerm": "Command resolution",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which program runs when i type this",
+          "where is this command installed",
+          "is ls an alias",
+          "which python am i using",
+          "find the path of a command"
+        ],
+        "fr": [
+          "quel programme est lancé",
+          "où est installée cette commande",
+          "cette commande est-elle un alias"
+        ],
+        "syntax": [
+          "type -a",
+          "which",
+          "whence -v",
+          "Get-Command",
+          "where",
+          "command -v"
+        ],
+        "aliases": [
+          "gcm",
+          "which"
+        ]
+      },
+      "disambiguation": "what a command name resolves to, not its documentation and not searching files by name",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "type ls",
+          "effect": "Reports how Bash will interpret ls: alias, keyword, function, builtin or a file on PATH; type -a lists every match in order.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bash Builtins (help, type)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html",
+              "claim": "help displays helpful information about builtin commands; type indicates how each name would be interpreted if used as a command name; type -t prints alias, keyword, function, builtin or file; type -a returns all the places that contain a command named name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "type",
+              "meaning": "Bash builtin: how would this name be interpreted?"
+            },
+            {
+              "token": "ls",
+              "meaning": "the name to resolve"
+            },
+            {
+              "token": "-a",
+              "meaning": "list every alias, builtin and file with that name"
+            }
+          ],
+          "why": {
+            "idea": "The same name can be an alias, a function, a builtin and a file; the shell picks the first, and type shows which.",
+            "mistake": "Trusting which: it only searches PATH and cannot see aliases, functions or builtins."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-which-command-e"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "whence -v ls",
+          "effect": "Reports how zsh will interpret ls (alias, builtin, function or path); type is the same as whence -v and which the same as whence -c.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "whence indicates how each name would be interpreted if used as a command name; type is equivalent to whence -v and which to whence -c; exit [n] exits the shell with status n, or with the status of the last command if none is given."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "whence",
+              "meaning": "zsh builtin: how would this name be interpreted?"
+            },
+            {
+              "token": "-v",
+              "meaning": "verbose: say what kind of command it is"
+            },
+            {
+              "token": "ls",
+              "meaning": "the name to resolve"
+            }
+          ],
+          "why": {
+            "idea": "In zsh, which is itself a builtin, so it also reports aliases and builtins, unlike the external which on some Linux systems.",
+            "mistake": "Assuming a Homebrew tool is used because it is installed: whence -a shows whether /usr/bin comes first on PATH."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-which-command-e"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Command ls",
+          "effect": "Shows what ls resolves to in PowerShell: on Windows it is an alias of Get-ChildItem; for an executable it shows its Source path.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Command",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-command",
+              "claim": "Get-Command gets all commands installed on the computer, including cmdlets, aliases, functions, filters, scripts and applications; Get-Command -Name dir shows the alias dir -> Get-ChildItem; -All returns every command with that name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Command",
+              "meaning": "find commands of every type: alias, function, cmdlet, application"
+            },
+            {
+              "token": "ls",
+              "meaning": "the name to resolve"
+            },
+            {
+              "token": "-All",
+              "meaning": "list every command with that name"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell resolves aliases first, then functions, cmdlets, then executables on PATH.",
+            "mistake": "Assuming ls runs the Unix program: on Windows it is an alias with different parameters."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-which-command-e"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "where python",
+          "effect": "Lists every file named python(.exe, .bat, …) found in the current folder and on PATH, in search order; the first line is what runs.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, where",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/where",
+              "claim": "where displays the location of files that match the given search pattern; /r searches recursively from a directory; /q returns only an exit code."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "where",
+              "meaning": "locate files that match a pattern on PATH"
+            },
+            {
+              "token": "python",
+              "meaning": "the program name"
+            },
+            {
+              "token": "/q",
+              "meaning": "quiet: return only an exit code"
+            }
+          ],
+          "why": {
+            "idea": "Several copies of a tool on PATH are normal; the first one wins.",
+            "mistake": "Running where dir: dir is built into cmd.exe, it is not a file on PATH."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-which-command-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-which-command-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-which-command-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-which-command-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.help.manual",
+        "terminal.env.path"
+      ]
+    },
+    {
+      "id": "terminal.session.exit",
+      "track": "terminal",
+      "moduleIds": [
+        "01"
+      ],
+      "title": "Leave the shell",
+      "formalTerm": "Exit a shell session",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "close the terminal session",
+          "leave the shell",
+          "log out of ssh",
+          "quit the terminal",
+          "exit the prompt"
+        ],
+        "fr": [
+          "quitter le terminal",
+          "fermer la session",
+          "se déconnecter du shell"
+        ],
+        "syntax": [
+          "exit",
+          "exit 1",
+          "exit /b"
+        ],
+        "aliases": [
+          "logout"
+        ]
+      },
+      "disambiguation": "end the shell session, not stop a running program (Ctrl+C)",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "exit",
+          "effect": "Ends the current Bash session; in an ssh session it closes the connection, in a script it stops with the given status.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins (exit)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "exit [n] exits the shell, returning a status of n to the shell's parent; if n is omitted, the exit status is that of the last command executed."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "exit",
+              "meaning": "leave the shell"
+            },
+            {
+              "token": "exit 1",
+              "meaning": "leave with status 1 (failure) for the parent"
+            }
+          ],
+          "why": {
+            "idea": "The exit status travels to the parent: 0 means success, anything else failure.",
+            "mistake": "Typing exit in a script that you sourced: it closes your interactive shell too."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-exit-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "exit",
+          "effect": "Ends the zsh session; Ctrl+D on an empty line does the same unless IGNORE_EOF is set.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "whence indicates how each name would be interpreted if used as a command name; type is equivalent to whence -v and which to whence -c; exit [n] exits the shell with status n, or with the status of the last command if none is given."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "exit",
+              "meaning": "leave the shell"
+            },
+            {
+              "token": "exit n",
+              "meaning": "leave with status n"
+            }
+          ],
+          "why": {
+            "idea": "End of input also ends the shell, which is why Ctrl+D closes it.",
+            "mistake": "Closing Terminal.app windows to stop a running job: exit tells you first when jobs are still running."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-exit-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "exit",
+          "effect": "Ends the PowerShell session or, inside a script, stops the script with an optional exit code.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Language_Keywords (exit)",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_language_keywords",
+              "claim": "exit causes PowerShell to exit a script or a PowerShell instance; syntax exit or exit <exitcode>."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "exit",
+              "meaning": "leave PowerShell or the script"
+            },
+            {
+              "token": "exit 2",
+              "meaning": "set the process exit code to 2"
+            }
+          ],
+          "why": {
+            "idea": "A script that ends with exit <code> lets the caller test success.",
+            "mistake": "Using exit inside a function to leave only the function: use return."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-exit-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "exit",
+          "effect": "Closes cmd.exe; in a batch file exit /b 1 leaves only the script and sets ERRORLEVEL to 1.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, exit",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/exit",
+              "claim": "exit exits the command interpreter or the current batch script; /b exits the current batch script instead of Cmd.exe and sets ERRORLEVEL to the given exit code."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "exit",
+              "meaning": "close the command interpreter"
+            },
+            {
+              "token": "/b",
+              "meaning": "leave the batch script only"
+            },
+            {
+              "token": "1",
+              "meaning": "exit code / ERRORLEVEL"
+            }
+          ],
+          "why": {
+            "idea": "Batch scripts should use exit /b so the calling window survives.",
+            "mistake": "Plain exit in a .bat run from a prompt: it closes the whole window."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-01-exit-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-exit-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-exit-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-01-exit-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "keyboard.terminal.eof",
+        "terminal.streams.exit-status"
+      ]
+    },
+    {
+      "id": "terminal.names.quoting",
+      "track": "terminal",
+      "moduleIds": [
+        "06"
+      ],
+      "title": "Quote a name so the shell leaves it alone",
+      "formalTerm": "Quoting",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "single vs double quotes",
+          "why does my variable not expand in quotes",
+          "pass a name with spaces as one argument",
+          "stop the shell interpreting special characters",
+          "when to use quotes in the terminal"
+        ],
+        "fr": [
+          "guillemets simples ou doubles",
+          "protéger un nom avec des espaces",
+          "échapper un caractère spécial"
+        ],
+        "syntax": [
+          "'text'",
+          "\"$VAR\"",
+          "`",
+          "^"
+        ],
+        "aliases": [
+          "escape"
+        ]
+      },
+      "disambiguation": "how the shell reads your text, not searching inside files",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "echo \"Hello $USER\" 'costs $5'",
+          "effect": "Prints Hello followed by your user name, then costs $5: double quotes expand $USER, single quotes keep $5 literal.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Single Quotes",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Single-Quotes.html",
+              "claim": "Enclosing characters in single quotes preserves the literal value of each character within the quotes; a single quote may not occur between single quotes."
+            },
+            {
+              "title": "GNU Bash manual, Double Quotes",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Double-Quotes.html",
+              "claim": "Double quotes preserve the literal value of all characters within the quotes except $, `, \\ and, when history expansion is enabled, !."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "\"…\"",
+              "meaning": "double quotes: one argument, $ ` \\ still interpreted"
+            },
+            {
+              "token": "'…'",
+              "meaning": "single quotes: everything literal"
+            },
+            {
+              "token": "$USER",
+              "meaning": "variable expanded only outside single quotes"
+            }
+          ],
+          "why": {
+            "idea": "Quotes group words into one argument and decide which characters the shell interprets.",
+            "mistake": "Leaving \"$file\" unquoted: a name with spaces splits into several arguments."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-quoting-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "echo \"Hello $USER\" 'costs $5'",
+          "effect": "Same rules as Bash: double quotes expand variables, single quotes keep everything literal.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Single Quotes",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Single-Quotes.html",
+              "claim": "Enclosing characters in single quotes preserves the literal value of each character within the quotes; a single quote may not occur between single quotes."
+            },
+            {
+              "title": "GNU Bash manual, Double Quotes",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Double-Quotes.html",
+              "claim": "Double quotes preserve the literal value of all characters within the quotes except $, `, \\ and, when history expansion is enabled, !."
+            },
+            {
+              "title": "zsh manual, Options (NOMATCH, GLOB_DOTS, SH_WORD_SPLIT)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Options.html",
+              "claim": "NOMATCH (on by default in zsh): if a pattern for filename generation has no matches, print an error instead of leaving it unchanged; GLOB_DOTS: do not require a leading . to be matched explicitly; SH_WORD_SPLIT, off by default in zsh, performs field splitting on unquoted parameter expansions."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "\"…\"",
+              "meaning": "expand variables, keep spaces"
+            },
+            {
+              "token": "'…'",
+              "meaning": "fully literal"
+            },
+            {
+              "token": "$USER",
+              "meaning": "variable"
+            }
+          ],
+          "why": {
+            "idea": "zsh does not split unquoted variables on spaces by default, but quoting stays the portable habit.",
+            "mistake": "Testing a script in zsh where unquoted $file works, then running it with bash where it breaks."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-quoting-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Write-Output \"Hello $env:USERNAME\" 'costs $5'",
+          "effect": "Double quotes are expandable strings, single quotes verbatim strings; the escape character is the backtick `.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Quoting_Rules",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_quoting_rules",
+              "claim": "A double-quoted string is expandable: variables are replaced by their values; a single-quoted string is verbatim and passed exactly as typed; the backtick ` is the PowerShell escape character."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "\"…\"",
+              "meaning": "expandable string"
+            },
+            {
+              "token": "'…'",
+              "meaning": "verbatim string"
+            },
+            {
+              "token": "`",
+              "meaning": "escape character (not \\)"
+            }
+          ],
+          "why": {
+            "idea": "Same idea as Bash, different escape character.",
+            "mistake": "Escaping with a backslash: in PowerShell \\ is an ordinary path character."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-quoting-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "echo \"Program Files\" ^& more",
+          "effect": "cmd.exe only knows double quotes; ^ escapes a single special character such as &.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cmd",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cmd",
+              "claim": "Paths or text containing spaces must be enclosed in double quotation marks; & | and ( ) must be preceded by the escape character ^ or quoted when passed as arguments."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "\"…\"",
+              "meaning": "keep spaces and special characters together"
+            },
+            {
+              "token": "^",
+              "meaning": "escape the next character"
+            },
+            {
+              "token": "&",
+              "meaning": "command separator unless escaped"
+            }
+          ],
+          "why": {
+            "idea": "Single quotes mean nothing to cmd.exe.",
+            "mistake": "Using single quotes around a path with spaces: cmd.exe passes them through as part of the text."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-quoting-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-quoting-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-quoting-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-quoting-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.space-in-name",
+        "terminal.names.glob",
+        "terminal.env.show-var"
+      ]
+    },
+    {
+      "id": "terminal.names.glob",
+      "track": "terminal",
+      "moduleIds": [
+        "06"
+      ],
+      "title": "Match many files with * and ?",
+      "formalTerm": "Wildcards / globbing",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "select all txt files",
+          "wildcard for file names",
+          "match files with a pattern",
+          "what does star mean in the terminal",
+          "glob pattern"
+        ],
+        "fr": [
+          "tous les fichiers txt",
+          "caractère joker",
+          "motif de noms de fichiers"
+        ],
+        "syntax": [
+          "*.txt",
+          "?",
+          "ls *.log",
+          "Get-ChildItem *.log",
+          "dir *.log"
+        ],
+        "aliases": [
+          "globbing",
+          "wildcards"
+        ]
+      },
+      "disambiguation": "file name patterns, not regular expressions inside files",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ls *.log",
+          "effect": "The shell replaces *.log with every matching name before ls runs; ? matches one character, [0-9] one digit.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Filename Expansion and Pattern Matching",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html",
+              "claim": "* matches any string, ? any single character, [...] one of the enclosed characters; a leading . must be matched explicitly unless dotglob is set; if no file matches and nullglob is off, the word is left unchanged."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "*",
+              "meaning": "any string, including empty"
+            },
+            {
+              "token": "?",
+              "meaning": "exactly one character"
+            },
+            {
+              "token": ".log",
+              "meaning": "literal suffix"
+            }
+          ],
+          "why": {
+            "idea": "The shell expands the pattern, so every command sees the list of names, not the star.",
+            "mistake": "Expecting *.log to match .hidden.log, or expecting an error when nothing matches: Bash passes the literal *.log on."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-glob-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ls *.log",
+          "effect": "zsh expands the pattern; when nothing matches it stops with \"no matches found\" instead of passing the pattern on.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Options (NOMATCH, GLOB_DOTS, SH_WORD_SPLIT)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Options.html",
+              "claim": "NOMATCH (on by default in zsh): if a pattern for filename generation has no matches, print an error instead of leaving it unchanged; GLOB_DOTS: do not require a leading . to be matched explicitly; SH_WORD_SPLIT, off by default in zsh, performs field splitting on unquoted parameter expansions."
+            },
+            {
+              "title": "zsh manual, Expansion",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Expansion.html",
+              "claim": "zsh performs filename generation with *, ? and [...] and tilde expansion of ~ to the home directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "*",
+              "meaning": "any string"
+            },
+            {
+              "token": "?",
+              "meaning": "one character"
+            },
+            {
+              "token": ".log",
+              "meaning": "literal suffix"
+            }
+          ],
+          "why": {
+            "idea": "zsh's NOMATCH protects you from running a command on a literal *.",
+            "mistake": "Pasting find . -name *.log from a Linux tutorial: zsh errors before find runs. Quote the pattern."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-glob-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem *.log",
+          "effect": "The cmdlet interprets the wildcard: * any characters, ? one, [a-c] a range.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Wildcards",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_wildcards",
+              "claim": "* matches zero or more characters, ? one character in that position, [ ] a range or set of characters; use -LiteralPath for names that contain brackets."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-ChildItem",
+              "meaning": "list items"
+            },
+            {
+              "token": "*.log",
+              "meaning": "wildcard pattern handled by the cmdlet"
+            }
+          ],
+          "why": {
+            "idea": "In PowerShell each cmdlet expands wildcards, not the shell.",
+            "mistake": "Using a literal path containing [ ]: use -LiteralPath so brackets are not a range."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-glob-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir *.log",
+          "effect": "dir interprets * and ? itself; * may also match through 8.3 short names.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, dir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+              "claim": "Without /a, dir displays all files except hidden and system files; /a:h selects hidden files and /a:l reparse points (links); /s lists every occurrence in all subdirectories; /b is a bare list; * and ? are wildcards for file names."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dir",
+              "meaning": "list"
+            },
+            {
+              "token": "*",
+              "meaning": "any characters"
+            },
+            {
+              "token": "?",
+              "meaning": "one character"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe passes the pattern to the program, which decides what it means.",
+            "mistake": "Being surprised that *.txt also lists .txt_old files: short-name mapping."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-glob-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-glob-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-glob-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-glob-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.names.quoting",
+        "terminal.find.by-name",
+        "terminal.files.delete"
+      ]
+    },
+    {
+      "id": "terminal.names.home",
+      "track": "terminal",
+      "moduleIds": [
+        "06"
+      ],
+      "title": "Refer to your home folder",
+      "formalTerm": "Home directory (~)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "go to my home folder",
+          "what does tilde mean",
+          "path of my user folder",
+          "shortcut for home directory"
+        ],
+        "fr": [
+          "dossier personnel",
+          "que veut dire le tilde",
+          "chemin du dossier utilisateur"
+        ],
+        "syntax": [
+          "~",
+          "$HOME",
+          "%USERPROFILE%",
+          "~/Documents"
+        ],
+        "aliases": [
+          "tilde",
+          "USERPROFILE"
+        ]
+      },
+      "disambiguation": "the home folder path, not the current folder",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cd ~/Documents",
+          "effect": "Goes to /home/user/Documents: an unquoted leading ~ is replaced by $HOME.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Tilde Expansion",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html",
+              "claim": "A word beginning with an unquoted ~ is a tilde-prefix; ~ alone is replaced with the value of the HOME shell variable."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "~",
+              "meaning": "your home folder ($HOME)"
+            },
+            {
+              "token": "/Documents",
+              "meaning": "relative to home"
+            }
+          ],
+          "why": {
+            "idea": "~ works in any argument, not only with cd.",
+            "mistake": "Quoting it: \"~/Documents\" is a folder literally named ~."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-home-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cd ~/Documents",
+          "effect": "Goes to /Users/user/Documents.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Expansion",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Expansion.html",
+              "claim": "zsh performs filename generation with *, ? and [...] and tilde expansion of ~ to the home directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "~",
+              "meaning": "home folder"
+            },
+            {
+              "token": "/Documents",
+              "meaning": "subfolder"
+            }
+          ],
+          "why": {
+            "idea": "macOS homes live under /Users, Linux homes under /home.",
+            "mistake": "Hard-coding /home/user in a script shared with Mac users: use $HOME."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-home-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Location ~\\Documents",
+          "effect": "Goes to C:\\Users\\user\\Documents; ~ is the provider home and $HOME holds the full path.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Providers",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_providers",
+              "claim": "The ~ character represents the provider's home directory."
+            },
+            {
+              "title": "Microsoft Learn, about_Automatic_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_automatic_variables",
+              "claim": "$HOME contains the full path of the user's home directory (on Windows the value of $Env:USERPROFILE); $? contains the success status of the last command; $LASTEXITCODE contains the exit code of the last native program that was run."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "~",
+              "meaning": "home of the current provider"
+            },
+            {
+              "token": "$HOME",
+              "meaning": "automatic variable with the home path"
+            }
+          ],
+          "why": {
+            "idea": "$HOME works everywhere, ~ only for providers that define a home.",
+            "mistake": "Assuming ~ works in every provider: where the provider has no home location it is an error; $HOME always works."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-home-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd /d %USERPROFILE%\\Documents",
+          "effect": "Goes to C:\\Users\\user\\Documents; cmd.exe has no ~, the home path is in %USERPROFILE%.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; /d changes the current drive as well as the current directory."
+            },
+            {
+              "title": "Microsoft Learn, about_Automatic_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_automatic_variables",
+              "claim": "$HOME contains the full path of the user's home directory (on Windows the value of $Env:USERPROFILE); $? contains the success status of the last command; $LASTEXITCODE contains the exit code of the last native program that was run."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%USERPROFILE%",
+              "meaning": "environment variable with the home path"
+            },
+            {
+              "token": "/d",
+              "meaning": "also change drive"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe expands %NAME% variables before running the line.",
+            "mistake": "Typing cd ~: cmd.exe looks for a folder named ~."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-home-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-home-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-home-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-home-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.bare-cd",
+        "terminal.env.show-var"
+      ]
+    },
+    {
+      "id": "terminal.names.absolute-path",
+      "track": "terminal",
+      "moduleIds": [
+        "06"
+      ],
+      "title": "Get the full path of a file",
+      "formalTerm": "Absolute (canonical) path",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "full path of a file",
+          "absolute path of this file",
+          "copy the complete path",
+          "resolve a relative path"
+        ],
+        "fr": [
+          "chemin complet du fichier",
+          "chemin absolu d'un fichier",
+          "obtenir le chemin entier"
+        ],
+        "syntax": [
+          "realpath",
+          "readlink -f",
+          "Resolve-Path",
+          "%~fI"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "full path of a file, not the current folder alone",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "realpath notes.txt",
+          "effect": "Prints /home/user/…/notes.txt: an absolute path without ., .. or symlinks.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, realpath invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/realpath-invocation.html",
+              "claim": "realpath outputs a file's canonicalized name: an absolute file name without unnecessary /, ., .. or symbolic link components."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "realpath",
+              "meaning": "print the canonical absolute name"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "relative path to resolve"
+            }
+          ],
+          "why": {
+            "idea": "An absolute path starts at /; a relative one is read from the current folder.",
+            "mistake": "Pasting a relative path into a script that runs from a different folder."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-absolute-path-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "realpath notes.txt",
+          "effect": "Prints the absolute path using the BSD realpath shipped with recent macOS versions.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, realpath invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/realpath-invocation.html",
+              "claim": "realpath outputs a file's canonicalized name: an absolute file name without unnecessary /, ., .. or symbolic link components."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "realpath",
+              "meaning": "canonical absolute name"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "Absolute paths on macOS start at /, often /Users/user.",
+            "mistake": "Expecting GNU options such as realpath --relative-to: BSD realpath only accepts -q."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-absolute-path-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Resolve-Path notes.txt",
+          "effect": "Prints the fully qualified path, e.g. C:\\Users\\user\\notes.txt.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Resolve-Path",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/resolve-path",
+              "claim": "Resolve-Path resolves wildcards and relative paths to the matching items; ~ is shorthand for the current user's home folder and Resolve-Path returns the fully qualified path."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Resolve-Path",
+              "meaning": "resolve to a full path"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "relative path"
+            }
+          ],
+          "why": {
+            "idea": "Windows absolute paths start with a drive letter (C:\\) or a UNC \\\\server.",
+            "mistake": "Using the result as a string without .Path when a script needs text."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-absolute-path-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "for %I in (notes.txt) do @echo %~fI",
+          "effect": "Prints the fully qualified path of notes.txt; in a .bat file write %%I.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, for",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/for",
+              "claim": "for {%% | %}<variable> in (<set>) do <command>; use % at the prompt and %% in a batch file; %~fI expands %I to a fully qualified path name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "for %I in (…)",
+              "meaning": "loop over one item"
+            },
+            {
+              "token": "%~fI",
+              "meaning": "expand to a fully qualified path"
+            },
+            {
+              "token": "@echo",
+              "meaning": "print without echoing the command"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe has no realpath; the for modifiers do the job.",
+            "mistake": "Using %I inside a batch file: batch files need %%I."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-absolute-path-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-absolute-path-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-absolute-path-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-absolute-path-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.relative-path",
+        "terminal.nav.where-am-i"
+      ]
+    },
+    {
+      "id": "terminal.names.hidden-files",
+      "track": "terminal",
+      "moduleIds": [
+        "06",
+        "07"
+      ],
+      "title": "Show hidden files",
+      "formalTerm": "Dotfiles and hidden attributes",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show hidden files",
+          "see dotfiles",
+          "list hidden folders",
+          "why is my .env file not listed"
+        ],
+        "fr": [
+          "afficher les fichiers cachés",
+          "voir les fichiers masqués",
+          "fichiers commençant par un point"
+        ],
+        "syntax": [
+          "ls -la",
+          "ls -lA",
+          "Get-ChildItem -Force",
+          "dir /a"
+        ],
+        "aliases": [
+          "dotfiles"
+        ]
+      },
+      "disambiguation": "hidden entries in a listing; for the plain listing see \"What is here?\"",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ls -la",
+          "effect": "Lists every entry in long format, including names starting with a dot such as .bashrc and .git.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, What information is listed (ls -l)",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/What-information-is-listed.html",
+              "claim": "ls -l prints the file type, file mode bits, number of hard links, owner, group, size and timestamp; the type character is - for a regular file, d for a directory and l for a symbolic link."
+            },
+            {
+              "title": "GNU Bash manual, Filename Expansion and Pattern Matching",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html",
+              "claim": "* matches any string, ? any single character, [...] one of the enclosed characters; a leading . must be matched explicitly unless dotglob is set; if no file matches and nullglob is off, the word is left unchanged."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ls",
+              "meaning": "list"
+            },
+            {
+              "token": "-l",
+              "meaning": "long format"
+            },
+            {
+              "token": "-a",
+              "meaning": "do not ignore names starting with ."
+            }
+          ],
+          "why": {
+            "idea": "On Unix a file is hidden only because its name starts with a dot.",
+            "mistake": "Concluding a folder is empty because ls shows nothing."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-hidden-files-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ls -la",
+          "effect": "Lists dotfiles too; Finder hides them separately.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, ls(1) (BSD ls, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1",
+              "claim": "In the long format, if the file is a symbolic link the pathname of the linked-to file is preceded by \"->\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-l",
+              "meaning": "long format"
+            },
+            {
+              "token": "-a",
+              "meaning": "include dot entries"
+            }
+          ],
+          "why": {
+            "idea": "The dot convention also applies on macOS.",
+            "mistake": "Forgetting that a .DS_Store keeps a folder from being empty."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-hidden-files-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem -Force",
+          "effect": "Includes hidden and system items in the listing.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ChildItem",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+              "claim": "Get-ChildItem gets the items in a location; -Recurse includes all child items; -Filter is applied by the FileSystem provider and is more efficient; -File limits to files; -Force includes hidden or system files; file objects expose LinkType and LinkTarget."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-ChildItem",
+              "meaning": "list (ls, dir, gci)"
+            },
+            {
+              "token": "-Force",
+              "meaning": "include hidden and system items"
+            }
+          ],
+          "why": {
+            "idea": "On Windows \"hidden\" is a file attribute, not a naming rule.",
+            "mistake": "Expecting a leading dot to hide a file on Windows."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-hidden-files-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir /a",
+          "effect": "Lists all files, including hidden and system ones; dir /a:h lists only hidden.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, dir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+              "claim": "Without /a, dir displays all files except hidden and system files; /a:h selects hidden files and /a:l reparse points (links); /s lists every occurrence in all subdirectories; /b is a bare list; * and ? are wildcards for file names."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dir",
+              "meaning": "list"
+            },
+            {
+              "token": "/a",
+              "meaning": "every attribute, hidden included"
+            },
+            {
+              "token": "/a:h",
+              "meaning": "only hidden"
+            }
+          ],
+          "why": {
+            "idea": "Plain dir silently skips hidden and system files.",
+            "mistake": "Running rd on a folder that dir shows as empty: hidden files block it."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-06-hidden-files-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-hidden-files-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-hidden-files-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-06-hidden-files-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.list",
+        "terminal.files.remove-empty-dir"
+      ]
+    },
+    {
+      "id": "terminal.find.by-name",
+      "track": "terminal",
+      "moduleIds": [
+        "07"
+      ],
+      "title": "Find files by name in all subfolders",
+      "formalTerm": "Recursive file search",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "find a file by name",
+          "where is this file",
+          "search for files recursively",
+          "find all log files under this folder",
+          "locate a file I lost",
+          "find a file",
+          "where is that file",
+          "search for a file by name"
+        ],
+        "fr": [
+          "trouver un fichier par son nom",
+          "chercher un fichier dans les sous-dossiers",
+          "où est ce fichier",
+          "trouver un fichier",
+          "chercher un fichier"
+        ],
+        "syntax": [
+          "find . -name",
+          "find . -iname",
+          "Get-ChildItem -Recurse -Filter",
+          "dir /s /b"
+        ],
+        "aliases": [
+          "gci -r"
+        ]
+      },
+      "disambiguation": "find files by their name; to find text inside files see recursive search",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "find . -name '*.log'",
+          "effect": "Lists every path under the current folder whose name ends in .log; -iname ignores case, -type f keeps only files.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, find(1)",
+              "url": "https://man7.org/linux/man-pages/man1/find.1.html",
+              "claim": "-name matches the base of the file name against a shell pattern, to be quoted to protect it from the shell; -iname is case-insensitive; -type d/f/l selects directories, regular files, links; -size n[kMG] and -mtime n compare with + (more than) and - (less than)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "find",
+              "meaning": "walk a directory tree"
+            },
+            {
+              "token": ".",
+              "meaning": "start here"
+            },
+            {
+              "token": "-name",
+              "meaning": "match the base name"
+            },
+            {
+              "token": "'*.log'",
+              "meaning": "pattern, quoted so find sees the star"
+            }
+          ],
+          "why": {
+            "idea": "find walks the tree itself; quoting hands the pattern to find instead of the shell.",
+            "mistake": "Leaving the pattern unquoted: if a .log exists here, the shell expands it first and find searches for that one name."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-by-name-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "find . -name '*.log'",
+          "effect": "Same search with BSD find; unquoted, zsh would stop with \"no matches found\".",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, find(1) (BSD find, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=find&sektion=1",
+              "claim": "-size n[ckMGTP] compares the size with a scale suffix; -mtime n compares modification time in 24-hour periods; -name, -type and -iname are supported."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "find",
+              "meaning": "walk the tree"
+            },
+            {
+              "token": ".",
+              "meaning": "start folder"
+            },
+            {
+              "token": "-name",
+              "meaning": "base-name pattern"
+            },
+            {
+              "token": "'*.log'",
+              "meaning": "quoted pattern"
+            }
+          ],
+          "why": {
+            "idea": "Same find primaries as on Linux, so scripts carry over.",
+            "mistake": "Searching from / without sudo: Permission denied messages drown the results; narrow the start folder or add 2>/dev/null."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-by-name-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem -Recurse -Filter *.log",
+          "effect": "Returns every .log item below the current folder as objects you can pipe on.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ChildItem",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+              "claim": "Get-ChildItem gets the items in a location; -Recurse includes all child items; -Filter is applied by the FileSystem provider and is more efficient; -File limits to files; -Force includes hidden or system files; file objects expose LinkType and LinkTarget."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-ChildItem",
+              "meaning": "list items"
+            },
+            {
+              "token": "-Recurse",
+              "meaning": "all subfolders"
+            },
+            {
+              "token": "-Filter *.log",
+              "meaning": "filter applied by the file system, fast"
+            }
+          ],
+          "why": {
+            "idea": "-Filter is evaluated by the provider, which is faster than filtering afterwards.",
+            "mistake": "Using -Include without -Recurse or a wildcard path: it then matches nothing."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-by-name-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir /s /b *.log",
+          "effect": "Prints the full path of every .log file in this folder and all subfolders, one per line.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, dir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+              "claim": "Without /a, dir displays all files except hidden and system files; /a:h selects hidden files and /a:l reparse points (links); /s lists every occurrence in all subdirectories; /b is a bare list; * and ? are wildcards for file names."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dir",
+              "meaning": "list"
+            },
+            {
+              "token": "/s",
+              "meaning": "include all subdirectories"
+            },
+            {
+              "token": "/b",
+              "meaning": "bare: full paths only"
+            },
+            {
+              "token": "*.log",
+              "meaning": "pattern"
+            }
+          ],
+          "why": {
+            "idea": "/b with /s gives a clean list of full paths, ready for other commands.",
+            "mistake": "Forgetting /b: the output is split into one block per folder."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-by-name-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-by-name-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-by-name-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-by-name-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.names.glob",
+        "terminal.find.large-files",
+        "terminal.search.recursive"
+      ]
+    },
+    {
+      "id": "terminal.find.large-files",
+      "track": "terminal",
+      "moduleIds": [
+        "07"
+      ],
+      "title": "Find big files",
+      "formalTerm": "Find by size",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "find big files",
+          "which files are huge",
+          "find files larger than 100 MB",
+          "what is eating my disk file by file"
+        ],
+        "fr": [
+          "trouver les gros fichiers",
+          "fichiers de plus de 100 Mo"
+        ],
+        "syntax": [
+          "find -size +100M",
+          "Where-Object Length -gt 100MB"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "individual large files; folder totals are disk usage",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "find . -type f -size +100M",
+          "effect": "Lists regular files larger than 100 MiB below the current folder.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, find(1)",
+              "url": "https://man7.org/linux/man-pages/man1/find.1.html",
+              "claim": "-name matches the base of the file name against a shell pattern, to be quoted to protect it from the shell; -iname is case-insensitive; -type d/f/l selects directories, regular files, links; -size n[kMG] and -mtime n compare with + (more than) and - (less than)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-type f",
+              "meaning": "regular files only"
+            },
+            {
+              "token": "-size",
+              "meaning": "compare size"
+            },
+            {
+              "token": "+100M",
+              "meaning": "more than 100 mebibytes (- would mean less)"
+            }
+          ],
+          "why": {
+            "idea": "The sign carries the meaning: + more than, - less than, none exactly.",
+            "mistake": "Writing -size 100M and getting nothing: without + it means exactly 100 MiB, rounded up."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-large-files-e"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "find . -type f -size +100M",
+          "effect": "Same with BSD find, which accepts the k, M, G suffixes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, find(1) (BSD find, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=find&sektion=1",
+              "claim": "-size n[ckMGTP] compares the size with a scale suffix; -mtime n compares modification time in 24-hour periods; -name, -type and -iname are supported."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-type f",
+              "meaning": "files"
+            },
+            {
+              "token": "-size +100M",
+              "meaning": "more than 100 MiB"
+            }
+          ],
+          "why": {
+            "idea": "Same primary, same sign rules.",
+            "mistake": "Writing +100MB: the suffix is a single letter, M."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-large-files-e"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB",
+          "effect": "Lists files larger than 100 MiB; Length is the size in bytes and 100MB a numeric literal.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ChildItem",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+              "claim": "Get-ChildItem gets the items in a location; -Recurse includes all child items; -Filter is applied by the FileSystem provider and is more efficient; -File limits to files; -Force includes hidden or system files; file objects expose LinkType and LinkTarget."
+            },
+            {
+              "title": "Microsoft Learn, Where-Object",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/where-object",
+              "claim": "Where-Object selects objects that have particular property values, for example files created after a date; it accepts a scriptblock ({ $_.Length -gt 0 }) or the comparison statement format (Where-Object Length -GT 0)."
+            },
+            {
+              "title": "Microsoft Learn, about_Numeric_Literals",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_numeric_literals",
+              "claim": "Integer literals can carry multiplier suffixes kb, mb, gb, tb and pb (powers of 1024)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-File",
+              "meaning": "files only"
+            },
+            {
+              "token": "|",
+              "meaning": "pass the objects on"
+            },
+            {
+              "token": "Where-Object Length -gt",
+              "meaning": "keep objects whose Length is greater"
+            },
+            {
+              "token": "100MB",
+              "meaning": "number with a 1024-based multiplier"
+            }
+          ],
+          "why": {
+            "idea": "You filter on a typed property, not on text.",
+            "mistake": "Comparing with \"100MB\" in quotes: that is a string, not a number."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-large-files-e"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "powershell -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB\"",
+          "effect": "cmd.exe has no size filter; call PowerShell from cmd.",
+          "unsupported": "cmd.exe has no built-in size filter. Use PowerShell: Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB (or call it from cmd with powershell -Command).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Where-Object",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/where-object",
+              "claim": "Where-Object selects objects that have particular property values, for example files created after a date; it accepts a scriptblock ({ $_.Length -gt 0 }) or the comparison statement format (Where-Object Length -GT 0)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "powershell -Command",
+              "meaning": "run one PowerShell line from cmd.exe"
+            }
+          ],
+          "why": {
+            "idea": "dir shows sizes but cannot filter on them.",
+            "mistake": "Sorting dir output by size and reading it by eye in a deep tree."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-large-files-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-large-files-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-large-files-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-large-files-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.disk.usage",
+        "terminal.find.by-name",
+        "terminal.find.old-files"
+      ]
+    },
+    {
+      "id": "terminal.find.old-files",
+      "track": "terminal",
+      "moduleIds": [
+        "07"
+      ],
+      "title": "Find files older than N days",
+      "formalTerm": "Find by modification time",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "find old files",
+          "files not modified for 30 days",
+          "find logs older than a month",
+          "clean up old files by date"
+        ],
+        "fr": [
+          "trouver les vieux fichiers",
+          "fichiers modifiés il y a plus de 30 jours"
+        ],
+        "syntax": [
+          "find -mtime +30",
+          "forfiles /D -30",
+          "LastWriteTime"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "by modification date, not by name",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "find /var/log -type f -name '*.log' -mtime +30",
+          "effect": "Lists .log files last modified more than 30 days ago; -mtime -7 would mean within the last 7 days.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, find(1)",
+              "url": "https://man7.org/linux/man-pages/man1/find.1.html",
+              "claim": "-name matches the base of the file name against a shell pattern, to be quoted to protect it from the shell; -iname is case-insensitive; -type d/f/l selects directories, regular files, links; -size n[kMG] and -mtime n compare with + (more than) and - (less than)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-mtime",
+              "meaning": "modification age in 24-hour units"
+            },
+            {
+              "token": "+30",
+              "meaning": "more than 30"
+            },
+            {
+              "token": "-7",
+              "meaning": "less than 7"
+            }
+          ],
+          "why": {
+            "idea": "List first; add -delete only after reading the list.",
+            "mistake": "Mixing up the sign: -mtime -30 selects the recent files you want to keep."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-old-files-d"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "find . -type f -name '*.log' -mtime +30",
+          "effect": "Same meaning with BSD find; macOS keeps most logs under /Library/Logs and ~/Library/Logs.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, find(1) (BSD find, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=find&sektion=1",
+              "claim": "-size n[ckMGTP] compares the size with a scale suffix; -mtime n compares modification time in 24-hour periods; -name, -type and -iname are supported."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-mtime +30",
+              "meaning": "older than 30 days"
+            },
+            {
+              "token": "-name '*.log'",
+              "meaning": "quoted pattern"
+            }
+          ],
+          "why": {
+            "idea": "Same primaries as GNU find.",
+            "mistake": "Leaving the pattern unquoted in zsh."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-old-files-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem -Recurse -File | Where-Object LastWriteTime -lt (Get-Date).AddDays(-30)",
+          "effect": "Lists files whose last write is earlier than 30 days ago.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Where-Object",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/where-object",
+              "claim": "Where-Object selects objects that have particular property values, for example files created after a date; it accepts a scriptblock ({ $_.Length -gt 0 }) or the comparison statement format (Where-Object Length -GT 0)."
+            },
+            {
+              "title": ".NET API, DateTime.AddDays",
+              "url": "https://learn.microsoft.com/dotnet/api/system.datetime.adddays",
+              "claim": "AddDays returns a new DateTime that adds the specified (possibly negative) number of days to the value of this instance."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "LastWriteTime",
+              "meaning": "modification time property"
+            },
+            {
+              "token": "-lt",
+              "meaning": "less than = earlier"
+            },
+            {
+              "token": "(Get-Date).AddDays(-30)",
+              "meaning": "now minus 30 days"
+            }
+          ],
+          "why": {
+            "idea": "Dates are objects you can compare directly.",
+            "mistake": "Using -gt here returns the recent files instead."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-old-files-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "forfiles /S /M *.log /D -30 /C \"cmd /c echo @path\"",
+          "effect": "Prints every .log path in the tree last modified 30 or more days ago.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, forfiles",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/forfiles",
+              "claim": "forfiles /S searches subdirectories, /M sets the search mask, /C runs a command per file (@path is the full path); /D -<days> selects files last modified earlier than or equal to today minus that many days."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/S",
+              "meaning": "subdirectories"
+            },
+            {
+              "token": "/M *.log",
+              "meaning": "mask"
+            },
+            {
+              "token": "/D -30",
+              "meaning": "modified on or before today minus 30 days"
+            },
+            {
+              "token": "@path",
+              "meaning": "full path of each file"
+            }
+          ],
+          "why": {
+            "idea": "forfiles is cmd.exe's date filter.",
+            "mistake": "Reading /D -30 as \"the last 30 days\": it means older."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-old-files-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-old-files-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-old-files-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-old-files-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.find.large-files",
+        "terminal.find.by-name"
+      ]
+    },
+    {
+      "id": "terminal.find.links",
+      "track": "terminal",
+      "moduleIds": [
+        "07"
+      ],
+      "title": "Recognize a link and see where it points",
+      "formalTerm": "Symbolic links in listings",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "is this a symlink",
+          "where does this link point",
+          "show the target of a link",
+          "what does the arrow in ls -l mean"
+        ],
+        "fr": [
+          "est-ce un lien symbolique",
+          "où pointe ce lien"
+        ],
+        "syntax": [
+          "readlink",
+          "ls -l arrow",
+          "LinkTarget",
+          "dir /al"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "inspect an existing link; to create one see symlink",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "readlink current",
+          "effect": "Prints the target stored in the link; ls -l shows the same as l in the first column and current -> target.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, readlink invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/readlink-invocation.html",
+              "claim": "In readlink mode, readlink outputs the value of the given symbolic links and exits non-zero for an argument that is not a symlink; -f canonicalizes the name."
+            },
+            {
+              "title": "GNU Coreutils manual, What information is listed (ls -l)",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/What-information-is-listed.html",
+              "claim": "ls -l prints the file type, file mode bits, number of hard links, owner, group, size and timestamp; the type character is - for a regular file, d for a directory and l for a symbolic link."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "readlink",
+              "meaning": "print the value of a symlink"
+            },
+            {
+              "token": "current",
+              "meaning": "the link"
+            },
+            {
+              "token": "ls -l",
+              "meaning": "type l and name -> target"
+            }
+          ],
+          "why": {
+            "idea": "A link is its own small file holding a path; deleting it does not touch the target.",
+            "mistake": "Running ls without -l: a link to a folder looks like an ordinary folder."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-links-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "readlink current",
+          "effect": "Prints the link's target; ls -l marks it with l and \"->\".",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, ls(1) (BSD ls, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1",
+              "claim": "In the long format, if the file is a symbolic link the pathname of the linked-to file is preceded by \"->\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "readlink",
+              "meaning": "print the link value"
+            },
+            {
+              "token": "ls -l",
+              "meaning": "shows -> target"
+            }
+          ],
+          "why": {
+            "idea": "Same model as Linux.",
+            "mistake": "Confusing a Finder alias with a symlink: readlink sees only symlinks."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-links-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Item current | Select-Object LinkType, LinkTarget",
+          "effect": "Shows whether the item is a SymbolicLink, Junction or HardLink and its target.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ChildItem",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+              "claim": "Get-ChildItem gets the items in a location; -Recurse includes all child items; -Filter is applied by the FileSystem provider and is more efficient; -File limits to files; -Force includes hidden or system files; file objects expose LinkType and LinkTarget."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Item",
+              "meaning": "get one item"
+            },
+            {
+              "token": "LinkType",
+              "meaning": "SymbolicLink, Junction, HardLink or empty"
+            },
+            {
+              "token": "LinkTarget",
+              "meaning": "where it points"
+            }
+          ],
+          "why": {
+            "idea": "Links are visible as properties of file objects.",
+            "mistake": "Assuming a folder is a real copy: check LinkType before deleting or copying it."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-links-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir /al",
+          "effect": "Lists only reparse points, which include symbolic links and junctions, with their targets.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, dir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+              "claim": "Without /a, dir displays all files except hidden and system files; /a:h selects hidden files and /a:l reparse points (links); /s lists every occurrence in all subdirectories; /b is a bare list; * and ? are wildcards for file names."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dir",
+              "meaning": "list"
+            },
+            {
+              "token": "/al",
+              "meaning": "attribute l: reparse points (links)"
+            }
+          ],
+          "why": {
+            "idea": "Windows links are reparse points.",
+            "mistake": "Assuming every folder in a plain dir listing is a real folder: check with dir /al before copying or deleting."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-07-links-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-links-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-links-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-07-links-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.symlink"
+      ]
+    },
+    {
+      "id": "terminal.env.show-var",
+      "track": "terminal",
+      "moduleIds": [
+        "09"
+      ],
+      "title": "Show the value of a variable",
+      "formalTerm": "Variable expansion",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "print an environment variable",
+          "show the value of a variable",
+          "what is in HOME",
+          "echo a variable"
+        ],
+        "fr": [
+          "afficher une variable d'environnement",
+          "valeur d'une variable"
+        ],
+        "syntax": [
+          "echo $HOME",
+          "printenv HOME",
+          "$env:USERNAME",
+          "echo %USERNAME%"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "one variable; to list them all see \"List all environment variables\"",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "echo \"$HOME\"",
+          "effect": "Prints /home/user; printenv HOME prints the same for exported variables only.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Variables (PATH)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Variables.html",
+              "claim": "PATH is a colon-separated list of directories in which the shell looks for commands."
+            },
+            {
+              "title": "GNU Coreutils manual, printenv invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/printenv-invocation.html",
+              "claim": "printenv prints environment variable values; with no variable it prints every environment variable."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$HOME",
+              "meaning": "expand the variable"
+            },
+            {
+              "token": "\"…\"",
+              "meaning": "keep the value as one word"
+            },
+            {
+              "token": "printenv NAME",
+              "meaning": "print an environment variable"
+            }
+          ],
+          "why": {
+            "idea": "$NAME is replaced by the shell before echo runs.",
+            "mistake": "Typing echo HOME without $: you get the word HOME."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-show-var-b"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "echo \"$HOME\"",
+          "effect": "Prints /Users/user.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Parameters Used By The Shell (path/PATH)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Parameters.html",
+              "claim": "path (tied to PATH) is an array (colon-separated list) of directories to search for commands."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$HOME",
+              "meaning": "expand the variable"
+            },
+            {
+              "token": "\"…\"",
+              "meaning": "one word"
+            }
+          ],
+          "why": {
+            "idea": "Same syntax as Bash.",
+            "mistake": "Expecting $USERNAME as on Windows: the Unix name is $USER."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-show-var-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "$env:USERNAME",
+          "effect": "Prints the value of the USERNAME environment variable; plain $name variables are PowerShell variables, not environment ones.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Environment_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables",
+              "claim": "Environment variables are read and set with $Env:<name> in the current session and inherited by child processes; on Windows PATH entries are separated by ; ($Env:PATH += ';C:\\Tools'), on Linux and macOS by :; changes in the profile apply to every session that loads it; [Environment]::SetEnvironmentVariable with the User or Machine scope persists the value in the registry."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$env:",
+              "meaning": "the Env: drive prefix"
+            },
+            {
+              "token": "USERNAME",
+              "meaning": "variable name"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell separates its own variables from environment variables.",
+            "mistake": "Typing $USERNAME: that is an unset PowerShell variable, so nothing prints."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-show-var-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "echo %USERNAME%",
+          "effect": "Prints the user name; cmd.exe expands %NAME% before running the line.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, set (environment variable)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/set_1",
+              "claim": "set displays, sets, or removes cmd.exe environment variables; without parameters it displays the current settings; values are referenced by enclosing the name in percent signs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%USERNAME%",
+              "meaning": "expand the variable"
+            },
+            {
+              "token": "echo",
+              "meaning": "print"
+            }
+          ],
+          "why": {
+            "idea": "Percent signs on both sides.",
+            "mistake": "Typing echo $USERNAME: cmd.exe prints it literally."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-show-var-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-show-var-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-show-var-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-show-var-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.env.set-var",
+        "terminal.env.list"
+      ]
+    },
+    {
+      "id": "terminal.env.set-var",
+      "track": "terminal",
+      "moduleIds": [
+        "09"
+      ],
+      "title": "Set a variable for programs you start",
+      "formalTerm": "Export an environment variable",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "set an environment variable",
+          "export a variable",
+          "define a variable for this session",
+          "pass a setting to a program"
+        ],
+        "fr": [
+          "définir une variable d'environnement",
+          "exporter une variable"
+        ],
+        "syntax": [
+          "export",
+          "export NAME=value",
+          "$env:NAME =",
+          "set NAME="
+        ],
+        "aliases": []
+      },
+      "disambiguation": "for the current session; for every new session see persist",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "export API_URL=https://lab.example",
+          "effect": "Sets API_URL and marks it for export, so every program started from this shell sees it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins (export)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "export [name[=value]] marks each name to be passed to subsequently executed commands in the environment."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "export",
+              "meaning": "pass the name to child processes"
+            },
+            {
+              "token": "API_URL=…",
+              "meaning": "name=value, no spaces around ="
+            }
+          ],
+          "why": {
+            "idea": "Without export, the variable stays inside the shell; with it, children inherit a copy.",
+            "mistake": "Writing API_URL = https://…: with spaces Bash runs a command named API_URL."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-set-var-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "export API_URL=https://lab.example",
+          "effect": "Same in zsh; the value lasts until this terminal session ends.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins (export)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "export [name[=value]] marks each name to be passed to subsequently executed commands in the environment."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "export",
+              "meaning": "pass to child processes"
+            },
+            {
+              "token": "NAME=value",
+              "meaning": "no spaces"
+            }
+          ],
+          "why": {
+            "idea": "Same as Bash.",
+            "mistake": "Expecting another Terminal tab to see it: each shell has its own environment."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-set-var-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "$env:API_URL = 'https://lab.example'",
+          "effect": "Sets the environment variable for this session and the programs it starts.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Environment_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables",
+              "claim": "Environment variables are read and set with $Env:<name> in the current session and inherited by child processes; on Windows PATH entries are separated by ; ($Env:PATH += ';C:\\Tools'), on Linux and macOS by :; changes in the profile apply to every session that loads it; [Environment]::SetEnvironmentVariable with the User or Machine scope persists the value in the registry."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$env:API_URL",
+              "meaning": "environment variable"
+            },
+            {
+              "token": "=",
+              "meaning": "assignment (spaces allowed)"
+            },
+            {
+              "token": "'…'",
+              "meaning": "verbatim string"
+            }
+          ],
+          "why": {
+            "idea": "Environment variables are always strings and inherited by child processes.",
+            "mistake": "Setting $API_URL instead: a PowerShell variable that child programs never see."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-set-var-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "set API_URL=https://lab.example",
+          "effect": "Sets the variable for this cmd.exe window and the programs it starts.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, set (environment variable)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/set_1",
+              "claim": "set displays, sets, or removes cmd.exe environment variables; without parameters it displays the current settings; values are referenced by enclosing the name in percent signs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "set",
+              "meaning": "set a variable"
+            },
+            {
+              "token": "API_URL=…",
+              "meaning": "no spaces around ="
+            }
+          ],
+          "why": {
+            "idea": "set is per window; setx is persistent.",
+            "mistake": "Writing set API_URL = x: the name gets a trailing space and the value a leading one."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-set-var-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-set-var-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-set-var-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-set-var-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.env.show-var",
+        "terminal.env.persist"
+      ]
+    },
+    {
+      "id": "terminal.env.list",
+      "track": "terminal",
+      "moduleIds": [
+        "09"
+      ],
+      "title": "List all environment variables",
+      "formalTerm": "Environment listing",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "list all environment variables",
+          "show my environment",
+          "which variables are set",
+          "dump env vars"
+        ],
+        "fr": [
+          "lister les variables d'environnement",
+          "afficher tout l'environnement"
+        ],
+        "syntax": [
+          "env",
+          "printenv",
+          "Get-ChildItem Env:",
+          "set"
+        ],
+        "aliases": [
+          "gci env:"
+        ]
+      },
+      "disambiguation": "every variable at once",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "env | sort",
+          "effect": "Prints every exported variable as NAME=value, sorted.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, env invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/env-invocation.html",
+              "claim": "env runs a command with a modified environment (env name=value command); without a command it prints the resulting environment."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "env",
+              "meaning": "without a command: print the environment"
+            },
+            {
+              "token": "| sort",
+              "meaning": "alphabetical"
+            }
+          ],
+          "why": {
+            "idea": "Only exported variables appear; plain shell variables do not.",
+            "mistake": "Pasting env output into a chat or ticket: it can contain tokens and passwords."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-list-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "env | sort",
+          "effect": "Prints the environment of this zsh session.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, env invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/env-invocation.html",
+              "claim": "env runs a command with a modified environment (env name=value command); without a command it prints the resulting environment."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "env",
+              "meaning": "print the environment"
+            },
+            {
+              "token": "| sort",
+              "meaning": "sort"
+            }
+          ],
+          "why": {
+            "idea": "Same tool as Linux.",
+            "mistake": "Sharing the output without removing secrets."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-list-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem Env:",
+          "effect": "Lists environment variables as Name/Value objects.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Environment_Provider",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_provider",
+              "claim": "The Environment provider exposes environment variables in the Env: drive; Get-ChildItem -Path Env: lists them."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-ChildItem",
+              "meaning": "list items"
+            },
+            {
+              "token": "Env:",
+              "meaning": "the environment drive"
+            }
+          ],
+          "why": {
+            "idea": "The environment is a drive you can list like a folder.",
+            "mistake": "Typing env: on Windows there is no env program, use the Env: drive."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-list-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "set",
+          "effect": "Without arguments, set displays every variable; set P lists those starting with P.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, set (environment variable)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/set_1",
+              "claim": "set displays, sets, or removes cmd.exe environment variables; without parameters it displays the current settings; values are referenced by enclosing the name in percent signs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "set",
+              "meaning": "display the current environment"
+            }
+          ],
+          "why": {
+            "idea": "Same command to view and to change.",
+            "mistake": "Pasting the output publicly without checking for secrets."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-list-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-list-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-list-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-list-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.env.show-var",
+        "terminal.env.path"
+      ]
+    },
+    {
+      "id": "terminal.env.path",
+      "track": "terminal",
+      "moduleIds": [
+        "09"
+      ],
+      "title": "See and extend the PATH",
+      "formalTerm": "Command search path",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "show my path",
+          "add a folder to path",
+          "command not found after install",
+          "where does the shell look for programs",
+          "edit PATH"
+        ],
+        "fr": [
+          "afficher le path",
+          "ajouter un dossier au path",
+          "commande introuvable après installation"
+        ],
+        "syntax": [
+          "echo $PATH",
+          "export PATH=",
+          "$env:PATH",
+          "echo %PATH%"
+        ],
+        "aliases": [
+          "PATH"
+        ]
+      },
+      "disambiguation": "where commands are searched; for a single program see \"Which program does this name run?\"",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "export PATH=\"$HOME/bin:$PATH\"",
+          "effect": "Puts ~/bin in front of the existing search list for this session; echo $PATH shows the colon-separated result.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Variables (PATH)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Variables.html",
+              "claim": "PATH is a colon-separated list of directories in which the shell looks for commands."
+            },
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins (export)",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "export [name[=value]] marks each name to be passed to subsequently executed commands in the environment."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "PATH",
+              "meaning": "colon-separated folders searched in order"
+            },
+            {
+              "token": "$HOME/bin:",
+              "meaning": "new folder first"
+            },
+            {
+              "token": "$PATH",
+              "meaning": "keep the old list"
+            }
+          ],
+          "why": {
+            "idea": "The first folder that contains the name wins.",
+            "mistake": "export PATH=$HOME/bin without $PATH: ls, cp and every other command become \"not found\"."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-path-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "export PATH=\"$HOME/bin:$PATH\"",
+          "effect": "Same in zsh; the path array mirrors PATH.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Parameters Used By The Shell (path/PATH)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Parameters.html",
+              "claim": "path (tied to PATH) is an array (colon-separated list) of directories to search for commands."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "PATH",
+              "meaning": "colon-separated list"
+            },
+            {
+              "token": "path",
+              "meaning": "zsh array tied to PATH"
+            }
+          ],
+          "why": {
+            "idea": "Put the line in ~/.zshrc to keep it.",
+            "mistake": "Overwriting PATH instead of extending it."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-path-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "$env:PATH += ';C:\\Tools'",
+          "effect": "Appends C:\\Tools to PATH for this session; on Windows the separator is ;.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Environment_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables",
+              "claim": "Environment variables are read and set with $Env:<name> in the current session and inherited by child processes; on Windows PATH entries are separated by ; ($Env:PATH += ';C:\\Tools'), on Linux and macOS by :; changes in the profile apply to every session that loads it; [Environment]::SetEnvironmentVariable with the User or Machine scope persists the value in the registry."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$env:PATH",
+              "meaning": "the search path"
+            },
+            {
+              "token": "+=",
+              "meaning": "append"
+            },
+            {
+              "token": ";C:\\Tools",
+              "meaning": "semicolon then the folder"
+            }
+          ],
+          "why": {
+            "idea": "Same idea, different separator: ; on Windows, : on Linux and macOS.",
+            "mistake": "Using : on Windows: the whole string becomes one invalid folder."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-path-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "set PATH=%PATH%;C:\\Tools",
+          "effect": "Adds C:\\Tools to PATH in this window only.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, set (environment variable)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/set_1",
+              "claim": "set displays, sets, or removes cmd.exe environment variables; without parameters it displays the current settings; values are referenced by enclosing the name in percent signs."
+            },
+            {
+              "title": "Microsoft Learn, setx",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/setx",
+              "claim": "setx writes variables to the master environment in the registry; they are available in future command windows only, not the current one; /m sets system variables; values over 1024 characters are cropped, which can lose data from an existing variable."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%PATH%",
+              "meaning": "current list"
+            },
+            {
+              "token": ";C:\\Tools",
+              "meaning": "new entry"
+            }
+          ],
+          "why": {
+            "idea": "Session changes are safe to experiment with.",
+            "mistake": "Making it permanent with setx PATH \"%PATH%;…\": values over 1024 characters are cropped and the system and user lists get merged. Use the Environment Variables dialog."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-path-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-path-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-path-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-path-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.help.which-command",
+        "terminal.env.persist"
+      ]
+    },
+    {
+      "id": "terminal.env.persist",
+      "track": "terminal",
+      "moduleIds": [
+        "09"
+      ],
+      "title": "Keep a setting for every new terminal",
+      "formalTerm": "Shell startup files and persistent variables",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "make an environment variable permanent",
+          "where do i put my aliases",
+          "edit bashrc",
+          "run something every time the terminal opens",
+          "powershell profile"
+        ],
+        "fr": [
+          "rendre une variable permanente",
+          "fichier de démarrage du shell",
+          "modifier le bashrc"
+        ],
+        "syntax": [
+          "~/.bashrc",
+          "~/.zshrc",
+          "$PROFILE",
+          "setx",
+          "source ~/.bashrc"
+        ],
+        "aliases": [
+          ".bashrc",
+          ".zshrc",
+          "profile"
+        ]
+      },
+      "disambiguation": "persist across sessions; for this session only see set a variable",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "echo 'export EDITOR=nano' >> ~/.bashrc && source ~/.bashrc",
+          "effect": "Appends the line to ~/.bashrc, read by every interactive non-login Bash, and reloads it now.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bash Startup Files",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html",
+              "claim": "An interactive login shell reads /etc/profile then the first of ~/.bash_profile, ~/.bash_login and ~/.profile; an interactive non-login shell reads ~/.bashrc."
+            }
+          ],
+          "tokens": [
+            {
+              "token": ">>",
+              "meaning": "append, never >"
+            },
+            {
+              "token": "~/.bashrc",
+              "meaning": "per-user interactive startup file"
+            },
+            {
+              "token": "source",
+              "meaning": "run the file in the current shell"
+            }
+          ],
+          "why": {
+            "idea": "New shells read the startup file; the current one only after source.",
+            "mistake": "Using > instead of >>: the whole .bashrc is replaced by one line."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-persist-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "echo 'export EDITOR=nano' >> ~/.zshrc && source ~/.zshrc",
+          "effect": "Appends to ~/.zshrc, read by every interactive zsh, and reloads it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Files (startup files)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Files.html",
+              "claim": "zsh reads $ZDOTDIR/.zshenv, then .zprofile for login shells, then .zshrc for interactive shells, then .zlogin for login shells."
+            },
+            {
+              "title": "Apple Support, Use zsh as the default shell on Mac",
+              "url": "https://support.apple.com/en-us/102360",
+              "claim": "zsh (Z shell) is the default shell for all newly created user accounts, starting with macOS 10.15."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "~/.zshrc",
+              "meaning": "interactive zsh startup file"
+            },
+            {
+              "token": "source",
+              "meaning": "reload now"
+            }
+          ],
+          "why": {
+            "idea": "zsh is the default shell for new accounts since macOS 10.15, so ~/.bash_profile is no longer read.",
+            "mistake": "Editing ~/.bash_profile on a zsh Mac and wondering why nothing changes."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-persist-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "notepad $PROFILE",
+          "effect": "Opens your PowerShell profile; lines in it ($env:EDITOR = 'code', functions, aliases) run in every new session.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Profiles",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles",
+              "claim": "$PROFILE stores the path of the Current User, Current Host profile (on Windows $HOME\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1); the profile does not run under the Restricted execution policy."
+            },
+            {
+              "title": "Microsoft Learn, about_Environment_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables",
+              "claim": "Environment variables are read and set with $Env:<name> in the current session and inherited by child processes; on Windows PATH entries are separated by ; ($Env:PATH += ';C:\\Tools'), on Linux and macOS by :; changes in the profile apply to every session that loads it; [Environment]::SetEnvironmentVariable with the User or Machine scope persists the value in the registry."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$PROFILE",
+              "meaning": "path of the Current User, Current Host profile"
+            },
+            {
+              "token": "notepad",
+              "meaning": "any editor"
+            }
+          ],
+          "why": {
+            "idea": "For a variable outside PowerShell, use [Environment]::SetEnvironmentVariable('EDITOR','code','User').",
+            "mistake": "The file may not exist yet (New-Item $PROFILE -Force creates it), and the Restricted execution policy skips it."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-persist-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "setx EDITOR notepad",
+          "effect": "Stores EDITOR in the user environment in the registry; it applies to new windows, not this one.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, setx",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/setx",
+              "claim": "setx writes variables to the master environment in the registry; they are available in future command windows only, not the current one; /m sets system variables; values over 1024 characters are cropped, which can lose data from an existing variable."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "setx",
+              "meaning": "write to the persistent environment"
+            },
+            {
+              "token": "EDITOR notepad",
+              "meaning": "name and value (no =)"
+            },
+            {
+              "token": "/m",
+              "meaning": "system-wide (needs admin)"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe has no per-user startup script by default; persistent variables live in the registry.",
+            "mistake": "Using setx for PATH: values over 1024 characters are cropped."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-persist-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-persist-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-persist-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-persist-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.env.alias",
+        "terminal.env.path"
+      ]
+    },
+    {
+      "id": "terminal.env.alias",
+      "track": "terminal",
+      "moduleIds": [
+        "09"
+      ],
+      "title": "Create a shortcut name for a command",
+      "formalTerm": "Alias",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "create an alias",
+          "shortcut for a long command",
+          "make ll mean ls -la",
+          "define my own command name"
+        ],
+        "fr": [
+          "créer un alias",
+          "raccourci pour une commande"
+        ],
+        "syntax": [
+          "alias",
+          "alias ll='ls -la'",
+          "Set-Alias",
+          "doskey"
+        ],
+        "aliases": [
+          "sal"
+        ]
+      },
+      "disambiguation": "your own command names; keyboard shortcuts are elsewhere",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "alias ll='ls -la'",
+          "effect": "Typing ll now runs ls -la in this shell; put the line in ~/.bashrc to keep it. alias alone lists aliases.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Aliases and alias builtin",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Aliases.html",
+              "claim": "Aliases substitute a string for the first word of a simple command and are set with alias and removed with unalias; they are not expanded in non-interactive shells unless expand_aliases is set; for almost every purpose shell functions are preferable."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "alias",
+              "meaning": "define or list aliases"
+            },
+            {
+              "token": "ll",
+              "meaning": "new name"
+            },
+            {
+              "token": "'ls -la'",
+              "meaning": "replacement text, quoted"
+            }
+          ],
+          "why": {
+            "idea": "An alias is text substitution for the first word; for logic, write a function.",
+            "mistake": "Expecting aliases inside scripts: non-interactive Bash does not expand them."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-alias-d"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "alias ll='ls -la'",
+          "effect": "Same in zsh; keep it in ~/.zshrc.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Aliases and alias builtin",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Aliases.html",
+              "claim": "Aliases substitute a string for the first word of a simple command and are set with alias and removed with unalias; they are not expanded in non-interactive shells unless expand_aliases is set; for almost every purpose shell functions are preferable."
+            },
+            {
+              "title": "zsh manual, Files (startup files)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Files.html",
+              "claim": "zsh reads $ZDOTDIR/.zshenv, then .zprofile for login shells, then .zshrc for interactive shells, then .zlogin for login shells."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "alias",
+              "meaning": "define"
+            },
+            {
+              "token": "ll",
+              "meaning": "name"
+            },
+            {
+              "token": "'ls -la'",
+              "meaning": "replacement"
+            }
+          ],
+          "why": {
+            "idea": "Same syntax as Bash.",
+            "mistake": "Forgetting to reload with source ~/.zshrc after editing."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-alias-d"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "function ll { Get-ChildItem -Force @args }",
+          "effect": "Defines ll as a function, because Set-Alias cannot include parameters; Set-Alias np notepad works for a bare command.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Alias",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/set-alias",
+              "claim": "Set-Alias creates or changes an alias for a cmdlet or command; you cannot create an alias for a command with parameters and values, so create a function instead."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "function ll { … }",
+              "meaning": "command with fixed parameters"
+            },
+            {
+              "token": "@args",
+              "meaning": "pass along extra arguments"
+            },
+            {
+              "token": "Set-Alias name command",
+              "meaning": "pure rename only"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell aliases are names, not text; functions carry parameters.",
+            "mistake": "Set-Alias ll \"Get-ChildItem -Force\": the alias then points to a command that does not exist."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-alias-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "doskey ll=dir /a $*",
+          "effect": "Creates a macro ll for this cmd.exe window; $* passes any arguments.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, doskey",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/doskey",
+              "claim": "doskey recalls previously entered commands and creates macros (doskey name=text, $* for arguments); /history displays all commands stored in memory; /macrofile loads macros from a file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "doskey",
+              "meaning": "command-line macros"
+            },
+            {
+              "token": "ll=…",
+              "meaning": "macro definition"
+            },
+            {
+              "token": "$*",
+              "meaning": "all arguments typed after ll"
+            }
+          ],
+          "why": {
+            "idea": "doskey macros live in the console session; /macrofile loads them from a file.",
+            "mistake": "Expecting macros to work in batch files: doskey only expands what you type."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-09-alias-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-alias-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-alias-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-09-alias-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.env.persist",
+        "terminal.help.which-command"
+      ]
+    },
+    {
+      "id": "terminal.history.list",
+      "track": "terminal",
+      "moduleIds": [
+        "03"
+      ],
+      "title": "List the commands I typed before",
+      "formalTerm": "Command history",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show command history",
+          "list previous commands",
+          "what did i type earlier",
+          "see my last commands"
+        ],
+        "fr": [
+          "lister l'historique",
+          "voir les commandes précédentes"
+        ],
+        "syntax": [
+          "history 20",
+          "history -20",
+          "doskey /history",
+          "Invoke-History"
+        ],
+        "aliases": [
+          "F7"
+        ]
+      },
+      "disambiguation": "the whole list; for recalling one line see recall",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "history 20",
+          "effect": "Prints the last 20 commands with their numbers; !42 reruns number 42.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bash History Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-History-Builtins.html",
+              "claim": "history with no options displays the history list with numbers; an argument n lists only the last n entries."
+            },
+            {
+              "title": "GNU Bash manual, Event Designators",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Event-Designators.html",
+              "claim": "!! refers to the previous entry (a synonym for !-1); !n refers to command line n."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "history",
+              "meaning": "numbered history list"
+            },
+            {
+              "token": "20",
+              "meaning": "only the last 20 entries"
+            },
+            {
+              "token": "!n",
+              "meaning": "rerun entry n"
+            }
+          ],
+          "why": {
+            "idea": "Every command gets a number; !n and the Up arrow reuse them.",
+            "mistake": "Typing a password on the command line: it is stored in the history file."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-history-list-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "history -20",
+          "effect": "Prints the last 20 commands; zsh history takes a negative number for \"last n\".",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands (fc, history)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "history is the same as fc -l; fc lists events first to last; a negative number is an offset from the current history event number."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "history",
+              "meaning": "zsh builtin (fc -l)"
+            },
+            {
+              "token": "-20",
+              "meaning": "the last 20"
+            }
+          ],
+          "why": {
+            "idea": "zsh history is an fc listing.",
+            "mistake": "Typing history 20 in zsh: it lists from event 20 onwards, not the last 20."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-history-list-e"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-History",
+          "effect": "Lists this session's commands; PSReadLine also keeps a history file across sessions.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-History",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-history",
+              "claim": "Get-History gets the list of commands entered during the current session."
+            },
+            {
+              "title": "Microsoft Learn, about_PSReadLine",
+              "url": "https://learn.microsoft.com/powershell/module/psreadline/about/about_psreadline",
+              "claim": "PSReadLine keeps a history file across sessions, on Windows under $Env:APPDATA\\Microsoft\\Windows\\PowerShell\\PSReadLine; the history can contain sensitive data."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-History",
+              "meaning": "session history (alias h)"
+            },
+            {
+              "token": "Invoke-History n",
+              "meaning": "rerun entry n (alias r)"
+            }
+          ],
+          "why": {
+            "idea": "Two histories: the session list and the PSReadLine file used by the Up arrow and Ctrl+R.",
+            "mistake": "Expecting Get-History to show yesterday's commands: it covers the current session."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-history-list-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "doskey /history",
+          "effect": "Displays all commands stored in memory for this window.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, doskey",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/doskey",
+              "claim": "doskey recalls previously entered commands and creates macros (doskey name=text, $* for arguments); /history displays all commands stored in memory; /macrofile loads macros from a file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "doskey",
+              "meaning": "command recall"
+            },
+            {
+              "token": "/history",
+              "meaning": "list stored commands (/h)"
+            }
+          ],
+          "why": {
+            "idea": "F7 shows the same list as a popup.",
+            "mistake": "Expecting history after closing the window: cmd.exe keeps it in memory only."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-history-list-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-history-list-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-history-list-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-history-list-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-history-list-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.history.recall",
+        "keyboard.terminal.history-search",
+        "terminal.history.sudo-again"
+      ]
+    },
+    {
+      "id": "terminal.history.sudo-again",
+      "track": "terminal",
+      "moduleIds": [
+        "03",
+        "16"
+      ],
+      "title": "Rerun the last command with sudo",
+      "formalTerm": "History expansion !!",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "rerun last command as root",
+          "permission denied run again with sudo",
+          "sudo bang bang",
+          "repeat the previous command with sudo"
+        ],
+        "fr": [
+          "relancer la commande avec sudo",
+          "refaire la dernière commande en root"
+        ],
+        "syntax": [
+          "sudo !!",
+          "!!"
+        ],
+        "aliases": [
+          "bang bang"
+        ]
+      },
+      "disambiguation": "repeat the previous line with elevation",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo !!",
+          "effect": "Bash replaces !! with the previous command and runs it again through sudo.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Event Designators",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Event-Designators.html",
+              "claim": "!! refers to the previous entry (a synonym for !-1); !n refers to command line n."
+            },
+            {
+              "title": "sudo project, sudo(8) manual",
+              "url": "https://www.sudo.ws/docs/man/sudo.man/",
+              "claim": "sudo allows a permitted user to execute a command as the superuser or another user, as specified by the security policy (by default sudoers, configured in /etc/sudoers); the policy may require the user to authenticate with a password."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "!!",
+              "meaning": "the previous command line"
+            },
+            {
+              "token": "sudo",
+              "meaning": "run as root after your password"
+            }
+          ],
+          "why": {
+            "idea": "History expansion happens before the line runs; Bash prints the expanded command.",
+            "mistake": "Using it without reading what !! was: you might rerun a destructive command as root."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-sudo-again-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo !!",
+          "effect": "zsh also expands !! to the previous command.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, History Expansion",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Expansion.html",
+              "claim": "! starts a history expansion; !! refers to the previous command."
+            },
+            {
+              "title": "sudo project, sudo(8) manual",
+              "url": "https://www.sudo.ws/docs/man/sudo.man/",
+              "claim": "sudo allows a permitted user to execute a command as the superuser or another user, as specified by the security policy (by default sudoers, configured in /etc/sudoers); the policy may require the user to authenticate with a password."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "!!",
+              "meaning": "previous command"
+            },
+            {
+              "token": "sudo",
+              "meaning": "run as root (admin password)"
+            }
+          ],
+          "why": {
+            "idea": "Same history expansion syntax.",
+            "mistake": "Pressing Enter twice without looking at the expanded line."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-sudo-again-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Start-Process pwsh -Verb RunAs",
+          "effect": "PowerShell has no !! and no sudo by default; open an elevated session and press Up to recall the command.",
+          "unsupported": "No !! history expansion in PowerShell. Open an elevated session (Start-Process pwsh -Verb RunAs) and recall the command with the Up arrow.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Start-Process",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/start-process",
+              "claim": "Start-Process starts one or more processes; Start-Process -FilePath \"powershell\" -Verb RunAs starts PowerShell with the Run as administrator option."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Start-Process",
+              "meaning": "start a program"
+            },
+            {
+              "token": "-Verb RunAs",
+              "meaning": "ask Windows to elevate (UAC prompt)"
+            }
+          ],
+          "why": {
+            "idea": "Elevation on Windows is per process: you start an administrator session.",
+            "mistake": "Typing sudo !! in PowerShell: !! is not history syntax there."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-sudo-again-b"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "runas /user:Administrator cmd",
+          "effect": "cmd.exe has no !!; start an administrator prompt (Run as administrator, or runas) and recall the command with F3 or Up.",
+          "unsupported": "No !! expansion in cmd.exe. Open \"Run as administrator\" (or runas) and recall the command there.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, runas",
+              "url": "https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771525(v=ws.11)",
+              "claim": "runas allows a user to run specific tools and programs with different permissions than the current logon provides: runas /user:<UserAccountName> \"<program>\"."
+            },
+            {
+              "title": "Microsoft Learn, Sudo for Windows",
+              "url": "https://learn.microsoft.com/windows/advanced-settings/sudo/",
+              "claim": "Sudo for Windows runs elevated commands from an unelevated console; it is available in Windows 11 version 24H2 or higher and is enabled in Settings > System > Advanced; the default configuration runs the command in a new window."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "runas",
+              "meaning": "run a program as another user"
+            },
+            {
+              "token": "/user:",
+              "meaning": "account to use"
+            }
+          ],
+          "why": {
+            "idea": "Elevation means a new process.",
+            "mistake": "Expecting !! in cmd.exe. (Windows 11 24H2 can enable a sudo command, but it has no history expansion.)"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-sudo-again-b"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-sudo-again-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-sudo-again-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-sudo-again-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.history.list",
+        "terminal.perms.sudo"
+      ]
+    },
+    {
+      "id": "terminal.script.run",
+      "track": "terminal",
+      "moduleIds": [
+        "21",
+        "22",
+        "23"
+      ],
+      "title": "Write and run a script file",
+      "formalTerm": "Shebang and execute permission",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "run a shell script",
+          "permission denied when running script",
+          "how to run a ps1 file",
+          "what is a shebang",
+          "run a batch file"
+        ],
+        "fr": [
+          "exécuter un script",
+          "lancer un fichier ps1",
+          "qu'est-ce que le shebang"
+        ],
+        "syntax": [
+          "#!/usr/bin/env bash",
+          "./script.sh",
+          ".\\script.ps1",
+          "@echo off"
+        ],
+        "aliases": [
+          "shebang"
+        ]
+      },
+      "disambiguation": "running your own script file",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "chmod +x deploy.sh && ./deploy.sh",
+          "effect": "Makes the script executable and runs it from the current folder; its first line #!/usr/bin/env bash chooses the interpreter.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Shell Scripts",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+              "claim": "A shell script may be made executable with chmod to turn on the execute bit; if the first line begins with #!, the rest of the line names the interpreter; #!/usr/bin/env bash finds the first bash in $PATH."
+            },
+            {
+              "title": "GNU Coreutils manual, chmod invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html",
+              "claim": "chmod changes the access permissions of the named files; -R changes directories and their contents recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "#!/usr/bin/env bash",
+              "meaning": "first line: which interpreter"
+            },
+            {
+              "token": "chmod +x",
+              "meaning": "turn on the execute bit"
+            },
+            {
+              "token": "./",
+              "meaning": "explicit path to this folder"
+            }
+          ],
+          "why": {
+            "idea": "Without #! and +x, call it as bash deploy.sh.",
+            "mistake": "Typing deploy.sh without ./ and getting \"command not found\": the shell searches only PATH for bare names."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-run-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "chmod +x deploy.sh && ./deploy.sh",
+          "effect": "Same on macOS; the shebang decides bash or zsh, not your login shell.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Shell Scripts",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+              "claim": "A shell script may be made executable with chmod to turn on the execute bit; if the first line begins with #!, the rest of the line names the interpreter; #!/usr/bin/env bash finds the first bash in $PATH."
+            },
+            {
+              "title": "POSIX.1-2024, chmod",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html",
+              "claim": "chmod changes file mode bits using symbolic (u+x) or octal (644) modes; -R recurses."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "#!",
+              "meaning": "interpreter line"
+            },
+            {
+              "token": "chmod +x",
+              "meaning": "execute bit"
+            }
+          ],
+          "why": {
+            "idea": "The interactive shell (zsh) and the script interpreter can differ.",
+            "mistake": "Writing bash syntax in a script whose shebang is #!/bin/sh."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-run-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": ".\\deploy.ps1",
+          "effect": "Runs deploy.ps1 from the current folder; PowerShell refuses the bare name deploy.ps1 as a safety measure.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Scripts",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_scripts",
+              "claim": "PowerShell scripts have a .ps1 extension; to run a script in the current directory type .\\ before its name; as a security feature PowerShell does not run a script by its bare name even in the current directory, nor on double-click; parameters are declared with a param statement that must be the first statement in the script."
+            }
+          ],
+          "tokens": [
+            {
+              "token": ".\\",
+              "meaning": "path to the current folder (required)"
+            },
+            {
+              "token": ".ps1",
+              "meaning": "PowerShell script extension"
+            }
+          ],
+          "why": {
+            "idea": "No execute bit on Windows; the execution policy decides whether scripts may run.",
+            "mistake": "Double-clicking a .ps1 expecting it to run: PowerShell does not run scripts on double-click."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-run-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "deploy.cmd",
+          "effect": "Runs the batch file; putting @echo off on its first line hides the commands themselves.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, echo",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/echo",
+              "claim": "echo displays messages or turns command echoing on or off; @echo off on the first line of a batch file prevents all commands, including itself, from being displayed."
+            }
+          ],
+          "tokens": [
+            {
+              "token": ".cmd / .bat",
+              "meaning": "batch file"
+            },
+            {
+              "token": "@echo off",
+              "meaning": "first line: do not echo commands"
+            }
+          ],
+          "why": {
+            "idea": "Batch files run directly by name.",
+            "mistake": "Forgetting @echo off and drowning the output in echoed commands."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-run-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-run-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-run-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-run-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.perms.chmod",
+        "terminal.script.policy",
+        "terminal.script.args"
+      ]
+    },
+    {
+      "id": "terminal.script.args",
+      "track": "terminal",
+      "moduleIds": [
+        "21",
+        "22",
+        "23"
+      ],
+      "title": "Use arguments inside a script",
+      "formalTerm": "Script parameters",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "read arguments in a script",
+          "first argument of a bash script",
+          "powershell script parameters",
+          "pass arguments to a batch file"
+        ],
+        "fr": [
+          "arguments d'un script",
+          "paramètres d'un script powershell"
+        ],
+        "syntax": [
+          "$1",
+          "\"$@\"",
+          "$#",
+          "param()",
+          "%1",
+          "%~1"
+        ],
+        "aliases": [
+          "argv"
+        ]
+      },
+      "disambiguation": "values passed after the script name",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "echo \"Deploying $1 to $2 ($# arguments)\"",
+          "effect": "Inside a script, $1 and $2 are the first two arguments, $# their count and \"$@\" all of them, each kept intact.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Positional Parameters",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Positional-Parameters.html",
+              "claim": "Positional parameter N is referenced as $N for a single digit or ${N}; \"$@\" expands to each positional parameter as a separate word; $# is the number of positional parameters."
+            },
+            {
+              "title": "GNU Bash manual, Special Parameters",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html",
+              "claim": "$? expands to the exit status of the most recently executed command."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$1 … $9",
+              "meaning": "positional arguments (${10} beyond)"
+            },
+            {
+              "token": "\"$@\"",
+              "meaning": "all arguments, one word each"
+            },
+            {
+              "token": "$#",
+              "meaning": "count"
+            }
+          ],
+          "why": {
+            "idea": "Quote \"$1\" and \"$@\" so arguments with spaces stay whole.",
+            "mistake": "Writing $@ or $* unquoted: arguments containing spaces are split."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-args-e"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "echo \"Deploying $1 to $2 ($# arguments)\"",
+          "effect": "Same positional parameters in zsh and bash scripts.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Positional Parameters",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Positional-Parameters.html",
+              "claim": "Positional parameter N is referenced as $N for a single digit or ${N}; \"$@\" expands to each positional parameter as a separate word; $# is the number of positional parameters."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$1",
+              "meaning": "first argument"
+            },
+            {
+              "token": "\"$@\"",
+              "meaning": "all"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-args-e"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "param([Parameter(Mandatory)][string]$Target, [int]$Retries = 3)",
+          "effect": "First statement of the script: declares a required -Target and an optional -Retries with a default; call it as .\\deploy.ps1 -Target web01.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Scripts",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_scripts",
+              "claim": "PowerShell scripts have a .ps1 extension; to run a script in the current directory type .\\ before its name; as a security feature PowerShell does not run a script by its bare name even in the current directory, nor on double-click; parameters are declared with a param statement that must be the first statement in the script."
+            },
+            {
+              "title": "Microsoft Learn, about_Functions_Advanced_Parameters",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters",
+              "claim": "Parameters are declared in a param() statement; the [Parameter()] attribute accepts Mandatory=$true to make a parameter required, and Position to allow positional use."
+            },
+            {
+              "title": "Microsoft Learn, about_Automatic_Variables ($args)",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_automatic_variables",
+              "claim": "$args contains an array of the values for undeclared parameters passed to a function, script or scriptblock."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "param(…)",
+              "meaning": "declare parameters (first statement)"
+            },
+            {
+              "token": "Mandatory",
+              "meaning": "parameter is required"
+            },
+            {
+              "token": "[int] … = 3",
+              "meaning": "type and default"
+            },
+            {
+              "token": "$args",
+              "meaning": "undeclared extra values"
+            }
+          ],
+          "why": {
+            "idea": "Named, typed parameters make scripts self-documenting.",
+            "mistake": "Relying on $args[0]: no names, no types, no help."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-args-e"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "echo Deploying %~1 to %2",
+          "effect": "In a batch file, %1 and %2 are the arguments, %~1 the first without its quotes, %* all of them.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, call (batch parameters)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/call",
+              "claim": "Batch script arguments are referenced as %0, %1, …; %* refers to all arguments; %~1 expands %1 and removes surrounding quotation marks."
+            },
+            {
+              "title": "Microsoft Learn, for",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/for",
+              "claim": "for {%% | %}<variable> in (<set>) do <command>; use % at the prompt and %% in a batch file; %~fI expands %I to a fully qualified path name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%1 … %9",
+              "meaning": "arguments"
+            },
+            {
+              "token": "%~1",
+              "meaning": "strip quotes"
+            },
+            {
+              "token": "%*",
+              "meaning": "all arguments"
+            }
+          ],
+          "why": {
+            "idea": "Use %~1 when the caller quoted a path.",
+            "mistake": "Using %1 inside a for loop variable name: loop variables cannot be digits."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-args-e"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-args-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-args-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-args-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-args-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.script.run",
+        "terminal.script.if"
+      ]
+    },
+    {
+      "id": "terminal.script.if",
+      "track": "terminal",
+      "moduleIds": [
+        "21",
+        "22",
+        "23"
+      ],
+      "title": "Test a condition in a script",
+      "formalTerm": "Conditionals",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "if a file exists in a script",
+          "bash if statement",
+          "powershell if test-path",
+          "batch if exist"
+        ],
+        "fr": [
+          "condition dans un script",
+          "tester si un fichier existe"
+        ],
+        "syntax": [
+          "if [ -f file ]; then … fi",
+          "[[ ]]",
+          "if (Test-Path …) { }",
+          "if exist"
+        ],
+        "aliases": [
+          "test"
+        ]
+      },
+      "disambiguation": "branching on a condition",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "if [[ -f config.yml ]]; then echo \"found\"; else echo \"missing\"; fi",
+          "effect": "Prints found if config.yml exists as a regular file, otherwise missing.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bash Conditional Expressions",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+              "claim": "Conditional expressions are used by [[ and the test and [ builtins: -e file is true if file exists, -f if it is a regular file, -d if it is a directory, -z string if the string is empty, -n if it is not."
+            },
+            {
+              "title": "GNU Bash manual, Conditional Constructs",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+              "claim": "if test-commands; then consequent-commands; [elif …; then …;] [else …;] fi; the words inside [[ ]] do not undergo word splitting."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "[[ … ]]",
+              "meaning": "bash test, no word splitting"
+            },
+            {
+              "token": "-f",
+              "meaning": "regular file exists"
+            },
+            {
+              "token": "-d / -e / -z",
+              "meaning": "directory / anything / empty string"
+            },
+            {
+              "token": "then … fi",
+              "meaning": "block delimiters"
+            }
+          ],
+          "why": {
+            "idea": "if runs a command and checks its exit status; [[ ]] is just a command that succeeds or fails.",
+            "mistake": "Writing [-f file] without spaces: [ and ]] are words and need spaces around them."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-if-d"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "if [[ -f config.yml ]]; then echo \"found\"; else echo \"missing\"; fi",
+          "effect": "zsh supports the same [[ ]] tests.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bash Conditional Expressions",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+              "claim": "Conditional expressions are used by [[ and the test and [ builtins: -e file is true if file exists, -f if it is a regular file, -d if it is a directory, -z string if the string is empty, -n if it is not."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "[[ -f ]]",
+              "meaning": "file test"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-if-d"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "if (Test-Path .\\config.yml) { 'found' } else { 'missing' }",
+          "effect": "Test-Path returns $true or $false and the if block picks the message.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_If",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_if",
+              "claim": "if (<test1>) {<statement list 1>} [elseif (<test2>) {…}] [else {…}]."
+            },
+            {
+              "title": "Microsoft Learn, Test-Path",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/test-path",
+              "claim": "Test-Path returns $true if all elements of the path exist and $false otherwise; it can also tell whether the path is a container or a leaf."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "if ( ) { }",
+              "meaning": "condition and block"
+            },
+            {
+              "token": "Test-Path",
+              "meaning": "path exists?"
+            },
+            {
+              "token": "-PathType Leaf",
+              "meaning": "file, not folder"
+            }
+          ],
+          "why": {
+            "idea": "Conditions are expressions that return booleans.",
+            "mistake": "Using -f or [ ] from bash: PowerShell uses cmdlets and -eq, -gt operators."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-if-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "if exist config.yml (echo found) else (echo missing)",
+          "effect": "Prints found or missing depending on whether config.yml exists.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, if",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/if",
+              "claim": "if [not] exist <filename> <command> [else <expression>] runs a command when a file exists; example if exist *.rpt echo The report has arrived."
+            },
+            {
+              "title": "Microsoft Learn, if",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/if",
+              "claim": "errorlevel <number> is true only if the previous program returned an exit code equal to or greater than number; %errorlevel% expands to the current ERRORLEVEL value."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "if exist",
+              "meaning": "file test"
+            },
+            {
+              "token": "( ) else ( )",
+              "meaning": "grouped commands"
+            }
+          ],
+          "why": {
+            "idea": "else must be on the same line as the closing parenthesis.",
+            "mistake": "Testing %errorlevel% with == 1 when you meant \"1 or more\": if errorlevel 1 means >= 1."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-if-d"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-if-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-if-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-if-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.script.args",
+        "terminal.script.loop",
+        "terminal.streams.exit-status"
+      ]
+    },
+    {
+      "id": "terminal.script.loop",
+      "track": "terminal",
+      "moduleIds": [
+        "21",
+        "22",
+        "23"
+      ],
+      "title": "Repeat a command for each file",
+      "formalTerm": "Loops",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "loop over files",
+          "for loop in bash",
+          "foreach file in a folder",
+          "batch for loop",
+          "rename many files in a loop"
+        ],
+        "fr": [
+          "boucle sur des fichiers",
+          "boucle for en bash"
+        ],
+        "syntax": [
+          "for f in *.log; do … done",
+          "foreach ($f in …)",
+          "for %f in",
+          "for %%f in"
+        ],
+        "aliases": [
+          "for each file"
+        ]
+      },
+      "disambiguation": "loops in scripts; per-line input is xargs",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "for f in *.log; do gzip -- \"$f\"; done",
+          "effect": "Compresses every .log file in the current folder, one by one.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Looping Constructs",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+              "claim": "for name [ [in words …] ; ] do commands; done runs the commands once for each word, with name bound to it."
+            },
+            {
+              "title": "GNU Bash manual, Filename Expansion and Pattern Matching",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html",
+              "claim": "* matches any string, ? any single character, [...] one of the enclosed characters; a leading . must be matched explicitly unless dotglob is set; if no file matches and nullglob is off, the word is left unchanged."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "for f in *.log",
+              "meaning": "loop over the glob matches"
+            },
+            {
+              "token": "\"$f\"",
+              "meaning": "quoted: safe with spaces"
+            },
+            {
+              "token": "--",
+              "meaning": "end of options"
+            },
+            {
+              "token": "do … done",
+              "meaning": "loop body"
+            }
+          ],
+          "why": {
+            "idea": "Let the glob produce the list; never parse ls output.",
+            "mistake": "Writing for f in $(ls): names with spaces break."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-loop-d"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "for f in *.log; do gzip -- \"$f\"; done",
+          "effect": "Same loop in zsh; if nothing matches, zsh reports \"no matches found\" instead of looping once.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Looping Constructs",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+              "claim": "for name [ [in words …] ; ] do commands; done runs the commands once for each word, with name bound to it."
+            },
+            {
+              "title": "zsh manual, Options (NOMATCH, GLOB_DOTS, SH_WORD_SPLIT)",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Options.html",
+              "claim": "NOMATCH (on by default in zsh): if a pattern for filename generation has no matches, print an error instead of leaving it unchanged; GLOB_DOTS: do not require a leading . to be matched explicitly; SH_WORD_SPLIT, off by default in zsh, performs field splitting on unquoted parameter expansions."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "for … do … done",
+              "meaning": "loop"
+            }
+          ],
+          "why": {
+            "idea": "zsh treats an unmatched glob as an error.",
+            "mistake": "Expecting the loop to run with the literal *.log when no file matches."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-loop-d"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "foreach ($f in Get-ChildItem *.log) { Compress-Archive -Path $f -DestinationPath \"$($f.FullName).zip\" }",
+          "effect": "Zips each .log file into its own .zip next to it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Foreach",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_foreach",
+              "claim": "foreach ($<item> in $<collection>) {<statement list>} loops through a collection, for example foreach ($file in Get-ChildItem)."
+            },
+            {
+              "title": "Microsoft Learn, Compress-Archive",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.archive/compress-archive",
+              "claim": "Compress-Archive creates a zip archive from files or directories; -DestinationPath names it; -Force overwrites an existing archive; the underlying ZipArchive API limits the maximum file size to 2GB."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "foreach ( in )",
+              "meaning": "loop statement"
+            },
+            {
+              "token": "$f.FullName",
+              "meaning": "full path property"
+            },
+            {
+              "token": "\"$( … )\"",
+              "meaning": "expression inside a string"
+            }
+          ],
+          "why": {
+            "idea": "Each $f is a file object with properties.",
+            "mistake": "Confusing the foreach statement with ForEach-Object in the pipeline: both work, the syntax differs."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-loop-d"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "for %f in (*.log) do echo %f",
+          "effect": "At the prompt, runs echo for each .log file; inside a .cmd file write %%f.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, for",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/for",
+              "claim": "for {%% | %}<variable> in (<set>) do <command>; use % at the prompt and %% in a batch file; %~fI expands %I to a fully qualified path name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%f",
+              "meaning": "loop variable at the prompt"
+            },
+            {
+              "token": "%%f",
+              "meaning": "loop variable in a batch file"
+            },
+            {
+              "token": "(*.log)",
+              "meaning": "set of files"
+            }
+          ],
+          "why": {
+            "idea": "One % interactively, two in scripts.",
+            "mistake": "Copying a loop from a batch file to the prompt with %%f."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-loop-e"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-loop-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-loop-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-loop-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.streams.xargs",
+        "terminal.names.glob"
+      ]
+    },
+    {
+      "id": "terminal.script.strict",
+      "track": "terminal",
+      "moduleIds": [
+        "21",
+        "22"
+      ],
+      "title": "Stop a script at the first error",
+      "formalTerm": "Fail-fast mode",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "stop script on first error",
+          "set -euo pipefail",
+          "erroractionpreference stop",
+          "make my script fail fast"
+        ],
+        "fr": [
+          "arrêter le script à la première erreur",
+          "mode strict bash"
+        ],
+        "syntax": [
+          "set -euo pipefail",
+          "$ErrorActionPreference = 'Stop'"
+        ],
+        "aliases": [
+          "strict mode"
+        ]
+      },
+      "disambiguation": "script error handling",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "set -euo pipefail",
+          "effect": "Near the top of a bash script: exit on a failing command (-e), on an unset variable (-u), and make a pipeline fail if any part fails (pipefail).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, The Set Builtin",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+              "claim": "-e exits immediately if a pipeline returns a non-zero status (with exceptions such as conditions); -u treats unset variables as an error; -o pipefail makes a pipeline return the status of the last command that failed."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-e",
+              "meaning": "exit on non-zero status (not inside if tests or && lists)"
+            },
+            {
+              "token": "-u",
+              "meaning": "unset variables are errors"
+            },
+            {
+              "token": "-o pipefail",
+              "meaning": "a pipeline returns the last failure"
+            }
+          ],
+          "why": {
+            "idea": "Failing loudly beats continuing with a half-done deployment.",
+            "mistake": "Expecting -e to catch everything: failures inside if tests and && / || lists do not stop the script."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-strict-d"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "set -euo pipefail",
+          "effect": "Same line in a bash script on macOS.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, The Set Builtin",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+              "claim": "-e exits immediately if a pipeline returns a non-zero status (with exceptions such as conditions); -u treats unset variables as an error; -o pipefail makes a pipeline return the status of the last command that failed."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-e -u -o pipefail",
+              "meaning": "fail fast"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-strict-d"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "$ErrorActionPreference = 'Stop'",
+          "effect": "At the top of a script: every error, including non-terminating ones, stops the script.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Preference_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_preference_variables",
+              "claim": "$ErrorActionPreference = 'Stop' displays the error message and stops executing, for both non-terminating and terminating errors; $PSNativeCommandUseErrorActionPreference defaults to $false, so native commands with a non-zero exit code do not follow it."
+            },
+            {
+              "title": "Microsoft Learn, about_Automatic_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_automatic_variables",
+              "claim": "$HOME contains the full path of the user's home directory (on Windows the value of $Env:USERPROFILE); $? contains the success status of the last command; $LASTEXITCODE contains the exit code of the last native program that was run."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$ErrorActionPreference",
+              "meaning": "what to do on errors"
+            },
+            {
+              "token": "'Stop'",
+              "meaning": "stop executing"
+            },
+            {
+              "token": "try { } catch { }",
+              "meaning": "handle errors you expect"
+            }
+          ],
+          "why": {
+            "idea": "Combine with try/catch for errors you can handle.",
+            "mistake": "Assuming external programs (git, npm) stop the script: by default $PSNativeCommandUseErrorActionPreference is $false, so check $LASTEXITCODE after them."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-strict-b"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "command || exit /b 1",
+          "effect": "cmd.exe has no fail-fast mode: check each step, here exiting the batch file with code 1 if command fails.",
+          "unsupported": "cmd.exe has no fail-fast switch. Check each step with || exit /b 1 or if errorlevel 1 exit /b 1.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Command shell overview (cmd.exe operators)",
+              "url": "https://learn.microsoft.com/previous-versions/windows/it-pro/windows-xp/bb490954(v=technet.10)",
+              "claim": "cmd.exe runs the command after && only if the preceding command succeeds and the command after || only if it fails (error code greater than zero); & runs commands one after another."
+            },
+            {
+              "title": "Microsoft Learn, exit",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/exit",
+              "claim": "exit exits the command interpreter or the current batch script; /b exits the current batch script instead of Cmd.exe and sets ERRORLEVEL to the given exit code."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "||",
+              "meaning": "run if the previous command failed"
+            },
+            {
+              "token": "exit /b 1",
+              "meaning": "leave the batch file with code 1"
+            }
+          ],
+          "why": {
+            "idea": "Check after each important command.",
+            "mistake": "Assuming a batch file stops when a command fails."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-21-strict-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-strict-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-strict-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-21-strict-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.streams.exit-status",
+        "terminal.script.run"
+      ]
+    },
+    {
+      "id": "terminal.script.policy",
+      "track": "terminal",
+      "moduleIds": [
+        "22"
+      ],
+      "title": "Script is blocked by the execution policy",
+      "formalTerm": "PowerShell execution policy",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "running scripts is disabled on this system",
+          "set execution policy",
+          "ps1 cannot be loaded",
+          "unblock a downloaded script"
+        ],
+        "fr": [
+          "l'exécution de scripts est désactivée",
+          "politique d'exécution powershell"
+        ],
+        "syntax": [
+          "Get-ExecutionPolicy -List",
+          "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",
+          "Unblock-File"
+        ],
+        "aliases": [
+          "execution policy"
+        ]
+      },
+      "disambiguation": "PowerShell script permission; Unix uses the execute bit",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "chmod +x deploy.sh",
+          "effect": "Linux has no execution policy; the execute bit decides.",
+          "unsupported": "No execution policy on Linux. Scripts need the execute bit (chmod +x script.sh) or are run as bash script.sh.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Shell Scripts",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+              "claim": "A shell script may be made executable with chmod to turn on the execute bit; if the first line begins with #!, the rest of the line names the interpreter; #!/usr/bin/env bash finds the first bash in $PATH."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "chmod +x",
+              "meaning": "allow execution"
+            }
+          ],
+          "why": {
+            "idea": "Execute bit instead of policy.",
+            "mistake": "Looking for a policy setting."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-22-policy-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "chmod +x deploy.sh",
+          "effect": "macOS has no PowerShell-style execution policy; the execute bit decides.",
+          "unsupported": "No execution policy on macOS shells. Use chmod +x script.sh.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Shell Scripts",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html",
+              "claim": "A shell script may be made executable with chmod to turn on the execute bit; if the first line begins with #!, the rest of the line names the interpreter; #!/usr/bin/env bash finds the first bash in $PATH."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "chmod +x",
+              "meaning": "allow execution"
+            }
+          ],
+          "why": {
+            "idea": "Execute bit instead of policy.",
+            "mistake": "Looking for a policy setting."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-22-policy-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",
+          "effect": "Lets you run local scripts and signed downloaded ones, for your account only; Get-ExecutionPolicy -List shows each scope.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Execution_Policies",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies",
+              "claim": "The execution policy is not a security boundary but defense in depth; RemoteSigned is the default on Windows computers and requires a trusted signature only on scripts downloaded from the internet (Unblock-File unblocks them); Restricted permits commands but no scripts; on non-Windows computers the policy is Unrestricted and not enforced; Get-ExecutionPolicy -List shows each scope; pwsh.exe -ExecutionPolicy sets the policy for one session."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "RemoteSigned",
+              "meaning": "local scripts run; downloaded ones need a signature or Unblock-File"
+            },
+            {
+              "token": "-Scope CurrentUser",
+              "meaning": "no administrator rights needed"
+            },
+            {
+              "token": "Unblock-File",
+              "meaning": "trust one downloaded script"
+            }
+          ],
+          "why": {
+            "idea": "The policy is a safety net, not a security boundary.",
+            "mistake": "Setting Unrestricted or Bypass machine-wide to make one script run."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-22-policy-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "pwsh.exe -ExecutionPolicy RemoteSigned -File .\\deploy.ps1",
+          "effect": "cmd.exe has no policy of its own; batch files always run. The PowerShell policy applies only to .ps1 files.",
+          "unsupported": "cmd.exe has no execution policy; batch files run directly. For a .ps1 file, fix the PowerShell policy (Set-ExecutionPolicy RemoteSigned -Scope CurrentUser).",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_Execution_Policies",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies",
+              "claim": "The execution policy is not a security boundary but defense in depth; RemoteSigned is the default on Windows computers and requires a trusted signature only on scripts downloaded from the internet (Unblock-File unblocks them); Restricted permits commands but no scripts; on non-Windows computers the policy is Unrestricted and not enforced; Get-ExecutionPolicy -List shows each scope; pwsh.exe -ExecutionPolicy sets the policy for one session."
+            }
+          ],
+          "tokens": [
+            {
+              "token": ".cmd / .bat",
+              "meaning": "not subject to the policy"
+            }
+          ],
+          "why": {
+            "idea": "The policy concerns PowerShell scripts only.",
+            "mistake": "Blaming the policy for batch file errors."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-22-policy-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-22-policy-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-22-policy-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-22-policy-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.script.run"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4289 @@
+{
+  "track": "terminal",
+  "skills": [
+    {
+      "id": "terminal.archive.tar-create",
+      "track": "terminal",
+      "moduleIds": [
+        "10"
+      ],
+      "title": "Pack a folder into a .tar.gz",
+      "formalTerm": "tar archive creation",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "create a tar.gz archive",
+          "compress a folder",
+          "tar czf example",
+          "make a backup archive of a directory"
+        ],
+        "fr": [
+          "créer une archive tar.gz",
+          "compresser un dossier"
+        ],
+        "syntax": [
+          "tar -czf",
+          "tar czvf",
+          "tar -cf"
+        ],
+        "aliases": [
+          "tarball"
+        ]
+      },
+      "disambiguation": "create; reading or unpacking is tar -x",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "tar -czf site-backup.tar.gz site/",
+          "effect": "Creates site-backup.tar.gz containing the site folder, gzip-compressed.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-create-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, tar(1)",
+              "url": "https://man7.org/linux/man-pages/man1/tar.1.html",
+              "claim": "-c create, -x extract, -t list, -z filter through gzip, -f ARCHIVE names the archive file, -v lists files processed, -C DIR changes to DIR before operating."
+            },
+            {
+              "title": "GNU tar manual, Operation Summary",
+              "url": "https://www.gnu.org/software/tar/manual/html_node/Operation-Summary.html",
+              "claim": "--create (-c) creates a new archive; --extract (-x) extracts members into the file system; --list (-t) lists the contents."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-c",
+              "meaning": "create"
+            },
+            {
+              "token": "-z",
+              "meaning": "gzip"
+            },
+            {
+              "token": "-f name",
+              "meaning": "archive file name (right after f)"
+            },
+            {
+              "token": "-v",
+              "meaning": "list files as they are added"
+            },
+            {
+              "token": "site/",
+              "meaning": "what to pack"
+            }
+          ],
+          "why": {
+            "idea": "c-z-f: create, zip, file; the archive name comes right after f.",
+            "mistake": "Swapping the order: tar -czf site/ backup.tar.gz tries to create an archive named site/."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "tar -czf site-backup.tar.gz site/",
+          "effect": "macOS tar is bsdtar; same flags.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-create-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, tar(1) (bsdtar, as on macOS and Windows)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1",
+              "claim": "bsdtar: -c create, -x extract (later copies overwrite earlier ones), -t list, -f file, -v verbose, -C directory; -z compresses with gzip in create mode, and gzip is recognized automatically when reading; -a picks format and compression from the archive suffix; bsdtar can create tar, pax, cpio, ar, zip and 7-zip archives."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-c -z -f",
+              "meaning": "create, gzip, file"
+            }
+          ],
+          "why": {
+            "idea": "Same muscle memory on both.",
+            "mistake": "Same as Linux: the archive name must follow -f."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "tar -czf site-backup.tar.gz site",
+          "effect": "Runs the tar.exe (bsdtar) included in Windows 10 build 17063 and later.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-create-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            },
+            {
+              "title": "FreeBSD manual, tar(1) (bsdtar, as on macOS and Windows)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1",
+              "claim": "bsdtar: -c create, -x extract (later copies overwrite earlier ones), -t list, -f file, -v verbose, -C directory; -z compresses with gzip in create mode, and gzip is recognized automatically when reading; -a picks format and compression from the archive suffix; bsdtar can create tar, pax, cpio, ar, zip and 7-zip archives."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "tar",
+              "meaning": "built-in bsdtar"
+            },
+            {
+              "token": "-czf",
+              "meaning": "create, gzip, file"
+            }
+          ],
+          "why": {
+            "idea": "Compress-Archive makes .zip instead.",
+            "mistake": "Expecting tar on old Windows builds."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "tar -czf site-backup.tar.gz site",
+          "effect": "Same built-in tar.exe from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-create-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            },
+            {
+              "title": "FreeBSD manual, tar(1) (bsdtar, as on macOS and Windows)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1",
+              "claim": "bsdtar: -c create, -x extract (later copies overwrite earlier ones), -t list, -f file, -v verbose, -C directory; -z compresses with gzip in create mode, and gzip is recognized automatically when reading; -a picks format and compression from the archive suffix; bsdtar can create tar, pax, cpio, ar, zip and 7-zip archives."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-czf",
+              "meaning": "create, gzip, file"
+            }
+          ],
+          "why": {
+            "idea": "Same tool as in PowerShell.",
+            "mistake": "Same as PowerShell."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-tar-create-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-tar-create-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-tar-create-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.archive.tar-extract",
+        "terminal.archive.zip"
+      ]
+    },
+    {
+      "id": "terminal.archive.tar-extract",
+      "track": "terminal",
+      "moduleIds": [
+        "10"
+      ],
+      "title": "Unpack or inspect a .tar.gz",
+      "formalTerm": "tar extraction",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "extract a tar.gz file",
+          "untar an archive",
+          "list the contents of a tarball",
+          "tar xzf example"
+        ],
+        "fr": [
+          "extraire une archive tar.gz",
+          "décompresser un tar"
+        ],
+        "syntax": [
+          "tar -xzf",
+          "tar -tzf",
+          "tar -xf -C"
+        ],
+        "aliases": [
+          "untar"
+        ]
+      },
+      "disambiguation": "read or unpack; creating is tar -c",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "tar -tzf app.tar.gz && tar -xzf app.tar.gz -C /tmp/app",
+          "effect": "Lists the contents first, then extracts into /tmp/app.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-extract-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, tar(1)",
+              "url": "https://man7.org/linux/man-pages/man1/tar.1.html",
+              "claim": "-c create, -x extract, -t list, -z filter through gzip, -f ARCHIVE names the archive file, -v lists files processed, -C DIR changes to DIR before operating."
+            },
+            {
+              "title": "GNU tar manual, Creating and Reading Compressed Archives",
+              "url": "https://www.gnu.org/software/tar/manual/html_node/gzip.html",
+              "claim": "--auto-compress (-a) picks the compression from the archive suffix; reading a compressed archive needs no extra option because GNU tar recognizes the format."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-t",
+              "meaning": "list contents"
+            },
+            {
+              "token": "-x",
+              "meaning": "extract"
+            },
+            {
+              "token": "-z",
+              "meaning": "gzip (optional when reading)"
+            },
+            {
+              "token": "-C dir",
+              "meaning": "change to dir before extracting"
+            }
+          ],
+          "why": {
+            "idea": "Look before you extract: some archives have no top-level folder and spill files everywhere.",
+            "mistake": "Extracting in your home folder an archive full of loose files."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "tar -tzf app.tar.gz && tar -xzf app.tar.gz -C /tmp/app",
+          "effect": "Same with bsdtar; it detects gzip on its own.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-extract-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, tar(1) (bsdtar, as on macOS and Windows)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1",
+              "claim": "bsdtar: -c create, -x extract (later copies overwrite earlier ones), -t list, -f file, -v verbose, -C directory; -z compresses with gzip in create mode, and gzip is recognized automatically when reading; -a picks format and compression from the archive suffix; bsdtar can create tar, pax, cpio, ar, zip and 7-zip archives."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-t",
+              "meaning": "list"
+            },
+            {
+              "token": "-x",
+              "meaning": "extract"
+            },
+            {
+              "token": "-C",
+              "meaning": "target directory"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "tar -xzf app.tar.gz -C C:\\Temp\\app",
+          "effect": "Windows built-in tar.exe extracts the archive into C:\\Temp\\app.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-extract-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            },
+            {
+              "title": "Microsoft Learn, Expand-Archive",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.archive/expand-archive",
+              "claim": "Expand-Archive extracts a zip archive (zip only) into a destination folder; by default it does not overwrite existing files; -Force overwrites."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-x",
+              "meaning": "extract"
+            },
+            {
+              "token": "-C",
+              "meaning": "target folder"
+            }
+          ],
+          "why": {
+            "idea": "Expand-Archive only handles .zip.",
+            "mistake": "Using Expand-Archive on a .tar.gz."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "tar -xzf app.tar.gz -C C:\\Temp\\app",
+          "effect": "Same built-in tar.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-tar-extract-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            },
+            {
+              "title": "FreeBSD manual, tar(1) (bsdtar, as on macOS and Windows)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1",
+              "claim": "bsdtar: -c create, -x extract (later copies overwrite earlier ones), -t list, -f file, -v verbose, -C directory; -z compresses with gzip in create mode, and gzip is recognized automatically when reading; -a picks format and compression from the archive suffix; bsdtar can create tar, pax, cpio, ar, zip and 7-zip archives."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-xzf",
+              "meaning": "extract gzip archive"
+            },
+            {
+              "token": "-C",
+              "meaning": "target"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Same as PowerShell."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-tar-extract-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-tar-extract-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-tar-extract-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.archive.tar-create"
+      ]
+    },
+    {
+      "id": "terminal.archive.zip",
+      "track": "terminal",
+      "moduleIds": [
+        "10"
+      ],
+      "title": "Create or extract a .zip",
+      "formalTerm": "ZIP archives",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "zip a folder",
+          "unzip a file",
+          "extract a zip into a folder",
+          "compress-archive"
+        ],
+        "fr": [
+          "zipper un dossier",
+          "dézipper un fichier"
+        ],
+        "syntax": [
+          "zip -r",
+          "unzip -d",
+          "Compress-Archive",
+          "Expand-Archive"
+        ],
+        "aliases": [
+          "unzip"
+        ]
+      },
+      "disambiguation": "zip format, common with Windows users",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "zip -r report.zip report/ && unzip -l report.zip",
+          "effect": "Creates report.zip from the folder recursively, then lists its contents; unzip file.zip -d dir extracts.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-zip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Debian manpages, zip(1)",
+              "url": "https://manpages.debian.org/bookworm/zip/zip.1.en.html",
+              "claim": "zip -r (--recurse-paths) travels the directory structure recursively."
+            },
+            {
+              "title": "Debian manpages, unzip(1)",
+              "url": "https://manpages.debian.org/bookworm/unzip/unzip.1.en.html",
+              "claim": "unzip -l lists archive files; -d exdir extracts into that directory instead of the current one."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-r",
+              "meaning": "recurse into folders"
+            },
+            {
+              "token": "unzip -l",
+              "meaning": "list"
+            },
+            {
+              "token": "unzip -d dir",
+              "meaning": "extract into dir"
+            }
+          ],
+          "why": {
+            "idea": "zip needs -r for folders.",
+            "mistake": "Forgetting -r: the folder's files are not added."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "zip -r report.zip report/ && unzip -l report.zip",
+          "effect": "zip and unzip are preinstalled on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-zip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Debian manpages, zip(1)",
+              "url": "https://manpages.debian.org/bookworm/zip/zip.1.en.html",
+              "claim": "zip -r (--recurse-paths) travels the directory structure recursively."
+            },
+            {
+              "title": "Debian manpages, unzip(1)",
+              "url": "https://manpages.debian.org/bookworm/unzip/unzip.1.en.html",
+              "claim": "unzip -l lists archive files; -d exdir extracts into that directory instead of the current one."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-r",
+              "meaning": "recursive"
+            },
+            {
+              "token": "-l",
+              "meaning": "list"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Compress-Archive -Path .\\report -DestinationPath report.zip",
+          "effect": "Zips the folder; Expand-Archive report.zip -DestinationPath .\\out extracts it.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-zip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Compress-Archive",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.archive/compress-archive",
+              "claim": "Compress-Archive creates a zip archive from files or directories; -DestinationPath names it; -Force overwrites an existing archive; the underlying ZipArchive API limits the maximum file size to 2GB."
+            },
+            {
+              "title": "Microsoft Learn, Expand-Archive",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.archive/expand-archive",
+              "claim": "Expand-Archive extracts a zip archive (zip only) into a destination folder; by default it does not overwrite existing files; -Force overwrites."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-Path",
+              "meaning": "what to zip"
+            },
+            {
+              "token": "-DestinationPath",
+              "meaning": "archive or target folder"
+            },
+            {
+              "token": "-Force",
+              "meaning": "overwrite"
+            }
+          ],
+          "why": {
+            "idea": "Zip only, and files up to 2GB each.",
+            "mistake": "Zipping very large files: the API limit is 2GB per file."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "tar -a -cf report.zip report",
+          "effect": "Uses the built-in bsdtar to create a zip (format chosen from the .zip suffix with -a).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-archive-zip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, tar(1) (bsdtar, as on macOS and Windows)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=tar&sektion=1",
+              "claim": "bsdtar: -c create, -x extract (later copies overwrite earlier ones), -t list, -f file, -v verbose, -C directory; -z compresses with gzip in create mode, and gzip is recognized automatically when reading; -a picks format and compression from the archive suffix; bsdtar can create tar, pax, cpio, ar, zip and 7-zip archives."
+            },
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-a",
+              "meaning": "pick format from suffix"
+            },
+            {
+              "token": "-c -f",
+              "meaning": "create, file"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe has no zip command; tar.exe can write zip.",
+            "mistake": "Calling zip in cmd.exe: it is not built in."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-zip-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-zip-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-archive-zip-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.archive.tar-create"
+      ]
+    },
+    {
+      "id": "terminal.backup.sync",
+      "track": "terminal",
+      "moduleIds": [
+        "10"
+      ],
+      "title": "Sync a folder to a backup location",
+      "formalTerm": "Incremental copy (rsync / robocopy)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "sync two folders",
+          "incremental backup",
+          "rsync example",
+          "mirror a directory",
+          "copy only changed files"
+        ],
+        "fr": [
+          "synchroniser deux dossiers",
+          "sauvegarde incrémentale"
+        ],
+        "syntax": [
+          "rsync -av",
+          "rsync -avn --delete",
+          "robocopy /e",
+          "robocopy /mir"
+        ],
+        "aliases": [
+          "rsync",
+          "robocopy"
+        ]
+      },
+      "disambiguation": "repeatable copy of changes; one-off copy is cp -r",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "rsync -av --dry-run site/ user@lab.example:/srv/site/",
+          "effect": "Shows what would be copied (only changed files), preserving permissions and times; remove --dry-run to do it.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-backup-sync-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, rsync(1)",
+              "url": "https://man7.org/linux/man-pages/man1/rsync.1.html",
+              "claim": "-a archive mode (-rlptgoD) preserves links, permissions, times and ownership; -v verbose; -z compress; -n dry run; a trailing slash on the source means \"copy the contents of this directory\"; --delete removes files on the receiver that do not exist on the sender."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-a",
+              "meaning": "archive: recursive, keep links, permissions, times, owners"
+            },
+            {
+              "token": "-v",
+              "meaning": "verbose"
+            },
+            {
+              "token": "--dry-run (-n)",
+              "meaning": "rehearse"
+            },
+            {
+              "token": "site/",
+              "meaning": "trailing slash: copy the contents"
+            },
+            {
+              "token": "--delete",
+              "meaning": "also delete extra files at the destination (careful)"
+            }
+          ],
+          "why": {
+            "idea": "The trailing slash on the source decides whether you copy the folder or its contents.",
+            "mistake": "Adding --delete with the wrong source path: rsync deletes the destination to match it."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "rsync -av --dry-run site/ user@lab.example:/srv/site/",
+          "effect": "macOS 14 ships an old rsync (2.6.9); these basic options work.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-backup-sync-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, rsync(1)",
+              "url": "https://man7.org/linux/man-pages/man1/rsync.1.html",
+              "claim": "-a archive mode (-rlptgoD) preserves links, permissions, times and ownership; -v verbose; -z compress; -n dry run; a trailing slash on the source means \"copy the contents of this directory\"; --delete removes files on the receiver that do not exist on the sender."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-a -v -n",
+              "meaning": "archive, verbose, dry run"
+            }
+          ],
+          "why": {
+            "idea": "Install a newer rsync for modern options.",
+            "mistake": "Copying flags from recent docs that the old macOS rsync lacks."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "robocopy .\\site D:\\backup\\site /e /l",
+          "effect": "Lists (/l) what robocopy would copy, subfolders included; remove /l to copy only new or changed files.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-backup-sync-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, robocopy",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/robocopy",
+              "claim": "robocopy copies file data; /e copies subdirectories including empty ones; /mir mirrors a tree (/e plus /purge, deleting destination files that no longer exist in the source); /l lists only; /z restartable mode; /r: retries default to 1,000,000 and /w: waits 30 s; exit codes of 8 or more indicate at least one failure."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/e",
+              "meaning": "subdirectories, empty included"
+            },
+            {
+              "token": "/l",
+              "meaning": "list only"
+            },
+            {
+              "token": "/mir",
+              "meaning": "mirror: also deletes extra files (careful)"
+            },
+            {
+              "token": "/r:2 /w:5",
+              "meaning": "retry less than the defaults"
+            }
+          ],
+          "why": {
+            "idea": "Exit codes below 8 mean success; 8 or more means a failure.",
+            "mistake": "Using /mir with the source and destination reversed: it deletes your data."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "robocopy site D:\\backup\\site /e /l",
+          "effect": "Same robocopy from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-10-backup-sync-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, robocopy",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/robocopy",
+              "claim": "robocopy copies file data; /e copies subdirectories including empty ones; /mir mirrors a tree (/e plus /purge, deleting destination files that no longer exist in the source); /l lists only; /z restartable mode; /r: retries default to 1,000,000 and /w: waits 30 s; exit codes of 8 or more indicate at least one failure."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/e",
+              "meaning": "subfolders"
+            },
+            {
+              "token": "/l",
+              "meaning": "dry run"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Treating exit code 1 as a failure in scripts: 1 means files were copied."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-backup-sync-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-backup-sync-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-10-backup-sync-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.copy-folder",
+        "terminal.ssh.copy"
+      ]
+    },
+    {
+      "id": "terminal.git.status",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "What changed in my repository?",
+      "formalTerm": "git status",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "what did i change",
+          "git status",
+          "which files are modified",
+          "is my work committed"
+        ],
+        "fr": [
+          "qu'est-ce que j'ai modifié",
+          "état du dépôt git"
+        ],
+        "syntax": [
+          "git status",
+          "git status -sb"
+        ],
+        "aliases": [
+          "gst"
+        ]
+      },
+      "disambiguation": "state of the working tree and staging area",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git status -sb",
+          "effect": "Shows the branch and its sync state, then staged, modified and untracked files in short form.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-status-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-status",
+              "url": "https://git-scm.com/docs/git-status",
+              "claim": "git status shows the working tree status; -s/--short gives the short format; -b shows the branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-s",
+              "meaning": "short format"
+            },
+            {
+              "token": "-b",
+              "meaning": "show the branch line"
+            },
+            {
+              "token": "M / A / ??",
+              "meaning": "modified, added, untracked"
+            }
+          ],
+          "why": {
+            "idea": "Run it before and after every git command to know where you stand.",
+            "mistake": "Committing without checking status first and including unwanted files."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git status -sb",
+          "effect": "Shows the branch and its sync state, then staged, modified and untracked files in short form.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-status-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-status",
+              "url": "https://git-scm.com/docs/git-status",
+              "claim": "git status shows the working tree status; -s/--short gives the short format; -b shows the branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-s",
+              "meaning": "short format"
+            },
+            {
+              "token": "-b",
+              "meaning": "show the branch line"
+            },
+            {
+              "token": "M / A / ??",
+              "meaning": "modified, added, untracked"
+            }
+          ],
+          "why": {
+            "idea": "Run it before and after every git command to know where you stand.",
+            "mistake": "Committing without checking status first and including unwanted files."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git status -sb",
+          "effect": "Shows the branch and its sync state, then staged, modified and untracked files in short form. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-status-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-status",
+              "url": "https://git-scm.com/docs/git-status",
+              "claim": "git status shows the working tree status; -s/--short gives the short format; -b shows the branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-s",
+              "meaning": "short format"
+            },
+            {
+              "token": "-b",
+              "meaning": "show the branch line"
+            },
+            {
+              "token": "M / A / ??",
+              "meaning": "modified, added, untracked"
+            }
+          ],
+          "why": {
+            "idea": "Run it before and after every git command to know where you stand.",
+            "mistake": "Committing without checking status first and including unwanted files."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git status -sb",
+          "effect": "Shows the branch and its sync state, then staged, modified and untracked files in short form. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-status-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-status",
+              "url": "https://git-scm.com/docs/git-status",
+              "claim": "git status shows the working tree status; -s/--short gives the short format; -b shows the branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-s",
+              "meaning": "short format"
+            },
+            {
+              "token": "-b",
+              "meaning": "show the branch line"
+            },
+            {
+              "token": "M / A / ??",
+              "meaning": "modified, added, untracked"
+            }
+          ],
+          "why": {
+            "idea": "Run it before and after every git command to know where you stand.",
+            "mistake": "Committing without checking status first and including unwanted files."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-status-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-status-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-status-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.add",
+        "terminal.git.diff"
+      ]
+    },
+    {
+      "id": "terminal.git.add",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Stage changes for the next commit",
+      "formalTerm": "git add (staging area)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "stage a file",
+          "git add",
+          "add only part of a file to the commit",
+          "prepare files for commit"
+        ],
+        "fr": [
+          "indexer un fichier",
+          "préparer un commit"
+        ],
+        "syntax": [
+          "git add",
+          "git add -p",
+          "git add ."
+        ],
+        "aliases": [
+          "stage"
+        ]
+      },
+      "disambiguation": "choose what goes into the next commit",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git add -p src/app.ts",
+          "effect": "Shows each change (hunk) in the file and asks whether to stage it.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-add-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-add",
+              "url": "https://git-scm.com/docs/git-add",
+              "claim": "git add adds file contents to the index (staging area); -p/--patch interactively chooses hunks so you can review the difference before staging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "add",
+              "meaning": "copy changes into the index (staging area)"
+            },
+            {
+              "token": "-p",
+              "meaning": "choose hunk by hunk"
+            },
+            {
+              "token": ".",
+              "meaning": "everything under the current folder"
+            }
+          ],
+          "why": {
+            "idea": "The staging area lets one commit hold exactly one logical change.",
+            "mistake": "git add . without looking: secrets, build output and stray files end up in history."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git add -p src/app.ts",
+          "effect": "Shows each change (hunk) in the file and asks whether to stage it.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-add-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-add",
+              "url": "https://git-scm.com/docs/git-add",
+              "claim": "git add adds file contents to the index (staging area); -p/--patch interactively chooses hunks so you can review the difference before staging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "add",
+              "meaning": "copy changes into the index (staging area)"
+            },
+            {
+              "token": "-p",
+              "meaning": "choose hunk by hunk"
+            },
+            {
+              "token": ".",
+              "meaning": "everything under the current folder"
+            }
+          ],
+          "why": {
+            "idea": "The staging area lets one commit hold exactly one logical change.",
+            "mistake": "git add . without looking: secrets, build output and stray files end up in history."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git add -p src/app.ts",
+          "effect": "Shows each change (hunk) in the file and asks whether to stage it. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-add-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-add",
+              "url": "https://git-scm.com/docs/git-add",
+              "claim": "git add adds file contents to the index (staging area); -p/--patch interactively chooses hunks so you can review the difference before staging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "add",
+              "meaning": "copy changes into the index (staging area)"
+            },
+            {
+              "token": "-p",
+              "meaning": "choose hunk by hunk"
+            },
+            {
+              "token": ".",
+              "meaning": "everything under the current folder"
+            }
+          ],
+          "why": {
+            "idea": "The staging area lets one commit hold exactly one logical change.",
+            "mistake": "git add . without looking: secrets, build output and stray files end up in history."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git add -p src/app.ts",
+          "effect": "Shows each change (hunk) in the file and asks whether to stage it. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-add-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-add",
+              "url": "https://git-scm.com/docs/git-add",
+              "claim": "git add adds file contents to the index (staging area); -p/--patch interactively chooses hunks so you can review the difference before staging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "add",
+              "meaning": "copy changes into the index (staging area)"
+            },
+            {
+              "token": "-p",
+              "meaning": "choose hunk by hunk"
+            },
+            {
+              "token": ".",
+              "meaning": "everything under the current folder"
+            }
+          ],
+          "why": {
+            "idea": "The staging area lets one commit hold exactly one logical change.",
+            "mistake": "git add . without looking: secrets, build output and stray files end up in history."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-add-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-add-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-add-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.commit",
+        "terminal.git.status"
+      ]
+    },
+    {
+      "id": "terminal.git.commit",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Record a commit",
+      "formalTerm": "git commit",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "commit my changes",
+          "git commit with a message",
+          "fix the last commit message",
+          "save a snapshot in git"
+        ],
+        "fr": [
+          "faire un commit",
+          "enregistrer mes modifications dans git"
+        ],
+        "syntax": [
+          "git commit -m",
+          "git commit --amend"
+        ],
+        "aliases": [
+          "ci"
+        ]
+      },
+      "disambiguation": "record staged changes locally; sharing is git push",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git commit -m \"Fix login redirect\"",
+          "effect": "Records the staged changes as a new commit with that message, locally only.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-commit-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-commit",
+              "url": "https://git-scm.com/docs/git-commit",
+              "claim": "git commit records changes to the repository; -m <msg> uses <msg> as the message; --amend replaces the tip of the current branch with a new commit."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-m \"…\"",
+              "meaning": "commit message"
+            },
+            {
+              "token": "--amend",
+              "meaning": "replace the last commit (only if not pushed)"
+            }
+          ],
+          "why": {
+            "idea": "A commit is local until you push.",
+            "mistake": "Using --amend on a commit already pushed: it rewrites shared history."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git commit -m \"Fix login redirect\"",
+          "effect": "Records the staged changes as a new commit with that message, locally only.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-commit-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-commit",
+              "url": "https://git-scm.com/docs/git-commit",
+              "claim": "git commit records changes to the repository; -m <msg> uses <msg> as the message; --amend replaces the tip of the current branch with a new commit."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-m \"…\"",
+              "meaning": "commit message"
+            },
+            {
+              "token": "--amend",
+              "meaning": "replace the last commit (only if not pushed)"
+            }
+          ],
+          "why": {
+            "idea": "A commit is local until you push.",
+            "mistake": "Using --amend on a commit already pushed: it rewrites shared history."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git commit -m \"Fix login redirect\"",
+          "effect": "Records the staged changes as a new commit with that message, locally only. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-commit-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-commit",
+              "url": "https://git-scm.com/docs/git-commit",
+              "claim": "git commit records changes to the repository; -m <msg> uses <msg> as the message; --amend replaces the tip of the current branch with a new commit."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-m \"…\"",
+              "meaning": "commit message"
+            },
+            {
+              "token": "--amend",
+              "meaning": "replace the last commit (only if not pushed)"
+            }
+          ],
+          "why": {
+            "idea": "A commit is local until you push.",
+            "mistake": "Using --amend on a commit already pushed: it rewrites shared history."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git commit -m \"Fix login redirect\"",
+          "effect": "Records the staged changes as a new commit with that message, locally only. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-commit-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-commit",
+              "url": "https://git-scm.com/docs/git-commit",
+              "claim": "git commit records changes to the repository; -m <msg> uses <msg> as the message; --amend replaces the tip of the current branch with a new commit."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-m \"…\"",
+              "meaning": "commit message"
+            },
+            {
+              "token": "--amend",
+              "meaning": "replace the last commit (only if not pushed)"
+            }
+          ],
+          "why": {
+            "idea": "A commit is local until you push.",
+            "mistake": "Using --amend on a commit already pushed: it rewrites shared history."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-commit-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-commit-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-commit-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.push",
+        "terminal.git.add"
+      ]
+    },
+    {
+      "id": "terminal.git.log",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Show the commit history",
+      "formalTerm": "git log",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show commit history",
+          "git log one line",
+          "who changed what recently",
+          "see the branch graph"
+        ],
+        "fr": [
+          "historique des commits",
+          "voir le graphe des branches"
+        ],
+        "syntax": [
+          "git log",
+          "git log --oneline --graph",
+          "git log -p"
+        ],
+        "aliases": [
+          "git history"
+        ]
+      },
+      "disambiguation": "commits; shell command history is history",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git log --oneline --graph -n 20",
+          "effect": "Shows the last 20 commits, one line each, with a text graph of branches and merges.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-log-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-log",
+              "url": "https://git-scm.com/docs/git-log",
+              "claim": "git log shows commit logs; --oneline is shorthand for --pretty=oneline --abbrev-commit; --graph draws a text-based graph of the history."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--oneline",
+              "meaning": "short hash and title"
+            },
+            {
+              "token": "--graph",
+              "meaning": "draw branch lines"
+            },
+            {
+              "token": "-n 20",
+              "meaning": "limit"
+            }
+          ],
+          "why": {
+            "idea": "Short hashes from here are what you pass to other git commands.",
+            "mistake": "Scrolling an endless log instead of limiting it with -n."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git log --oneline --graph -n 20",
+          "effect": "Shows the last 20 commits, one line each, with a text graph of branches and merges.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-log-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-log",
+              "url": "https://git-scm.com/docs/git-log",
+              "claim": "git log shows commit logs; --oneline is shorthand for --pretty=oneline --abbrev-commit; --graph draws a text-based graph of the history."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--oneline",
+              "meaning": "short hash and title"
+            },
+            {
+              "token": "--graph",
+              "meaning": "draw branch lines"
+            },
+            {
+              "token": "-n 20",
+              "meaning": "limit"
+            }
+          ],
+          "why": {
+            "idea": "Short hashes from here are what you pass to other git commands.",
+            "mistake": "Scrolling an endless log instead of limiting it with -n."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git log --oneline --graph -n 20",
+          "effect": "Shows the last 20 commits, one line each, with a text graph of branches and merges. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-log-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-log",
+              "url": "https://git-scm.com/docs/git-log",
+              "claim": "git log shows commit logs; --oneline is shorthand for --pretty=oneline --abbrev-commit; --graph draws a text-based graph of the history."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--oneline",
+              "meaning": "short hash and title"
+            },
+            {
+              "token": "--graph",
+              "meaning": "draw branch lines"
+            },
+            {
+              "token": "-n 20",
+              "meaning": "limit"
+            }
+          ],
+          "why": {
+            "idea": "Short hashes from here are what you pass to other git commands.",
+            "mistake": "Scrolling an endless log instead of limiting it with -n."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git log --oneline --graph -n 20",
+          "effect": "Shows the last 20 commits, one line each, with a text graph of branches and merges. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-log-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-log",
+              "url": "https://git-scm.com/docs/git-log",
+              "claim": "git log shows commit logs; --oneline is shorthand for --pretty=oneline --abbrev-commit; --graph draws a text-based graph of the history."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--oneline",
+              "meaning": "short hash and title"
+            },
+            {
+              "token": "--graph",
+              "meaning": "draw branch lines"
+            },
+            {
+              "token": "-n 20",
+              "meaning": "limit"
+            }
+          ],
+          "why": {
+            "idea": "Short hashes from here are what you pass to other git commands.",
+            "mistake": "Scrolling an endless log instead of limiting it with -n."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-log-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-log-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-log-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.diff"
+      ]
+    },
+    {
+      "id": "terminal.git.diff",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "See exactly what changed",
+      "formalTerm": "git diff",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show my uncommitted changes",
+          "diff of staged changes",
+          "git diff vs git diff --staged",
+          "what will be committed"
+        ],
+        "fr": [
+          "voir mes modifications",
+          "différences avant commit"
+        ],
+        "syntax": [
+          "git diff",
+          "git diff --staged",
+          "git diff main..feature"
+        ],
+        "aliases": [
+          "git diff --cached"
+        ]
+      },
+      "disambiguation": "changes inside a repository; two arbitrary files is diff",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git diff --staged",
+          "effect": "Shows what is staged and will go into the next commit; plain git diff shows changes not yet staged.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-diff-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-diff",
+              "url": "https://git-scm.com/docs/git-diff",
+              "claim": "git diff without arguments shows changes relative to the index (not yet staged); git diff --cached (synonym --staged) shows staged changes relative to HEAD."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "git diff",
+              "meaning": "working tree vs index (unstaged)"
+            },
+            {
+              "token": "--staged",
+              "meaning": "index vs last commit (synonym --cached)"
+            }
+          ],
+          "why": {
+            "idea": "Two diffs: unstaged and staged. Review both before committing.",
+            "mistake": "Seeing an empty git diff after git add and thinking the changes are lost: they are staged."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git diff --staged",
+          "effect": "Shows what is staged and will go into the next commit; plain git diff shows changes not yet staged.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-diff-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-diff",
+              "url": "https://git-scm.com/docs/git-diff",
+              "claim": "git diff without arguments shows changes relative to the index (not yet staged); git diff --cached (synonym --staged) shows staged changes relative to HEAD."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "git diff",
+              "meaning": "working tree vs index (unstaged)"
+            },
+            {
+              "token": "--staged",
+              "meaning": "index vs last commit (synonym --cached)"
+            }
+          ],
+          "why": {
+            "idea": "Two diffs: unstaged and staged. Review both before committing.",
+            "mistake": "Seeing an empty git diff after git add and thinking the changes are lost: they are staged."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git diff --staged",
+          "effect": "Shows what is staged and will go into the next commit; plain git diff shows changes not yet staged. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-diff-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-diff",
+              "url": "https://git-scm.com/docs/git-diff",
+              "claim": "git diff without arguments shows changes relative to the index (not yet staged); git diff --cached (synonym --staged) shows staged changes relative to HEAD."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "git diff",
+              "meaning": "working tree vs index (unstaged)"
+            },
+            {
+              "token": "--staged",
+              "meaning": "index vs last commit (synonym --cached)"
+            }
+          ],
+          "why": {
+            "idea": "Two diffs: unstaged and staged. Review both before committing.",
+            "mistake": "Seeing an empty git diff after git add and thinking the changes are lost: they are staged."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git diff --staged",
+          "effect": "Shows what is staged and will go into the next commit; plain git diff shows changes not yet staged. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-diff-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-diff",
+              "url": "https://git-scm.com/docs/git-diff",
+              "claim": "git diff without arguments shows changes relative to the index (not yet staged); git diff --cached (synonym --staged) shows staged changes relative to HEAD."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "git diff",
+              "meaning": "working tree vs index (unstaged)"
+            },
+            {
+              "token": "--staged",
+              "meaning": "index vs last commit (synonym --cached)"
+            }
+          ],
+          "why": {
+            "idea": "Two diffs: unstaged and staged. Review both before committing.",
+            "mistake": "Seeing an empty git diff after git add and thinking the changes are lost: they are staged."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-diff-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-diff-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-diff-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.text.diff",
+        "terminal.git.status"
+      ]
+    },
+    {
+      "id": "terminal.git.branch",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Create and switch branches",
+      "formalTerm": "git switch / git branch",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "create a new branch",
+          "switch to another branch",
+          "list branches",
+          "delete a merged branch"
+        ],
+        "fr": [
+          "créer une branche",
+          "changer de branche"
+        ],
+        "syntax": [
+          "git switch -c",
+          "git switch",
+          "git branch",
+          "git branch -d"
+        ],
+        "aliases": [
+          "checkout"
+        ]
+      },
+      "disambiguation": "branches; switching folders is cd",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git switch -c fix-login",
+          "effect": "Creates the branch fix-login from the current commit and switches to it; git branch lists branches.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-branch-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-switch",
+              "url": "https://git-scm.com/docs/git-switch",
+              "claim": "git switch switches branches; -c/--create <new-branch> creates the branch before switching to it."
+            },
+            {
+              "title": "Git documentation, git-branch",
+              "url": "https://git-scm.com/docs/git-branch",
+              "claim": "git branch lists, creates or deletes branches; -d deletes a branch that must be fully merged; -D forces deletion; -a lists remote-tracking branches too."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "switch",
+              "meaning": "change branch"
+            },
+            {
+              "token": "-c",
+              "meaning": "create it first"
+            },
+            {
+              "token": "git branch -d name",
+              "meaning": "delete a fully merged branch"
+            }
+          ],
+          "why": {
+            "idea": "A branch is a movable pointer; new commits go to the tip of the branch you switched to.",
+            "mistake": "Using git branch -D to force-delete a branch with unmerged work."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git switch -c fix-login",
+          "effect": "Creates the branch fix-login from the current commit and switches to it; git branch lists branches.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-branch-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-switch",
+              "url": "https://git-scm.com/docs/git-switch",
+              "claim": "git switch switches branches; -c/--create <new-branch> creates the branch before switching to it."
+            },
+            {
+              "title": "Git documentation, git-branch",
+              "url": "https://git-scm.com/docs/git-branch",
+              "claim": "git branch lists, creates or deletes branches; -d deletes a branch that must be fully merged; -D forces deletion; -a lists remote-tracking branches too."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "switch",
+              "meaning": "change branch"
+            },
+            {
+              "token": "-c",
+              "meaning": "create it first"
+            },
+            {
+              "token": "git branch -d name",
+              "meaning": "delete a fully merged branch"
+            }
+          ],
+          "why": {
+            "idea": "A branch is a movable pointer; new commits go to the tip of the branch you switched to.",
+            "mistake": "Using git branch -D to force-delete a branch with unmerged work."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git switch -c fix-login",
+          "effect": "Creates the branch fix-login from the current commit and switches to it; git branch lists branches. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-branch-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-switch",
+              "url": "https://git-scm.com/docs/git-switch",
+              "claim": "git switch switches branches; -c/--create <new-branch> creates the branch before switching to it."
+            },
+            {
+              "title": "Git documentation, git-branch",
+              "url": "https://git-scm.com/docs/git-branch",
+              "claim": "git branch lists, creates or deletes branches; -d deletes a branch that must be fully merged; -D forces deletion; -a lists remote-tracking branches too."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "switch",
+              "meaning": "change branch"
+            },
+            {
+              "token": "-c",
+              "meaning": "create it first"
+            },
+            {
+              "token": "git branch -d name",
+              "meaning": "delete a fully merged branch"
+            }
+          ],
+          "why": {
+            "idea": "A branch is a movable pointer; new commits go to the tip of the branch you switched to.",
+            "mistake": "Using git branch -D to force-delete a branch with unmerged work."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git switch -c fix-login",
+          "effect": "Creates the branch fix-login from the current commit and switches to it; git branch lists branches. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-branch-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-switch",
+              "url": "https://git-scm.com/docs/git-switch",
+              "claim": "git switch switches branches; -c/--create <new-branch> creates the branch before switching to it."
+            },
+            {
+              "title": "Git documentation, git-branch",
+              "url": "https://git-scm.com/docs/git-branch",
+              "claim": "git branch lists, creates or deletes branches; -d deletes a branch that must be fully merged; -D forces deletion; -a lists remote-tracking branches too."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "switch",
+              "meaning": "change branch"
+            },
+            {
+              "token": "-c",
+              "meaning": "create it first"
+            },
+            {
+              "token": "git branch -d name",
+              "meaning": "delete a fully merged branch"
+            }
+          ],
+          "why": {
+            "idea": "A branch is a movable pointer; new commits go to the tip of the branch you switched to.",
+            "mistake": "Using git branch -D to force-delete a branch with unmerged work."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-branch-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-branch-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-branch-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.status"
+      ]
+    },
+    {
+      "id": "terminal.git.pull",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Get the latest changes from the remote",
+      "formalTerm": "git pull",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "update my branch from the remote",
+          "git pull",
+          "get latest code",
+          "pull without a merge commit"
+        ],
+        "fr": [
+          "récupérer les dernières modifications",
+          "mettre à jour ma branche"
+        ],
+        "syntax": [
+          "git pull",
+          "git pull --ff-only",
+          "git pull --rebase",
+          "git fetch"
+        ],
+        "aliases": [
+          "fetch"
+        ]
+      },
+      "disambiguation": "download and integrate; upload is git push",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git pull --ff-only",
+          "effect": "Fetches the upstream branch and fast-forwards only if your branch has no diverging commits; otherwise it stops so you can choose.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-pull-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-pull",
+              "url": "https://git-scm.com/docs/git-pull",
+              "claim": "git pull first runs git fetch, then integrates the remote branch (by default the upstream of the current branch) into the current branch; --ff-only updates only if there is no divergent local history; --rebase rebases instead of merging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pull",
+              "meaning": "fetch then integrate"
+            },
+            {
+              "token": "--ff-only",
+              "meaning": "never create a merge on its own"
+            },
+            {
+              "token": "--rebase",
+              "meaning": "replay your commits on top instead"
+            }
+          ],
+          "why": {
+            "idea": "pull = fetch + merge (or rebase).",
+            "mistake": "Pulling with uncommitted changes in the way: commit or stash first."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git pull --ff-only",
+          "effect": "Fetches the upstream branch and fast-forwards only if your branch has no diverging commits; otherwise it stops so you can choose.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-pull-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-pull",
+              "url": "https://git-scm.com/docs/git-pull",
+              "claim": "git pull first runs git fetch, then integrates the remote branch (by default the upstream of the current branch) into the current branch; --ff-only updates only if there is no divergent local history; --rebase rebases instead of merging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pull",
+              "meaning": "fetch then integrate"
+            },
+            {
+              "token": "--ff-only",
+              "meaning": "never create a merge on its own"
+            },
+            {
+              "token": "--rebase",
+              "meaning": "replay your commits on top instead"
+            }
+          ],
+          "why": {
+            "idea": "pull = fetch + merge (or rebase).",
+            "mistake": "Pulling with uncommitted changes in the way: commit or stash first."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git pull --ff-only",
+          "effect": "Fetches the upstream branch and fast-forwards only if your branch has no diverging commits; otherwise it stops so you can choose. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-pull-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-pull",
+              "url": "https://git-scm.com/docs/git-pull",
+              "claim": "git pull first runs git fetch, then integrates the remote branch (by default the upstream of the current branch) into the current branch; --ff-only updates only if there is no divergent local history; --rebase rebases instead of merging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pull",
+              "meaning": "fetch then integrate"
+            },
+            {
+              "token": "--ff-only",
+              "meaning": "never create a merge on its own"
+            },
+            {
+              "token": "--rebase",
+              "meaning": "replay your commits on top instead"
+            }
+          ],
+          "why": {
+            "idea": "pull = fetch + merge (or rebase).",
+            "mistake": "Pulling with uncommitted changes in the way: commit or stash first."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git pull --ff-only",
+          "effect": "Fetches the upstream branch and fast-forwards only if your branch has no diverging commits; otherwise it stops so you can choose. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-pull-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-pull",
+              "url": "https://git-scm.com/docs/git-pull",
+              "claim": "git pull first runs git fetch, then integrates the remote branch (by default the upstream of the current branch) into the current branch; --ff-only updates only if there is no divergent local history; --rebase rebases instead of merging."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pull",
+              "meaning": "fetch then integrate"
+            },
+            {
+              "token": "--ff-only",
+              "meaning": "never create a merge on its own"
+            },
+            {
+              "token": "--rebase",
+              "meaning": "replay your commits on top instead"
+            }
+          ],
+          "why": {
+            "idea": "pull = fetch + merge (or rebase).",
+            "mistake": "Pulling with uncommitted changes in the way: commit or stash first."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-pull-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-pull-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-pull-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.push",
+        "terminal.git.stash"
+      ]
+    },
+    {
+      "id": "terminal.git.push",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Publish my commits",
+      "formalTerm": "git push",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "push my commits",
+          "git push new branch",
+          "push rejected non fast forward",
+          "safely force push"
+        ],
+        "fr": [
+          "pousser mes commits",
+          "publier une branche"
+        ],
+        "syntax": [
+          "git push",
+          "git push -u origin",
+          "git push --force-with-lease"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "upload commits to the remote",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git push -u origin fix-login",
+          "effect": "Uploads the branch and sets origin/fix-login as its upstream, so later git push and git pull need no arguments.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-push-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-push",
+              "url": "https://git-scm.com/docs/git-push",
+              "claim": "git push updates remote refs; -u/--set-upstream adds the upstream tracking reference used by argument-less git pull; git push normally refuses to update a remote ref that is not an ancestor of the local ref; --force-with-lease overrides that only if the remote ref still has the expected value."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-u",
+              "meaning": "remember the upstream"
+            },
+            {
+              "token": "origin",
+              "meaning": "remote name"
+            },
+            {
+              "token": "--force-with-lease",
+              "meaning": "overwrite only if the remote did not change"
+            }
+          ],
+          "why": {
+            "idea": "A rejected push means the remote has commits you do not have: pull first.",
+            "mistake": "Answering a rejection with --force: it can erase colleagues' commits. Pull, or at least use --force-with-lease."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git push -u origin fix-login",
+          "effect": "Uploads the branch and sets origin/fix-login as its upstream, so later git push and git pull need no arguments.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-push-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-push",
+              "url": "https://git-scm.com/docs/git-push",
+              "claim": "git push updates remote refs; -u/--set-upstream adds the upstream tracking reference used by argument-less git pull; git push normally refuses to update a remote ref that is not an ancestor of the local ref; --force-with-lease overrides that only if the remote ref still has the expected value."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-u",
+              "meaning": "remember the upstream"
+            },
+            {
+              "token": "origin",
+              "meaning": "remote name"
+            },
+            {
+              "token": "--force-with-lease",
+              "meaning": "overwrite only if the remote did not change"
+            }
+          ],
+          "why": {
+            "idea": "A rejected push means the remote has commits you do not have: pull first.",
+            "mistake": "Answering a rejection with --force: it can erase colleagues' commits. Pull, or at least use --force-with-lease."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git push -u origin fix-login",
+          "effect": "Uploads the branch and sets origin/fix-login as its upstream, so later git push and git pull need no arguments. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-push-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-push",
+              "url": "https://git-scm.com/docs/git-push",
+              "claim": "git push updates remote refs; -u/--set-upstream adds the upstream tracking reference used by argument-less git pull; git push normally refuses to update a remote ref that is not an ancestor of the local ref; --force-with-lease overrides that only if the remote ref still has the expected value."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-u",
+              "meaning": "remember the upstream"
+            },
+            {
+              "token": "origin",
+              "meaning": "remote name"
+            },
+            {
+              "token": "--force-with-lease",
+              "meaning": "overwrite only if the remote did not change"
+            }
+          ],
+          "why": {
+            "idea": "A rejected push means the remote has commits you do not have: pull first.",
+            "mistake": "Answering a rejection with --force: it can erase colleagues' commits. Pull, or at least use --force-with-lease."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git push -u origin fix-login",
+          "effect": "Uploads the branch and sets origin/fix-login as its upstream, so later git push and git pull need no arguments. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-push-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-push",
+              "url": "https://git-scm.com/docs/git-push",
+              "claim": "git push updates remote refs; -u/--set-upstream adds the upstream tracking reference used by argument-less git pull; git push normally refuses to update a remote ref that is not an ancestor of the local ref; --force-with-lease overrides that only if the remote ref still has the expected value."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-u",
+              "meaning": "remember the upstream"
+            },
+            {
+              "token": "origin",
+              "meaning": "remote name"
+            },
+            {
+              "token": "--force-with-lease",
+              "meaning": "overwrite only if the remote did not change"
+            }
+          ],
+          "why": {
+            "idea": "A rejected push means the remote has commits you do not have: pull first.",
+            "mistake": "Answering a rejection with --force: it can erase colleagues' commits. Pull, or at least use --force-with-lease."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-push-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-push-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-push-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.pull",
+        "terminal.git.commit"
+      ]
+    },
+    {
+      "id": "terminal.git.stash",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Put unfinished work aside",
+      "formalTerm": "git stash",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "save work in progress without committing",
+          "git stash",
+          "switch branch with uncommitted changes",
+          "get my stashed changes back"
+        ],
+        "fr": [
+          "mettre de côté mes modifications",
+          "remiser des changements"
+        ],
+        "syntax": [
+          "git stash",
+          "git stash push -m",
+          "git stash list",
+          "git stash pop"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "temporary shelf for uncommitted changes",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git stash push -m \"wip login\"",
+          "effect": "Saves your uncommitted changes as a stash entry and cleans the working tree; git stash pop brings them back.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-stash-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-stash",
+              "url": "https://git-scm.com/docs/git-stash",
+              "claim": "git stash push saves local modifications to a new stash entry and reverts the working tree to HEAD; list shows entries (stash@{0} is the latest); pop applies and removes an entry; apply keeps it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "push -m",
+              "meaning": "stash with a description"
+            },
+            {
+              "token": "list",
+              "meaning": "see entries (stash@{0} newest)"
+            },
+            {
+              "token": "pop",
+              "meaning": "apply and remove"
+            },
+            {
+              "token": "apply",
+              "meaning": "apply and keep"
+            }
+          ],
+          "why": {
+            "idea": "Stash is a short-term shelf, not a backup.",
+            "mistake": "Forgetting stashes for weeks: they pile up unnamed; prefer a work-in-progress commit on a branch."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git stash push -m \"wip login\"",
+          "effect": "Saves your uncommitted changes as a stash entry and cleans the working tree; git stash pop brings them back.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-stash-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-stash",
+              "url": "https://git-scm.com/docs/git-stash",
+              "claim": "git stash push saves local modifications to a new stash entry and reverts the working tree to HEAD; list shows entries (stash@{0} is the latest); pop applies and removes an entry; apply keeps it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "push -m",
+              "meaning": "stash with a description"
+            },
+            {
+              "token": "list",
+              "meaning": "see entries (stash@{0} newest)"
+            },
+            {
+              "token": "pop",
+              "meaning": "apply and remove"
+            },
+            {
+              "token": "apply",
+              "meaning": "apply and keep"
+            }
+          ],
+          "why": {
+            "idea": "Stash is a short-term shelf, not a backup.",
+            "mistake": "Forgetting stashes for weeks: they pile up unnamed; prefer a work-in-progress commit on a branch."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git stash push -m \"wip login\"",
+          "effect": "Saves your uncommitted changes as a stash entry and cleans the working tree; git stash pop brings them back. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-stash-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-stash",
+              "url": "https://git-scm.com/docs/git-stash",
+              "claim": "git stash push saves local modifications to a new stash entry and reverts the working tree to HEAD; list shows entries (stash@{0} is the latest); pop applies and removes an entry; apply keeps it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "push -m",
+              "meaning": "stash with a description"
+            },
+            {
+              "token": "list",
+              "meaning": "see entries (stash@{0} newest)"
+            },
+            {
+              "token": "pop",
+              "meaning": "apply and remove"
+            },
+            {
+              "token": "apply",
+              "meaning": "apply and keep"
+            }
+          ],
+          "why": {
+            "idea": "Stash is a short-term shelf, not a backup.",
+            "mistake": "Forgetting stashes for weeks: they pile up unnamed; prefer a work-in-progress commit on a branch."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git stash push -m \"wip login\"",
+          "effect": "Saves your uncommitted changes as a stash entry and cleans the working tree; git stash pop brings them back. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-stash-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-stash",
+              "url": "https://git-scm.com/docs/git-stash",
+              "claim": "git stash push saves local modifications to a new stash entry and reverts the working tree to HEAD; list shows entries (stash@{0} is the latest); pop applies and removes an entry; apply keeps it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "push -m",
+              "meaning": "stash with a description"
+            },
+            {
+              "token": "list",
+              "meaning": "see entries (stash@{0} newest)"
+            },
+            {
+              "token": "pop",
+              "meaning": "apply and remove"
+            },
+            {
+              "token": "apply",
+              "meaning": "apply and keep"
+            }
+          ],
+          "why": {
+            "idea": "Stash is a short-term shelf, not a backup.",
+            "mistake": "Forgetting stashes for weeks: they pile up unnamed; prefer a work-in-progress commit on a branch."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-stash-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-stash-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-stash-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.pull",
+        "terminal.git.branch"
+      ]
+    },
+    {
+      "id": "terminal.git.clone",
+      "track": "terminal",
+      "moduleIds": [
+        "25"
+      ],
+      "title": "Copy a repository to my machine",
+      "formalTerm": "git clone",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "clone a repository",
+          "download a git repo",
+          "git clone over ssh",
+          "get the project code"
+        ],
+        "fr": [
+          "cloner un dépôt",
+          "récupérer un projet git"
+        ],
+        "syntax": [
+          "git clone",
+          "git clone <url> <dir>"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "first copy of a repository",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "git clone https://lab.example/team/app.git",
+          "effect": "Creates the folder app with the full history and checks out the default branch.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-clone-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-clone",
+              "url": "https://git-scm.com/docs/git-clone",
+              "claim": "git clone clones a repository into a newly created directory, creates remote-tracking branches and checks out an initial branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "clone",
+              "meaning": "copy a repository"
+            },
+            {
+              "token": "url",
+              "meaning": "HTTPS or SSH address"
+            },
+            {
+              "token": "<dir>",
+              "meaning": "optional target folder"
+            }
+          ],
+          "why": {
+            "idea": "Clone once; afterwards use git pull.",
+            "mistake": "Cloning inside another repository by accident."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "git clone https://lab.example/team/app.git",
+          "effect": "Creates the folder app with the full history and checks out the default branch.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-clone-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-clone",
+              "url": "https://git-scm.com/docs/git-clone",
+              "claim": "git clone clones a repository into a newly created directory, creates remote-tracking branches and checks out an initial branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "clone",
+              "meaning": "copy a repository"
+            },
+            {
+              "token": "url",
+              "meaning": "HTTPS or SSH address"
+            },
+            {
+              "token": "<dir>",
+              "meaning": "optional target folder"
+            }
+          ],
+          "why": {
+            "idea": "Clone once; afterwards use git pull.",
+            "mistake": "Cloning inside another repository by accident."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "git clone https://lab.example/team/app.git",
+          "effect": "Creates the folder app with the full history and checks out the default branch. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-clone-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-clone",
+              "url": "https://git-scm.com/docs/git-clone",
+              "claim": "git clone clones a repository into a newly created directory, creates remote-tracking branches and checks out an initial branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "clone",
+              "meaning": "copy a repository"
+            },
+            {
+              "token": "url",
+              "meaning": "HTTPS or SSH address"
+            },
+            {
+              "token": "<dir>",
+              "meaning": "optional target folder"
+            }
+          ],
+          "why": {
+            "idea": "Clone once; afterwards use git pull.",
+            "mistake": "Cloning inside another repository by accident."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "git clone https://lab.example/team/app.git",
+          "effect": "Creates the folder app with the full history and checks out the default branch. Same git command once Git is installed on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-25-git-clone-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Git documentation, git-clone",
+              "url": "https://git-scm.com/docs/git-clone",
+              "claim": "git clone clones a repository into a newly created directory, creates remote-tracking branches and checks out an initial branch."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "clone",
+              "meaning": "copy a repository"
+            },
+            {
+              "token": "url",
+              "meaning": "HTTPS or SSH address"
+            },
+            {
+              "token": "<dir>",
+              "meaning": "optional target folder"
+            }
+          ],
+          "why": {
+            "idea": "Clone once; afterwards use git pull.",
+            "mistake": "Cloning inside another repository by accident."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-clone-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-clone-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-25-git-clone-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.git.pull",
+        "terminal.ssh.connect"
+      ]
+    },
+    {
+      "id": "terminal.pkg.install",
+      "track": "terminal",
+      "moduleIds": [
+        "24"
+      ],
+      "title": "Install a program with the package manager",
+      "formalTerm": "System package manager",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "install a program from the terminal",
+          "apt install",
+          "brew install",
+          "winget install",
+          "find a package to install"
+        ],
+        "fr": [
+          "installer un logiciel en ligne de commande",
+          "installer un paquet"
+        ],
+        "syntax": [
+          "apt install",
+          "brew install",
+          "winget install --id",
+          "apt search",
+          "brew search",
+          "winget search"
+        ],
+        "aliases": [
+          "apt",
+          "brew",
+          "winget"
+        ]
+      },
+      "disambiguation": "system-wide programs; project libraries use pip or npm",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo apt update && sudo apt install jq",
+          "effect": "Refreshes the package lists, then installs jq and its dependencies (Debian and Ubuntu).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-install-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Debian manpages, apt(8)",
+              "url": "https://manpages.debian.org/bookworm/apt/apt.8.en.html",
+              "claim": "apt update downloads package information from all configured sources; apt upgrade installs available upgrades of installed packages; apt install, remove and purge act on packages; apt search searches package lists."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "apt update",
+              "meaning": "download package lists"
+            },
+            {
+              "token": "apt install name",
+              "meaning": "install"
+            },
+            {
+              "token": "apt search",
+              "meaning": "find a package"
+            },
+            {
+              "token": "sudo",
+              "meaning": "system changes need root"
+            }
+          ],
+          "why": {
+            "idea": "Refresh the lists before installing, or you may get outdated versions or \"not found\".",
+            "mistake": "Downloading .deb files or scripts from random sites instead of the distribution repository."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "brew install jq",
+          "effect": "Installs jq with Homebrew (install Homebrew first; it is not part of macOS).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-install-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Homebrew documentation, brew man page",
+              "url": "https://docs.brew.sh/Manpage",
+              "claim": "brew install installs a formula or cask; brew search performs a substring search of formula and cask names; brew upgrade upgrades outdated, unpinned packages; brew outdated lists them; brew update fetches the newest Homebrew and formulae; Homebrew works without sudo, and running brew with sudo lets anyone who can modify Homebrew's code run arbitrary code as root."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "brew install",
+              "meaning": "install a formula or cask"
+            },
+            {
+              "token": "brew search",
+              "meaning": "find one"
+            }
+          ],
+          "why": {
+            "idea": "Homebrew is designed to work without sudo.",
+            "mistake": "Running brew with sudo: it lets anyone who can modify Homebrew run code as root."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "winget install --id Microsoft.PowerToys -e",
+          "effect": "Installs the package with exactly that ID; winget search powertoys finds the ID.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-install-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, winget install",
+              "url": "https://learn.microsoft.com/windows/package-manager/winget/install",
+              "claim": "winget install installs an application from a query; --id limits the install to the application ID; -e/--exact uses the exact string, case-sensitive; example winget install --id Microsoft.PowerToys."
+            },
+            {
+              "title": "Microsoft Learn, winget search",
+              "url": "https://learn.microsoft.com/windows/package-manager/winget/search",
+              "claim": "winget search shows applications available for installation and identifies the string or ID needed to install them; it matches name, id, description, moniker or tags."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--id",
+              "meaning": "match the package ID"
+            },
+            {
+              "token": "-e",
+              "meaning": "exact match"
+            },
+            {
+              "token": "winget search",
+              "meaning": "find the ID"
+            }
+          ],
+          "why": {
+            "idea": "Install by exact ID to avoid picking a lookalike package.",
+            "mistake": "Installing by a vague name and getting a different package."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "winget install --id Microsoft.PowerToys -e",
+          "effect": "Same winget command from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-install-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, winget install",
+              "url": "https://learn.microsoft.com/windows/package-manager/winget/install",
+              "claim": "winget install installs an application from a query; --id limits the install to the application ID; -e/--exact uses the exact string, case-sensitive; example winget install --id Microsoft.PowerToys."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--id -e",
+              "meaning": "exact package ID"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Same as PowerShell."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-install-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-install-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-install-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-install-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-install-e",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-install-f",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.pkg.update",
+        "terminal.pkg.python-venv"
+      ]
+    },
+    {
+      "id": "terminal.pkg.update",
+      "track": "terminal",
+      "moduleIds": [
+        "24"
+      ],
+      "title": "Update installed software",
+      "formalTerm": "System upgrade",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "update all packages",
+          "apt upgrade",
+          "brew upgrade",
+          "winget upgrade all",
+          "apply software updates"
+        ],
+        "fr": [
+          "mettre à jour les paquets",
+          "mise à jour du système"
+        ],
+        "syntax": [
+          "apt update && apt upgrade",
+          "brew upgrade",
+          "winget upgrade --all"
+        ],
+        "aliases": [
+          "upgrade"
+        ]
+      },
+      "disambiguation": "upgrade what is installed",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo apt update && sudo apt upgrade",
+          "effect": "Refreshes the package lists, then upgrades the installed packages after showing what will change.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-update-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Debian manpages, apt(8)",
+              "url": "https://manpages.debian.org/bookworm/apt/apt.8.en.html",
+              "claim": "apt update downloads package information from all configured sources; apt upgrade installs available upgrades of installed packages; apt install, remove and purge act on packages; apt search searches package lists."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "update",
+              "meaning": "refresh lists only"
+            },
+            {
+              "token": "upgrade",
+              "meaning": "install the upgrades"
+            }
+          ],
+          "why": {
+            "idea": "update does not upgrade anything by itself.",
+            "mistake": "Running only apt update and believing the system is patched."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "brew update && brew upgrade",
+          "effect": "Upgrades outdated Homebrew packages; brew outdated lists them first.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-update-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Homebrew documentation, brew man page",
+              "url": "https://docs.brew.sh/Manpage",
+              "claim": "brew install installs a formula or cask; brew search performs a substring search of formula and cask names; brew upgrade upgrades outdated, unpinned packages; brew outdated lists them; brew update fetches the newest Homebrew and formulae; Homebrew works without sudo, and running brew with sudo lets anyone who can modify Homebrew's code run arbitrary code as root."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "brew outdated",
+              "meaning": "what would change"
+            },
+            {
+              "token": "brew upgrade",
+              "meaning": "upgrade them"
+            }
+          ],
+          "why": {
+            "idea": "macOS system updates are separate (System Settings).",
+            "mistake": "Expecting brew upgrade to update macOS itself."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "winget upgrade --all",
+          "effect": "Upgrades every installed application that has an update; winget upgrade alone lists them.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-update-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, winget upgrade",
+              "url": "https://learn.microsoft.com/windows/package-manager/winget/upgrade",
+              "claim": "winget upgrade without arguments shows all available upgrades; winget upgrade --all upgrades all installed applications that have an available update."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "winget upgrade",
+              "meaning": "list available upgrades"
+            },
+            {
+              "token": "--all",
+              "meaning": "upgrade all of them"
+            }
+          ],
+          "why": {
+            "idea": "List first, then upgrade.",
+            "mistake": "Running --all on a machine where an app must stay pinned to a version."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "winget upgrade --all",
+          "effect": "Same from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-update-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, winget upgrade",
+              "url": "https://learn.microsoft.com/windows/package-manager/winget/upgrade",
+              "claim": "winget upgrade without arguments shows all available upgrades; winget upgrade --all upgrades all installed applications that have an available update."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--all",
+              "meaning": "upgrade everything"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Same as PowerShell."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-update-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-update-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-update-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.pkg.install"
+      ]
+    },
+    {
+      "id": "terminal.pkg.python-venv",
+      "track": "terminal",
+      "moduleIds": [
+        "24"
+      ],
+      "title": "Install Python packages in a virtual environment",
+      "formalTerm": "venv + pip",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "create a python virtual environment",
+          "pip install requirements",
+          "activate venv",
+          "install python packages for a project"
+        ],
+        "fr": [
+          "créer un environnement virtuel python",
+          "installer les dépendances python"
+        ],
+        "syntax": [
+          "python -m venv .venv",
+          "source .venv/bin/activate",
+          "python -m pip install -r requirements.txt",
+          ".venv\\Scripts\\Activate.ps1"
+        ],
+        "aliases": [
+          "venv",
+          "pip"
+        ]
+      },
+      "disambiguation": "per-project Python libraries",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "python3 -m venv .venv && source .venv/bin/activate && python -m pip install -r requirements.txt",
+          "effect": "Creates .venv, activates it in this shell and installs the project requirements into it; deactivate leaves it.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-python-venv-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python documentation, venv",
+              "url": "https://docs.python.org/3/library/venv.html",
+              "claim": "python -m venv <dir> creates a virtual environment; activate with source <venv>/bin/activate (bash/zsh), <venv>\\Scripts\\activate.bat (cmd.exe) or <venv>\\Scripts\\Activate.ps1 (PowerShell, may require Set-ExecutionPolicy RemoteSigned -Scope CurrentUser); deactivate leaves it."
+            },
+            {
+              "title": "pip documentation, pip install",
+              "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+              "claim": "Usage is python -m pip install <requirement> or -r <requirements file> on Unix/macOS and py -m pip install … on Windows."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-m venv .venv",
+              "meaning": "create the environment"
+            },
+            {
+              "token": "source …/activate",
+              "meaning": "use it in this shell"
+            },
+            {
+              "token": "python -m pip",
+              "meaning": "the pip of the active Python"
+            },
+            {
+              "token": "-r file",
+              "meaning": "install from a requirements file"
+            }
+          ],
+          "why": {
+            "idea": "One environment per project keeps versions from colliding.",
+            "mistake": "Running sudo pip install into the system Python."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "python3 -m venv .venv && source .venv/bin/activate && python -m pip install -r requirements.txt",
+          "effect": "Same steps in zsh.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-python-venv-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python documentation, venv",
+              "url": "https://docs.python.org/3/library/venv.html",
+              "claim": "python -m venv <dir> creates a virtual environment; activate with source <venv>/bin/activate (bash/zsh), <venv>\\Scripts\\activate.bat (cmd.exe) or <venv>\\Scripts\\Activate.ps1 (PowerShell, may require Set-ExecutionPolicy RemoteSigned -Scope CurrentUser); deactivate leaves it."
+            },
+            {
+              "title": "pip documentation, pip install",
+              "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+              "claim": "Usage is python -m pip install <requirement> or -r <requirements file> on Unix/macOS and py -m pip install … on Windows."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "source …/activate",
+              "meaning": "activate (bash/zsh)"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Installing packages globally with the system python3."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "py -m venv .venv; .\\.venv\\Scripts\\Activate.ps1; py -m pip install -r requirements.txt",
+          "effect": "Creates and activates the environment in PowerShell, then installs the requirements.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-python-venv-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python documentation, venv",
+              "url": "https://docs.python.org/3/library/venv.html",
+              "claim": "python -m venv <dir> creates a virtual environment; activate with source <venv>/bin/activate (bash/zsh), <venv>\\Scripts\\activate.bat (cmd.exe) or <venv>\\Scripts\\Activate.ps1 (PowerShell, may require Set-ExecutionPolicy RemoteSigned -Scope CurrentUser); deactivate leaves it."
+            },
+            {
+              "title": "pip documentation, pip install",
+              "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+              "claim": "Usage is python -m pip install <requirement> or -r <requirements file> on Unix/macOS and py -m pip install … on Windows."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Activate.ps1",
+              "meaning": "PowerShell activation script"
+            },
+            {
+              "token": "py -m pip",
+              "meaning": "pip through the Windows launcher"
+            }
+          ],
+          "why": {
+            "idea": "Activation may need Set-ExecutionPolicy RemoteSigned -Scope CurrentUser.",
+            "mistake": "Getting a script execution error and disabling security entirely instead of using RemoteSigned for the current user."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "py -m venv .venv && .venv\\Scripts\\activate.bat && py -m pip install -r requirements.txt",
+          "effect": "Same steps in cmd.exe with activate.bat.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-python-venv-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Python documentation, venv",
+              "url": "https://docs.python.org/3/library/venv.html",
+              "claim": "python -m venv <dir> creates a virtual environment; activate with source <venv>/bin/activate (bash/zsh), <venv>\\Scripts\\activate.bat (cmd.exe) or <venv>\\Scripts\\Activate.ps1 (PowerShell, may require Set-ExecutionPolicy RemoteSigned -Scope CurrentUser); deactivate leaves it."
+            },
+            {
+              "title": "pip documentation, pip install",
+              "url": "https://pip.pypa.io/en/stable/cli/pip_install/",
+              "claim": "Usage is python -m pip install <requirement> or -r <requirements file> on Unix/macOS and py -m pip install … on Windows."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "activate.bat",
+              "meaning": "cmd.exe activation script"
+            }
+          ],
+          "why": {
+            "idea": "Each shell has its own activation script.",
+            "mistake": "Running Activate.ps1 from cmd.exe."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-python-venv-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-python-venv-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-python-venv-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.pkg.npm",
+        "terminal.script.policy"
+      ]
+    },
+    {
+      "id": "terminal.pkg.npm",
+      "track": "terminal",
+      "moduleIds": [
+        "24"
+      ],
+      "title": "Install a Node.js project's dependencies",
+      "formalTerm": "npm install vs npm ci",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "install node dependencies",
+          "npm install vs npm ci",
+          "add a dev dependency",
+          "reproducible install in ci"
+        ],
+        "fr": [
+          "installer les dépendances node",
+          "différence npm install et npm ci"
+        ],
+        "syntax": [
+          "npm install",
+          "npm ci",
+          "npm install -D"
+        ],
+        "aliases": [
+          "npm i"
+        ]
+      },
+      "disambiguation": "per-project JavaScript libraries",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "npm ci",
+          "effect": "Installs exactly what package-lock.json lists, after deleting node_modules; fails if the lock and package.json disagree.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-npm-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "npm documentation, npm ci",
+              "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci",
+              "claim": "npm ci is meant for automated environments; it requires package-lock.json, exits with an error if it does not match package.json, removes an existing node_modules first and never writes to package.json or the lock file."
+            },
+            {
+              "title": "npm documentation, npm install",
+              "url": "https://docs.npmjs.com/cli/v10/commands/npm-install",
+              "claim": "npm install with no arguments installs the dependencies into the local node_modules folder; -D/--save-dev records a package in devDependencies."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "npm ci",
+              "meaning": "clean, locked install (CI, fresh clones)"
+            },
+            {
+              "token": "npm install",
+              "meaning": "install and possibly update the lock"
+            },
+            {
+              "token": "-D",
+              "meaning": "save as devDependency"
+            }
+          ],
+          "why": {
+            "idea": "ci for reproducible builds; install when you change dependencies.",
+            "mistake": "Running npm install on a build server and committing a silently changed lock file."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "npm ci",
+          "effect": "Same npm on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-npm-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "npm documentation, npm ci",
+              "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci",
+              "claim": "npm ci is meant for automated environments; it requires package-lock.json, exits with an error if it does not match package.json, removes an existing node_modules first and never writes to package.json or the lock file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "npm ci",
+              "meaning": "locked install"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "npm ci",
+          "effect": "Same npm in PowerShell.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-npm-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "npm documentation, npm ci",
+              "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci",
+              "claim": "npm ci is meant for automated environments; it requires package-lock.json, exits with an error if it does not match package.json, removes an existing node_modules first and never writes to package.json or the lock file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "npm ci",
+              "meaning": "locked install"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "npm ci",
+          "effect": "Same npm in cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-24-pkg-npm-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "npm documentation, npm ci",
+              "url": "https://docs.npmjs.com/cli/v10/commands/npm-ci",
+              "claim": "npm ci is meant for automated environments; it requires package-lock.json, exits with an error if it does not match package.json, removes an existing node_modules first and never writes to package.json or the lock file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "npm ci",
+              "meaning": "locked install"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-npm-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-npm-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-24-pkg-npm-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.pkg.python-venv"
+      ]
+    },
+    {
+      "id": "terminal.docker.ps",
+      "track": "terminal",
+      "moduleIds": [
+        "26"
+      ],
+      "title": "List containers",
+      "formalTerm": "docker ps",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "list running containers",
+          "docker ps all",
+          "is my container running",
+          "show stopped containers"
+        ],
+        "fr": [
+          "lister les conteneurs",
+          "conteneurs arrêtés"
+        ],
+        "syntax": [
+          "docker ps",
+          "docker ps -a"
+        ],
+        "aliases": [
+          "docker container ls"
+        ]
+      },
+      "disambiguation": "containers, not host processes",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "docker ps -a",
+          "effect": "Lists all containers, including stopped ones, with ID, image, status and ports.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-ps-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container ls (docker ps)",
+              "url": "https://docs.docker.com/reference/cli/docker/container/ls/",
+              "claim": "docker ps only shows running containers by default; -a/--all shows all containers; -f filters."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ps",
+              "meaning": "list containers (running only by default)"
+            },
+            {
+              "token": "-a",
+              "meaning": "include stopped ones"
+            },
+            {
+              "token": "-f",
+              "meaning": "filter"
+            }
+          ],
+          "why": {
+            "idea": "A container that crashed is stopped, not gone: -a shows it.",
+            "mistake": "Running docker ps without -a and concluding the container never existed."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "docker ps -a",
+          "effect": "Lists all containers, including stopped ones, with ID, image, status and ports. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-ps-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container ls (docker ps)",
+              "url": "https://docs.docker.com/reference/cli/docker/container/ls/",
+              "claim": "docker ps only shows running containers by default; -a/--all shows all containers; -f filters."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ps",
+              "meaning": "list containers (running only by default)"
+            },
+            {
+              "token": "-a",
+              "meaning": "include stopped ones"
+            },
+            {
+              "token": "-f",
+              "meaning": "filter"
+            }
+          ],
+          "why": {
+            "idea": "A container that crashed is stopped, not gone: -a shows it.",
+            "mistake": "Running docker ps without -a and concluding the container never existed."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "docker ps -a",
+          "effect": "Lists all containers, including stopped ones, with ID, image, status and ports. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-ps-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container ls (docker ps)",
+              "url": "https://docs.docker.com/reference/cli/docker/container/ls/",
+              "claim": "docker ps only shows running containers by default; -a/--all shows all containers; -f filters."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ps",
+              "meaning": "list containers (running only by default)"
+            },
+            {
+              "token": "-a",
+              "meaning": "include stopped ones"
+            },
+            {
+              "token": "-f",
+              "meaning": "filter"
+            }
+          ],
+          "why": {
+            "idea": "A container that crashed is stopped, not gone: -a shows it.",
+            "mistake": "Running docker ps without -a and concluding the container never existed."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "docker ps -a",
+          "effect": "Lists all containers, including stopped ones, with ID, image, status and ports. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-ps-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container ls (docker ps)",
+              "url": "https://docs.docker.com/reference/cli/docker/container/ls/",
+              "claim": "docker ps only shows running containers by default; -a/--all shows all containers; -f filters."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ps",
+              "meaning": "list containers (running only by default)"
+            },
+            {
+              "token": "-a",
+              "meaning": "include stopped ones"
+            },
+            {
+              "token": "-f",
+              "meaning": "filter"
+            }
+          ],
+          "why": {
+            "idea": "A container that crashed is stopped, not gone: -a shows it.",
+            "mistake": "Running docker ps without -a and concluding the container never existed."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-ps-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-ps-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-ps-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.docker.logs",
+        "terminal.proc.list"
+      ]
+    },
+    {
+      "id": "terminal.docker.logs",
+      "track": "terminal",
+      "moduleIds": [
+        "26"
+      ],
+      "title": "Read a container's logs",
+      "formalTerm": "docker logs",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "show container logs",
+          "follow docker logs",
+          "why did my container exit",
+          "last lines of a container log"
+        ],
+        "fr": [
+          "logs d'un conteneur",
+          "suivre les logs docker"
+        ],
+        "syntax": [
+          "docker logs",
+          "docker logs -f",
+          "docker logs --tail"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "container output; host services use journalctl",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "docker logs --tail 100 -f web",
+          "effect": "Prints the last 100 log lines of the container web and keeps following new ones.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-logs-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container logs",
+              "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+              "claim": "-f/--follow keeps streaming new output from the container's STDOUT and STDERR; -n/--tail sets the number of lines from the end; --since shows logs since a timestamp or relative time such as 42m."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--tail 100",
+              "meaning": "last lines only (-n)"
+            },
+            {
+              "token": "-f",
+              "meaning": "follow"
+            },
+            {
+              "token": "--since 10m",
+              "meaning": "recent window"
+            }
+          ],
+          "why": {
+            "idea": "Containers log to stdout/stderr; docker logs reads that stream.",
+            "mistake": "Dumping the whole log of a long-running container without --tail."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "docker logs --tail 100 -f web",
+          "effect": "Prints the last 100 log lines of the container web and keeps following new ones. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-logs-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container logs",
+              "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+              "claim": "-f/--follow keeps streaming new output from the container's STDOUT and STDERR; -n/--tail sets the number of lines from the end; --since shows logs since a timestamp or relative time such as 42m."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--tail 100",
+              "meaning": "last lines only (-n)"
+            },
+            {
+              "token": "-f",
+              "meaning": "follow"
+            },
+            {
+              "token": "--since 10m",
+              "meaning": "recent window"
+            }
+          ],
+          "why": {
+            "idea": "Containers log to stdout/stderr; docker logs reads that stream.",
+            "mistake": "Dumping the whole log of a long-running container without --tail."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "docker logs --tail 100 -f web",
+          "effect": "Prints the last 100 log lines of the container web and keeps following new ones. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-logs-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container logs",
+              "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+              "claim": "-f/--follow keeps streaming new output from the container's STDOUT and STDERR; -n/--tail sets the number of lines from the end; --since shows logs since a timestamp or relative time such as 42m."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--tail 100",
+              "meaning": "last lines only (-n)"
+            },
+            {
+              "token": "-f",
+              "meaning": "follow"
+            },
+            {
+              "token": "--since 10m",
+              "meaning": "recent window"
+            }
+          ],
+          "why": {
+            "idea": "Containers log to stdout/stderr; docker logs reads that stream.",
+            "mistake": "Dumping the whole log of a long-running container without --tail."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "docker logs --tail 100 -f web",
+          "effect": "Prints the last 100 log lines of the container web and keeps following new ones. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-logs-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container logs",
+              "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+              "claim": "-f/--follow keeps streaming new output from the container's STDOUT and STDERR; -n/--tail sets the number of lines from the end; --since shows logs since a timestamp or relative time such as 42m."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "--tail 100",
+              "meaning": "last lines only (-n)"
+            },
+            {
+              "token": "-f",
+              "meaning": "follow"
+            },
+            {
+              "token": "--since 10m",
+              "meaning": "recent window"
+            }
+          ],
+          "why": {
+            "idea": "Containers log to stdout/stderr; docker logs reads that stream.",
+            "mistake": "Dumping the whole log of a long-running container without --tail."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-logs-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-logs-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-logs-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.docker.ps",
+        "terminal.logs.journal"
+      ]
+    },
+    {
+      "id": "terminal.docker.exec",
+      "track": "terminal",
+      "moduleIds": [
+        "26"
+      ],
+      "title": "Open a shell inside a running container",
+      "formalTerm": "docker exec",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "get a shell in a container",
+          "docker exec bash",
+          "run a command inside a container",
+          "enter a docker container"
+        ],
+        "fr": [
+          "ouvrir un shell dans un conteneur",
+          "exécuter une commande dans un conteneur"
+        ],
+        "syntax": [
+          "docker exec -it",
+          "docker exec -it … sh"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "into a running container",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "docker exec -it web sh",
+          "effect": "Starts an interactive sh inside the running container web.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-exec-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container exec",
+              "url": "https://docs.docker.com/reference/cli/docker/container/exec/",
+              "claim": "docker exec runs a new command in a running container, only while its primary process (PID 1) runs; -i keeps STDIN open, -t allocates a pseudo-TTY; a chained command needs a shell: docker exec -it my_container sh -c \"echo a && echo b\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-i",
+              "meaning": "keep stdin open"
+            },
+            {
+              "token": "-t",
+              "meaning": "allocate a terminal"
+            },
+            {
+              "token": "web",
+              "meaning": "container name or ID"
+            },
+            {
+              "token": "sh",
+              "meaning": "command to run (bash if the image has it)"
+            }
+          ],
+          "why": {
+            "idea": "exec adds a process to a container that is already running; it only runs while the container's main process (PID 1) runs.",
+            "mistake": "Chaining commands without a shell: docker exec -it web \"a && b\" fails; use sh -c \"a && b\"."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "docker exec -it web sh",
+          "effect": "Starts an interactive sh inside the running container web. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-exec-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container exec",
+              "url": "https://docs.docker.com/reference/cli/docker/container/exec/",
+              "claim": "docker exec runs a new command in a running container, only while its primary process (PID 1) runs; -i keeps STDIN open, -t allocates a pseudo-TTY; a chained command needs a shell: docker exec -it my_container sh -c \"echo a && echo b\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-i",
+              "meaning": "keep stdin open"
+            },
+            {
+              "token": "-t",
+              "meaning": "allocate a terminal"
+            },
+            {
+              "token": "web",
+              "meaning": "container name or ID"
+            },
+            {
+              "token": "sh",
+              "meaning": "command to run (bash if the image has it)"
+            }
+          ],
+          "why": {
+            "idea": "exec adds a process to a container that is already running; it only runs while the container's main process (PID 1) runs.",
+            "mistake": "Chaining commands without a shell: docker exec -it web \"a && b\" fails; use sh -c \"a && b\"."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "docker exec -it web sh",
+          "effect": "Starts an interactive sh inside the running container web. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-exec-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container exec",
+              "url": "https://docs.docker.com/reference/cli/docker/container/exec/",
+              "claim": "docker exec runs a new command in a running container, only while its primary process (PID 1) runs; -i keeps STDIN open, -t allocates a pseudo-TTY; a chained command needs a shell: docker exec -it my_container sh -c \"echo a && echo b\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-i",
+              "meaning": "keep stdin open"
+            },
+            {
+              "token": "-t",
+              "meaning": "allocate a terminal"
+            },
+            {
+              "token": "web",
+              "meaning": "container name or ID"
+            },
+            {
+              "token": "sh",
+              "meaning": "command to run (bash if the image has it)"
+            }
+          ],
+          "why": {
+            "idea": "exec adds a process to a container that is already running; it only runs while the container's main process (PID 1) runs.",
+            "mistake": "Chaining commands without a shell: docker exec -it web \"a && b\" fails; use sh -c \"a && b\"."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "docker exec -it web sh",
+          "effect": "Starts an interactive sh inside the running container web. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-exec-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker container exec",
+              "url": "https://docs.docker.com/reference/cli/docker/container/exec/",
+              "claim": "docker exec runs a new command in a running container, only while its primary process (PID 1) runs; -i keeps STDIN open, -t allocates a pseudo-TTY; a chained command needs a shell: docker exec -it my_container sh -c \"echo a && echo b\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-i",
+              "meaning": "keep stdin open"
+            },
+            {
+              "token": "-t",
+              "meaning": "allocate a terminal"
+            },
+            {
+              "token": "web",
+              "meaning": "container name or ID"
+            },
+            {
+              "token": "sh",
+              "meaning": "command to run (bash if the image has it)"
+            }
+          ],
+          "why": {
+            "idea": "exec adds a process to a container that is already running; it only runs while the container's main process (PID 1) runs.",
+            "mistake": "Chaining commands without a shell: docker exec -it web \"a && b\" fails; use sh -c \"a && b\"."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-exec-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-exec-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-exec-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.docker.ps"
+      ]
+    },
+    {
+      "id": "terminal.docker.compose",
+      "track": "terminal",
+      "moduleIds": [
+        "26"
+      ],
+      "title": "Start a multi-container app",
+      "formalTerm": "docker compose up",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "start docker compose in background",
+          "docker compose up -d",
+          "rebuild and start containers",
+          "run the stack"
+        ],
+        "fr": [
+          "démarrer docker compose",
+          "lancer les conteneurs en arrière-plan"
+        ],
+        "syntax": [
+          "docker compose up -d",
+          "docker compose up --build",
+          "docker compose down"
+        ],
+        "aliases": [
+          "docker-compose"
+        ]
+      },
+      "disambiguation": "whole application stack from compose.yaml",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "docker compose up -d --build",
+          "effect": "Builds images if needed, then creates and starts every service in the background.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-compose-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker compose up",
+              "url": "https://docs.docker.com/reference/cli/docker/compose/up/",
+              "claim": "docker compose up builds, (re)creates, starts and attaches to containers for a service; when the command exits all containers are stopped; --detach (-d) runs them in the background and leaves them running; --build builds images first; changed configuration makes it recreate containers, preserving mounted volumes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "up",
+              "meaning": "create and start services"
+            },
+            {
+              "token": "-d",
+              "meaning": "detached: keep running in background"
+            },
+            {
+              "token": "--build",
+              "meaning": "build images first"
+            }
+          ],
+          "why": {
+            "idea": "Without -d, stopping the command stops all the containers.",
+            "mistake": "Closing the terminal of a foreground compose up and wondering why the app stopped."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "docker compose up -d --build",
+          "effect": "Builds images if needed, then creates and starts every service in the background. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-compose-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker compose up",
+              "url": "https://docs.docker.com/reference/cli/docker/compose/up/",
+              "claim": "docker compose up builds, (re)creates, starts and attaches to containers for a service; when the command exits all containers are stopped; --detach (-d) runs them in the background and leaves them running; --build builds images first; changed configuration makes it recreate containers, preserving mounted volumes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "up",
+              "meaning": "create and start services"
+            },
+            {
+              "token": "-d",
+              "meaning": "detached: keep running in background"
+            },
+            {
+              "token": "--build",
+              "meaning": "build images first"
+            }
+          ],
+          "why": {
+            "idea": "Without -d, stopping the command stops all the containers.",
+            "mistake": "Closing the terminal of a foreground compose up and wondering why the app stopped."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "docker compose up -d --build",
+          "effect": "Builds images if needed, then creates and starts every service in the background. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-compose-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker compose up",
+              "url": "https://docs.docker.com/reference/cli/docker/compose/up/",
+              "claim": "docker compose up builds, (re)creates, starts and attaches to containers for a service; when the command exits all containers are stopped; --detach (-d) runs them in the background and leaves them running; --build builds images first; changed configuration makes it recreate containers, preserving mounted volumes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "up",
+              "meaning": "create and start services"
+            },
+            {
+              "token": "-d",
+              "meaning": "detached: keep running in background"
+            },
+            {
+              "token": "--build",
+              "meaning": "build images first"
+            }
+          ],
+          "why": {
+            "idea": "Without -d, stopping the command stops all the containers.",
+            "mistake": "Closing the terminal of a foreground compose up and wondering why the app stopped."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "docker compose up -d --build",
+          "effect": "Builds images if needed, then creates and starts every service in the background. Same docker command on this shell (Docker Desktop on macOS and Windows).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-26-docker-compose-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Docker docs, docker compose up",
+              "url": "https://docs.docker.com/reference/cli/docker/compose/up/",
+              "claim": "docker compose up builds, (re)creates, starts and attaches to containers for a service; when the command exits all containers are stopped; --detach (-d) runs them in the background and leaves them running; --build builds images first; changed configuration makes it recreate containers, preserving mounted volumes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "up",
+              "meaning": "create and start services"
+            },
+            {
+              "token": "-d",
+              "meaning": "detached: keep running in background"
+            },
+            {
+              "token": "--build",
+              "meaning": "build images first"
+            }
+          ],
+          "why": {
+            "idea": "Without -d, stopping the command stops all the containers.",
+            "mistake": "Closing the terminal of a foreground compose up and wondering why the app stopped."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-compose-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-compose-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-26-docker-compose-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.docker.logs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2922 @@
+{
+  "track": "terminal",
+  "skills": [
+    {
+      "id": "terminal.net.ip",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "What is my IP address?",
+      "formalTerm": "Interface addresses",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "what is my ip address",
+          "show network interfaces",
+          "ip a",
+          "ipconfig all",
+          "which address does this machine have"
+        ],
+        "fr": [
+          "quelle est mon adresse ip",
+          "afficher les interfaces réseau"
+        ],
+        "syntax": [
+          "ip a",
+          "ip address show",
+          "ifconfig",
+          "Get-NetIPAddress",
+          "ipconfig /all"
+        ],
+        "aliases": [
+          "ipconfig",
+          "ifconfig"
+        ]
+      },
+      "disambiguation": "local interface addresses, not your public internet address",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ip address show",
+          "effect": "Lists each interface (lo, eth0, wlan0…) with its IPv4 and IPv6 addresses; ip a is the short form.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, ip-address(8)",
+              "url": "https://man7.org/linux/man-pages/man8/ip-address.8.html",
+              "claim": "ip address show looks at protocol (IPv4 or IPv6) addresses attached to network devices; ip address show dev eth0 limits it to one device."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ip",
+              "meaning": "iproute2 tool"
+            },
+            {
+              "token": "address show",
+              "meaning": "addresses per device"
+            },
+            {
+              "token": "dev eth0",
+              "meaning": "only one interface"
+            }
+          ],
+          "why": {
+            "idea": "An interface can carry several addresses; 127.0.0.1 is loopback.",
+            "mistake": "Taking 127.0.0.1 (loopback) for the machine's network address."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ifconfig en0",
+          "effect": "Shows the configuration of interface en0, including its inet (IPv4) address.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, ifconfig(8) (BSD ifconfig, as on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8",
+              "claim": "ifconfig assigns addresses to network interfaces and configures or displays interface parameters."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ifconfig",
+              "meaning": "BSD interface tool"
+            },
+            {
+              "token": "en0",
+              "meaning": "interface name (varies by Mac)"
+            }
+          ],
+          "why": {
+            "idea": "BSD ifconfig is still the standard on macOS.",
+            "mistake": "Typing ip a on macOS: iproute2 is not part of macOS."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-NetIPAddress -AddressFamily IPv4",
+          "effect": "Lists IPv4 addresses with their interface alias and prefix length.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-NetIPAddress",
+              "url": "https://learn.microsoft.com/powershell/module/nettcpip/get-netipaddress",
+              "claim": "Get-NetIPAddress gets the IP address configuration (IPv4 and IPv6 addresses and their interfaces); -AddressFamily filters by family."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-NetIPAddress",
+              "meaning": "IP configuration as objects"
+            },
+            {
+              "token": "-AddressFamily IPv4",
+              "meaning": "IPv4 only"
+            }
+          ],
+          "why": {
+            "idea": "Objects: filter by InterfaceAlias if needed.",
+            "mistake": "Reading the public address here: behind NAT it is a private one."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "ipconfig /all",
+          "effect": "Shows the full TCP/IP configuration for all adapters: addresses, gateway, DNS servers, DHCP.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ip-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, ipconfig",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig",
+              "claim": "ipconfig /all displays the full TCP/IP configuration for all adapters; /flushdns flushes and resets the DNS client resolver cache."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ipconfig",
+              "meaning": "IP configuration"
+            },
+            {
+              "token": "/all",
+              "meaning": "full details"
+            }
+          ],
+          "why": {
+            "idea": "ipconfig alone is the short version.",
+            "mistake": "Forgetting /all and missing the DNS servers."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ip-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ip-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ip-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.ping",
+        "terminal.net.dns"
+      ]
+    },
+    {
+      "id": "terminal.net.ping",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Can I reach that machine?",
+      "formalTerm": "ICMP echo (ping)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "is the server reachable",
+          "ping a host",
+          "test network connectivity",
+          "ping only 4 times"
+        ],
+        "fr": [
+          "tester la connexion réseau",
+          "pinguer un serveur",
+          "le serveur répond-il"
+        ],
+        "syntax": [
+          "ping",
+          "ping -c 4",
+          "Test-Connection",
+          "ping /n"
+        ],
+        "aliases": [
+          "ping"
+        ]
+      },
+      "disambiguation": "basic reachability; a specific port is a different test",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ping -c 4 192.0.2.10",
+          "effect": "Sends 4 echo requests and prints round-trip times and a summary.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ping-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, ping(8)",
+              "url": "https://man7.org/linux/man-pages/man8/ping.8.html",
+              "claim": "-c count stops after sending count ECHO_REQUEST packets; when the packets have been sent or the program is terminated with SIGINT, a brief summary is displayed."
+            },
+            {
+              "title": "Microsoft Learn, ping",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/ping",
+              "claim": "ping verifies IP-level connectivity by sending ICMP echo Request messages; /n sets the count (default 4); /t pings until interrupted; if pinging the IP works but the name does not, you may have a name resolution problem."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ping",
+              "meaning": "ICMP echo"
+            },
+            {
+              "token": "-c 4",
+              "meaning": "stop after 4 packets"
+            },
+            {
+              "token": "Ctrl+C",
+              "meaning": "stop and show the summary"
+            }
+          ],
+          "why": {
+            "idea": "Ping the IP first, then the name: if only the name fails, it is DNS.",
+            "mistake": "Concluding the host is down when ping fails: many firewalls drop ICMP; test the port instead."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ping -c 4 192.0.2.10",
+          "effect": "Same; without -c it runs until interrupted.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ping-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, ping(8)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=ping&sektion=8",
+              "claim": "-c count stops after sending (and receiving) count packets; if -c is not specified, ping operates until interrupted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-c 4",
+              "meaning": "count"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Forgetting -c in a script: it never ends."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Test-Connection 192.0.2.10 -Count 4",
+          "effect": "Sends 4 pings and returns the replies as objects.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ping-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Test-Connection",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/test-connection",
+              "claim": "Test-Connection sends ICMP echo requests (pings) and returns the replies; -Count sets the number of requests, 4 by default; -TcpPort tests a TCP connection to that port on the target."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Test-Connection",
+              "meaning": "PowerShell ping"
+            },
+            {
+              "token": "-Count 4",
+              "meaning": "number of requests (default 4)"
+            }
+          ],
+          "why": {
+            "idea": "ping.exe also works in PowerShell.",
+            "mistake": "Treating a failed ping as proof the service is down."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "ping 192.0.2.10",
+          "effect": "Sends 4 echo requests by default; /t pings until interrupted, /n sets the count.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ping-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, ping",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/ping",
+              "claim": "ping verifies IP-level connectivity by sending ICMP echo Request messages; /n sets the count (default 4); /t pings until interrupted; if pinging the IP works but the name does not, you may have a name resolution problem."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ping",
+              "meaning": "ICMP echo"
+            },
+            {
+              "token": "/n 10",
+              "meaning": "count"
+            },
+            {
+              "token": "/t",
+              "meaning": "until Ctrl+C"
+            }
+          ],
+          "why": {
+            "idea": "Windows defaults to 4, Linux to forever.",
+            "mistake": "Using -c on Windows: the count switch is /n."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ping-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ping-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ping-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.route",
+        "terminal.net.port-test"
+      ]
+    },
+    {
+      "id": "terminal.net.route",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Where does the connection get lost?",
+      "formalTerm": "Route tracing",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "trace the route to a host",
+          "where does the connection stop",
+          "traceroute vs tracert",
+          "show network hops"
+        ],
+        "fr": [
+          "tracer la route",
+          "où se perd la connexion"
+        ],
+        "syntax": [
+          "traceroute",
+          "tracert",
+          "traceroute -n",
+          "Test-NetConnection -TraceRoute"
+        ],
+        "aliases": [
+          "tracert",
+          "traceroute"
+        ]
+      },
+      "disambiguation": "path through routers",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "traceroute -n 192.0.2.10",
+          "effect": "Lists each router hop with timings, numeric only (faster).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-route-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, traceroute(8)",
+              "url": "https://man7.org/linux/man-pages/man8/traceroute.8.html",
+              "claim": "traceroute tracks the route packets take to a host using the TTL field and ICMP TIME_EXCEEDED replies from each gateway; probes are UDP datagrams by default; -I uses ICMP ECHO; -n prints addresses numerically."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "traceroute",
+              "meaning": "hop-by-hop path"
+            },
+            {
+              "token": "-n",
+              "meaning": "no reverse DNS"
+            },
+            {
+              "token": "-I",
+              "meaning": "use ICMP instead of UDP"
+            }
+          ],
+          "why": {
+            "idea": "Look for where the timeouts start, not for a single * line.",
+            "mistake": "Reading * * * as a failure: many routers simply do not answer probes."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "traceroute -n 192.0.2.10",
+          "effect": "BSD traceroute, UDP probes by default.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-route-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "FreeBSD manual, traceroute(8)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=traceroute&sektion=8",
+              "claim": "traceroute uses UDP probes by default; -I uses ICMP ECHO instead; -n prints hop addresses numerically."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-n",
+              "meaning": "numeric"
+            },
+            {
+              "token": "-I",
+              "meaning": "ICMP probes"
+            }
+          ],
+          "why": {
+            "idea": "Same idea as Linux.",
+            "mistake": "Expecting tracert on macOS."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "tracert -d 192.0.2.10",
+          "effect": "Runs the Windows tracer from PowerShell; -d skips name resolution.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-route-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, tracert",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/tracert",
+              "claim": "tracert determines the path to a destination by sending ICMP echo Requests with increasing TTL values; /d stops resolving router addresses to names, which speeds up the results."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "tracert",
+              "meaning": "route tracing (ICMP)"
+            },
+            {
+              "token": "-d",
+              "meaning": "no names"
+            }
+          ],
+          "why": {
+            "idea": "tracert works the same from PowerShell.",
+            "mistake": "Typing traceroute on Windows."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "tracert /d 192.0.2.10",
+          "effect": "Traces the path with ICMP echo requests of increasing TTL.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-route-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, tracert",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/tracert",
+              "claim": "tracert determines the path to a destination by sending ICMP echo Requests with increasing TTL values; /d stops resolving router addresses to names, which speeds up the results."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/d",
+              "meaning": "do not resolve router names"
+            }
+          ],
+          "why": {
+            "idea": "Windows uses ICMP, Linux UDP by default: firewalls can treat them differently.",
+            "mistake": "Waiting for name lookups: use /d."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-route-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-route-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-route-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.ping"
+      ]
+    },
+    {
+      "id": "terminal.net.ports",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Which ports are listening, and by whom?",
+      "formalTerm": "Listening sockets",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which ports are open on this machine",
+          "what is listening on port 8080",
+          "port already in use",
+          "ss -tulpn",
+          "netstat listening ports"
+        ],
+        "fr": [
+          "quels ports sont ouverts",
+          "qui écoute sur le port 8080",
+          "port déjà utilisé"
+        ],
+        "syntax": [
+          "ss -tulpn",
+          "netstat -ano",
+          "lsof -i",
+          "Get-NetTCPConnection -State Listen"
+        ],
+        "aliases": [
+          "netstat",
+          "ss"
+        ]
+      },
+      "disambiguation": "local listening sockets; testing a remote port is nc or Test-NetConnection",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo ss -tulpn",
+          "effect": "Lists listening TCP and UDP sockets with numeric ports and the owning process.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ports-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, ss(8)",
+              "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
+              "claim": "ss dumps socket statistics: -t TCP, -u UDP, -l listening sockets only, -n no service name resolution, -p show processes using sockets."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-t -u",
+              "meaning": "TCP and UDP"
+            },
+            {
+              "token": "-l",
+              "meaning": "listening only"
+            },
+            {
+              "token": "-p",
+              "meaning": "process using the socket"
+            },
+            {
+              "token": "-n",
+              "meaning": "numeric ports"
+            },
+            {
+              "token": "sudo",
+              "meaning": "to see processes of other users"
+            }
+          ],
+          "why": {
+            "idea": "Address 0.0.0.0 or [::] means all interfaces; 127.0.0.1 means local only.",
+            "mistake": "Reading 127.0.0.1:5432 as reachable from other machines: it listens on loopback only."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo lsof -nP -iTCP -sTCP:LISTEN",
+          "effect": "Lists listening TCP sockets with command, PID and numeric port.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ports-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, lsof(8)",
+              "url": "https://man7.org/linux/man-pages/man8/lsof.8.html",
+              "claim": "lsof lists open files including network files; -iTCP -sTCP:LISTEN lists only TCP sockets in LISTEN state; -n inhibits host name conversion and -P port name conversion."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-iTCP -sTCP:LISTEN",
+              "meaning": "TCP in LISTEN state"
+            },
+            {
+              "token": "-n -P",
+              "meaning": "no host or port name lookups"
+            }
+          ],
+          "why": {
+            "idea": "macOS has no ss; lsof covers it.",
+            "mistake": "Running ss on macOS."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-NetTCPConnection -State Listen | Sort-Object LocalPort",
+          "effect": "Lists listening TCP ports with LocalAddress, LocalPort and OwningProcess (PID).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ports-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-NetTCPConnection",
+              "url": "https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection",
+              "claim": "Get-NetTCPConnection gets current TCP connections with local and remote addresses and ports, State and OwningProcess; -State and -LocalPort filter."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-State Listen",
+              "meaning": "listening only"
+            },
+            {
+              "token": "OwningProcess",
+              "meaning": "PID to look up with Get-Process"
+            }
+          ],
+          "why": {
+            "idea": "Join with Get-Process -Id to get the program name.",
+            "mistake": "Forgetting UDP: this cmdlet is TCP only."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "netstat -ano | findstr LISTENING",
+          "effect": "Lists listening ports with numeric addresses and the PID of the owner.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-ports-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, netstat",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/netstat",
+              "claim": "netstat -a displays all active TCP connections and the TCP and UDP ports on which the computer is listening; -n shows numeric addresses and ports; -o adds the process ID; -b the executable."
+            },
+            {
+              "title": "Microsoft Learn, findstr",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/findstr",
+              "claim": "findstr searches for patterns of text; /s searches the current directory and all subdirectories; /i ignores case; /v prints lines that do not match; /n prints line numbers; /r (default) uses regular expressions with . * ^ $ and [class]; spaces separate several search strings (findstr hello there matches either) unless /c: is used."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-a",
+              "meaning": "all connections and listening ports"
+            },
+            {
+              "token": "-n",
+              "meaning": "numeric"
+            },
+            {
+              "token": "-o",
+              "meaning": "PID"
+            },
+            {
+              "token": "findstr",
+              "meaning": "keep LISTENING lines"
+            }
+          ],
+          "why": {
+            "idea": "Then tasklist /fi \"pid eq …\" names the process.",
+            "mistake": "Omitting -n: name lookups make it very slow."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ports-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ports-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-ports-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.port-test",
+        "terminal.proc.list"
+      ]
+    },
+    {
+      "id": "terminal.net.port-test",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Is that remote port open?",
+      "formalTerm": "TCP port test",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "test if a port is open on a server",
+          "can i reach port 443",
+          "telnet test port",
+          "nc -zv"
+        ],
+        "fr": [
+          "tester un port distant",
+          "le port 443 est-il ouvert"
+        ],
+        "syntax": [
+          "nc -zv",
+          "Test-NetConnection -Port",
+          "Test-Connection -TcpPort"
+        ],
+        "aliases": [
+          "nc",
+          "netcat"
+        ]
+      },
+      "disambiguation": "remote TCP port; local listeners see ss/netstat",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "nc -zv lab.example 443",
+          "effect": "Reports whether a TCP connection to port 443 succeeds, without sending data.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-port-test-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, nc(1)",
+              "url": "https://man.openbsd.org/nc.1",
+              "claim": "-z only scans for listening daemons without sending data; -v produces more verbose output; example nc -z host.example.com 20-30."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "nc",
+              "meaning": "netcat"
+            },
+            {
+              "token": "-z",
+              "meaning": "just check for a listener"
+            },
+            {
+              "token": "-v",
+              "meaning": "verbose result"
+            }
+          ],
+          "why": {
+            "idea": "A port test proves more than ping: it reaches the actual service.",
+            "mistake": "Taking a successful -z check as proof the service works: it only shows that something listens."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "nc -zv lab.example 443",
+          "effect": "Same with the BSD netcat shipped on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-port-test-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, nc(1)",
+              "url": "https://man.openbsd.org/nc.1",
+              "claim": "-z only scans for listening daemons without sending data; -v produces more verbose output; example nc -z host.example.com 20-30."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-z",
+              "meaning": "scan only"
+            },
+            {
+              "token": "-v",
+              "meaning": "verbose"
+            }
+          ],
+          "why": {
+            "idea": "Same tool.",
+            "mistake": "Testing with ping only."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Test-NetConnection lab.example -Port 443",
+          "effect": "Tests the TCP port and shows TcpTestSucceeded True or False.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-port-test-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Test-NetConnection",
+              "url": "https://learn.microsoft.com/powershell/module/nettcpip/test-netconnection",
+              "claim": "Test-NetConnection displays diagnostic information for a connection (ping, TCP test, route tracing); -Port tests a TCP port and the result includes TcpTestSucceeded."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Test-NetConnection",
+              "meaning": "connection diagnostics"
+            },
+            {
+              "token": "-Port 443",
+              "meaning": "TCP test"
+            }
+          ],
+          "why": {
+            "idea": "Look at TcpTestSucceeded.",
+            "mistake": "Reading the ping result as the port result."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "powershell -NoProfile -Command \"Test-NetConnection lab.example -Port 443\"",
+          "effect": "cmd.exe has no built-in port tester; call PowerShell.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-port-test-a"
+          },
+          "unsupported": "cmd.exe has no port test. Use PowerShell Test-NetConnection host -Port 443.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Test-NetConnection",
+              "url": "https://learn.microsoft.com/powershell/module/nettcpip/test-netconnection",
+              "claim": "Test-NetConnection displays diagnostic information for a connection (ping, TCP test, route tracing); -Port tests a TCP port and the result includes TcpTestSucceeded."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Test-NetConnection",
+              "meaning": "TCP test"
+            }
+          ],
+          "why": {
+            "idea": "Use PowerShell.",
+            "mistake": "Installing telnet only to test a port."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-port-test-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-port-test-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-port-test-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.ports",
+        "terminal.net.ping"
+      ]
+    },
+    {
+      "id": "terminal.net.dns",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Which IP does a name resolve to?",
+      "formalTerm": "DNS lookup",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "look up a domain name",
+          "what ip does this name point to",
+          "dig a record",
+          "nslookup example",
+          "check dns"
+        ],
+        "fr": [
+          "résoudre un nom de domaine",
+          "requête dns",
+          "vers quelle ip pointe ce nom"
+        ],
+        "syntax": [
+          "dig",
+          "dig +short",
+          "nslookup",
+          "Resolve-DnsName"
+        ],
+        "aliases": [
+          "dig",
+          "nslookup"
+        ]
+      },
+      "disambiguation": "name to address through DNS",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "dig +short lab.example A",
+          "effect": "Prints only the IPv4 addresses for lab.example; dig @192.0.2.53 … asks a specific server.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-dns-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "BIND 9 documentation, dig manual page",
+              "url": "https://bind9.readthedocs.io/en/latest/manpages.html",
+              "claim": "Simple usage is dig @server name type; without @server dig uses /etc/resolv.conf; +short gives terse answers."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dig",
+              "meaning": "DNS lookup"
+            },
+            {
+              "token": "+short",
+              "meaning": "terse answer"
+            },
+            {
+              "token": "A",
+              "meaning": "record type (AAAA, MX, TXT…)"
+            },
+            {
+              "token": "@server",
+              "meaning": "which DNS server"
+            }
+          ],
+          "why": {
+            "idea": "Compare the answer of your resolver and of the authoritative server.",
+            "mistake": "Forgetting the hosts file and caches: dig asks DNS directly, the system resolver may answer differently."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "dig +short lab.example A",
+          "effect": "dig ships with macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-dns-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "BIND 9 documentation, dig manual page",
+              "url": "https://bind9.readthedocs.io/en/latest/manpages.html",
+              "claim": "Simple usage is dig @server name type; without @server dig uses /etc/resolv.conf; +short gives terse answers."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "+short",
+              "meaning": "terse"
+            },
+            {
+              "token": "A",
+              "meaning": "record type"
+            }
+          ],
+          "why": {
+            "idea": "Same tool.",
+            "mistake": "Same caveat on local caches."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Resolve-DnsName lab.example -Type A",
+          "effect": "Performs the DNS query and returns records as objects.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-dns-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Resolve-DnsName",
+              "url": "https://learn.microsoft.com/powershell/module/dnsclient/resolve-dnsname",
+              "claim": "Resolve-DnsName performs a DNS query for a name, similar to nslookup; -Type selects the record type and -Server the DNS server."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Resolve-DnsName",
+              "meaning": "DNS query"
+            },
+            {
+              "token": "-Type",
+              "meaning": "record type"
+            },
+            {
+              "token": "-Server",
+              "meaning": "specific DNS server"
+            }
+          ],
+          "why": {
+            "idea": "Similar to nslookup, with objects.",
+            "mistake": "Querying the wrong record type: A is IPv4, AAAA is IPv6."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "nslookup lab.example 192.0.2.53",
+          "effect": "Looks up lab.example using the DNS server 192.0.2.53 (omit it to use the default).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-dns-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, nslookup",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/nslookup",
+              "claim": "In noninteractive mode the first parameter is the computer to find and the second is the DNS server to use; without it the default DNS server is used."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "nslookup name",
+              "meaning": "noninteractive lookup"
+            },
+            {
+              "token": "second argument",
+              "meaning": "DNS server to ask"
+            }
+          ],
+          "why": {
+            "idea": "Typing nslookup alone opens the interactive mode; exit leaves it.",
+            "mistake": "Getting stuck in interactive mode."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-dns-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-dns-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-dns-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.hosts",
+        "terminal.net.ip"
+      ]
+    },
+    {
+      "id": "terminal.net.hosts",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Override a name locally (hosts file)",
+      "formalTerm": "hosts file",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "edit the hosts file",
+          "point a domain to a local ip",
+          "where is the hosts file",
+          "override dns locally"
+        ],
+        "fr": [
+          "modifier le fichier hosts",
+          "rediriger un nom vers une ip locale"
+        ],
+        "syntax": [
+          "/etc/hosts",
+          "drivers\\etc\\hosts"
+        ],
+        "aliases": [
+          "hosts"
+        ]
+      },
+      "disambiguation": "local override, before DNS",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sudo nano /etc/hosts",
+          "effect": "Opens the hosts file as root; add a line such as 192.0.2.10 lab.example to override that name locally.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-hosts-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, hosts(5)",
+              "url": "https://man7.org/linux/man-pages/man5/hosts.5.html",
+              "claim": "/etc/hosts is a text file associating IP addresses with host names, one line per address: IP_address canonical_hostname [aliases...]; text after # is a comment."
+            },
+            {
+              "title": "sudo project, sudo(8) manual",
+              "url": "https://www.sudo.ws/docs/man/sudo.man/",
+              "claim": "sudo allows a permitted user to execute a command as the superuser or another user, as specified by the security policy (by default sudoers, configured in /etc/sudoers); the policy may require the user to authenticate with a password."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/etc/hosts",
+              "meaning": "IP_address hostname [aliases]"
+            },
+            {
+              "token": "#",
+              "meaning": "comment"
+            }
+          ],
+          "why": {
+            "idea": "One line per IP: address, then names.",
+            "mistake": "Leaving test entries behind and debugging \"DNS\" for hours."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "sudo nano /etc/hosts",
+          "effect": "Same file and format on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-hosts-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "man7.org, hosts(5)",
+              "url": "https://man7.org/linux/man-pages/man5/hosts.5.html",
+              "claim": "/etc/hosts is a text file associating IP addresses with host names, one line per address: IP_address canonical_hostname [aliases...]; text after # is a comment."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "/etc/hosts",
+              "meaning": "local name table"
+            }
+          ],
+          "why": {
+            "idea": "Same format.",
+            "mistake": "Forgetting to remove temporary entries."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "notepad $env:SystemRoot\\System32\\drivers\\etc\\hosts",
+          "effect": "Opens the Windows hosts file; it must be edited from an elevated session to save.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-hosts-f"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, PowerToys Hosts File Editor",
+              "url": "https://learn.microsoft.com/windows/powertoys/hosts-file-editor",
+              "claim": "The Windows hosts file lives in %SystemRoot%\\System32\\drivers\\etc; editing it requires administrator permissions, otherwise saving fails."
+            },
+            {
+              "title": "Microsoft Learn, about_Environment_Variables",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables",
+              "claim": "Environment variables are read and set with $Env:<name> in the current session and inherited by child processes; on Windows PATH entries are separated by ; ($Env:PATH += ';C:\\Tools'), on Linux and macOS by :; changes in the profile apply to every session that loads it; [Environment]::SetEnvironmentVariable with the User or Machine scope persists the value in the registry."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$env:SystemRoot",
+              "meaning": "Windows folder"
+            },
+            {
+              "token": "drivers\\etc\\hosts",
+              "meaning": "hosts file, no extension"
+            }
+          ],
+          "why": {
+            "idea": "Same format as Unix.",
+            "mistake": "Saving it as hosts.txt or without administrator rights."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "notepad %SystemRoot%\\System32\\drivers\\etc\\hosts",
+          "effect": "Opens the hosts file; run the prompt as administrator to be able to save.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-hosts-f"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, PowerToys Hosts File Editor",
+              "url": "https://learn.microsoft.com/windows/powertoys/hosts-file-editor",
+              "claim": "The Windows hosts file lives in %SystemRoot%\\System32\\drivers\\etc; editing it requires administrator permissions, otherwise saving fails."
+            },
+            {
+              "title": "Microsoft Learn, set (environment variable)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/set_1",
+              "claim": "set displays, sets, or removes cmd.exe environment variables; without parameters it displays the current settings; values are referenced by enclosing the name in percent signs."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%SystemRoot%",
+              "meaning": "Windows folder"
+            }
+          ],
+          "why": {
+            "idea": "Same file as in PowerShell.",
+            "mistake": "Editing without elevation: saving fails."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-hosts-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-hosts-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-hosts-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-hosts-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.net.dns"
+      ]
+    },
+    {
+      "id": "terminal.http.download",
+      "track": "terminal",
+      "moduleIds": [
+        "20"
+      ],
+      "title": "Download a file from a URL",
+      "formalTerm": "HTTP download",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "download a file from the terminal",
+          "curl download",
+          "wget a file",
+          "save a url to a file",
+          "download from a link"
+        ],
+        "fr": [
+          "télécharger un fichier en ligne de commande",
+          "télécharger avec curl"
+        ],
+        "syntax": [
+          "curl -fLO",
+          "curl -o",
+          "wget",
+          "Invoke-WebRequest -OutFile",
+          "curl.exe"
+        ],
+        "aliases": [
+          "wget",
+          "iwr"
+        ]
+      },
+      "disambiguation": "save a remote file; check its checksum afterwards",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "curl -fLO https://lab.example/app.tar.gz",
+          "effect": "Downloads app.tar.gz into the current folder under its remote name, following redirects and failing on HTTP errors; wget does the same by default.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-download-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "curl man page (curl.se)",
+              "url": "https://curl.se/docs/manpage.html",
+              "claim": "-I/--head fetches the headers only; -L/--location follows 3XX redirects; -o writes output to the given file; -O saves under the remote file name in the current directory, overwriting an existing file; -f/--fail exits with error 22 and no body output for HTTP codes 400 or greater."
+            },
+            {
+              "title": "GNU Wget manual, Download Options",
+              "url": "https://www.gnu.org/software/wget/manual/html_node/Download-Options.html",
+              "claim": "-O file writes the documents to file; -c/--continue continues getting a partially downloaded file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-f",
+              "meaning": "fail on HTTP 4xx/5xx instead of saving the error page"
+            },
+            {
+              "token": "-L",
+              "meaning": "follow redirects"
+            },
+            {
+              "token": "-O",
+              "meaning": "keep the remote file name (overwrites)"
+            },
+            {
+              "token": "-o name",
+              "meaning": "choose the file name"
+            },
+            {
+              "token": "wget URL",
+              "meaning": "GNU alternative"
+            }
+          ],
+          "why": {
+            "idea": "Download, then verify the checksum before using the file.",
+            "mistake": "Omitting -L and -f: you may save a redirect or a 404 page under the archive name."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "curl -fLO https://lab.example/app.tar.gz",
+          "effect": "Same curl on macOS (wget is not preinstalled).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-download-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "curl man page (curl.se)",
+              "url": "https://curl.se/docs/manpage.html",
+              "claim": "-I/--head fetches the headers only; -L/--location follows 3XX redirects; -o writes output to the given file; -O saves under the remote file name in the current directory, overwriting an existing file; -f/--fail exits with error 22 and no body output for HTTP codes 400 or greater."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-f -L -O",
+              "meaning": "fail, follow, keep name"
+            }
+          ],
+          "why": {
+            "idea": "curl is the default downloader on macOS.",
+            "mistake": "Expecting wget on a fresh Mac."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Invoke-WebRequest -Uri https://lab.example/app.tar.gz -OutFile app.tar.gz",
+          "effect": "Downloads the file and saves it as app.tar.gz; HTTP errors stop the command.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-download-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Invoke-WebRequest",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-webrequest",
+              "claim": "Invoke-WebRequest (alias iwr) sends HTTP requests; -Method accepts Head among others; -OutFile saves the result to a file instead of the pipeline; -MaximumRedirection defaults to 5; non-success codes such as 404 throw a terminating error unless -SkipHttpErrorCheck (PowerShell 7+); the response exposes StatusCode."
+            },
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Invoke-WebRequest",
+              "meaning": "HTTP request (alias iwr)"
+            },
+            {
+              "token": "-OutFile",
+              "meaning": "save to file instead of the pipeline"
+            },
+            {
+              "token": "curl.exe",
+              "meaning": "real curl, also on Windows 10 build 17063+"
+            }
+          ],
+          "why": {
+            "idea": "Redirects are followed (5 by default).",
+            "mistake": "Forgetting -OutFile: the content goes to the pipeline, not to disk."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "curl.exe -fLO https://lab.example/app.tar.gz",
+          "effect": "Uses the curl that ships with Windows 10 build 17063 and later.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-download-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            },
+            {
+              "title": "curl man page (curl.se)",
+              "url": "https://curl.se/docs/manpage.html",
+              "claim": "-I/--head fetches the headers only; -L/--location follows 3XX redirects; -o writes output to the given file; -O saves under the remote file name in the current directory, overwriting an existing file; -f/--fail exits with error 22 and no body output for HTTP codes 400 or greater."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "curl.exe",
+              "meaning": "built-in curl"
+            },
+            {
+              "token": "-fLO",
+              "meaning": "fail, follow, keep name"
+            }
+          ],
+          "why": {
+            "idea": "Same flags as on Linux.",
+            "mistake": "Expecting curl on very old Windows builds."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-download-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-download-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-download-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.http.checksum",
+        "terminal.http.headers"
+      ]
+    },
+    {
+      "id": "terminal.http.headers",
+      "track": "terminal",
+      "moduleIds": [
+        "20"
+      ],
+      "title": "Check the HTTP status and headers of a URL",
+      "formalTerm": "HTTP HEAD request",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "check http status code",
+          "see response headers",
+          "is the website up",
+          "curl -I",
+          "follow redirects to see final url"
+        ],
+        "fr": [
+          "voir les en-têtes http",
+          "code de statut http",
+          "le site répond-il"
+        ],
+        "syntax": [
+          "curl -I",
+          "curl -IL",
+          "Invoke-WebRequest -Method Head"
+        ],
+        "aliases": [
+          "curl -I"
+        ]
+      },
+      "disambiguation": "status and headers only, no body",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "curl -IL https://lab.example",
+          "effect": "Prints the status line and headers of each response, following redirects to the final URL.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-headers-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "curl man page (curl.se)",
+              "url": "https://curl.se/docs/manpage.html",
+              "claim": "-I/--head fetches the headers only; -L/--location follows 3XX redirects; -o writes output to the given file; -O saves under the remote file name in the current directory, overwriting an existing file; -f/--fail exits with error 22 and no body output for HTTP codes 400 or greater."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-I",
+              "meaning": "HEAD request: headers only"
+            },
+            {
+              "token": "-L",
+              "meaning": "follow redirects"
+            },
+            {
+              "token": "-v",
+              "meaning": "show the whole exchange, TLS included"
+            }
+          ],
+          "why": {
+            "idea": "Status code first: 2xx ok, 3xx redirect, 4xx client error, 5xx server error.",
+            "mistake": "Testing an API that rejects HEAD: use curl -s -o /dev/null -w \"%{http_code}\" instead."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "curl -IL https://lab.example",
+          "effect": "Same on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-headers-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "curl man page (curl.se)",
+              "url": "https://curl.se/docs/manpage.html",
+              "claim": "-I/--head fetches the headers only; -L/--location follows 3XX redirects; -o writes output to the given file; -O saves under the remote file name in the current directory, overwriting an existing file; -f/--fail exits with error 22 and no body output for HTTP codes 400 or greater."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-I",
+              "meaning": "headers"
+            },
+            {
+              "token": "-L",
+              "meaning": "follow"
+            }
+          ],
+          "why": {
+            "idea": "Same tool.",
+            "mistake": "Same caveat on HEAD."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Invoke-WebRequest -Uri https://lab.example -Method Head | Select-Object StatusCode, Headers",
+          "effect": "Sends a HEAD request and shows the status code and headers.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-headers-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Invoke-WebRequest",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-webrequest",
+              "claim": "Invoke-WebRequest (alias iwr) sends HTTP requests; -Method accepts Head among others; -OutFile saves the result to a file instead of the pipeline; -MaximumRedirection defaults to 5; non-success codes such as 404 throw a terminating error unless -SkipHttpErrorCheck (PowerShell 7+); the response exposes StatusCode."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-Method Head",
+              "meaning": "headers only"
+            },
+            {
+              "token": "StatusCode",
+              "meaning": "numeric status"
+            },
+            {
+              "token": "-SkipHttpErrorCheck",
+              "meaning": "return 4xx/5xx instead of throwing (PowerShell 7+)"
+            }
+          ],
+          "why": {
+            "idea": "Error statuses throw by default.",
+            "mistake": "Expecting a 404 to come back as an object without -SkipHttpErrorCheck."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "curl.exe -IL https://lab.example",
+          "effect": "Built-in curl, same flags.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-headers-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Command Line blog, Tar and Curl Come to Windows!",
+              "url": "https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/",
+              "claim": "Windows 10 Insider build 17063 and later include the real curl and tar (bsdtar) executables, runnable directly from Cmd or PowerShell."
+            },
+            {
+              "title": "curl man page (curl.se)",
+              "url": "https://curl.se/docs/manpage.html",
+              "claim": "-I/--head fetches the headers only; -L/--location follows 3XX redirects; -o writes output to the given file; -O saves under the remote file name in the current directory, overwriting an existing file; -f/--fail exits with error 22 and no body output for HTTP codes 400 or greater."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-I",
+              "meaning": "headers"
+            },
+            {
+              "token": "-L",
+              "meaning": "follow"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same caveat on HEAD."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-headers-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-headers-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-headers-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.http.download",
+        "terminal.http.cert"
+      ]
+    },
+    {
+      "id": "terminal.http.cert",
+      "track": "terminal",
+      "moduleIds": [
+        "20"
+      ],
+      "title": "When does this TLS certificate expire?",
+      "formalTerm": "TLS certificate inspection",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "check ssl certificate expiry",
+          "when does the certificate expire",
+          "openssl s_client",
+          "inspect a tls certificate"
+        ],
+        "fr": [
+          "date d'expiration du certificat",
+          "vérifier un certificat tls"
+        ],
+        "syntax": [
+          "openssl s_client -connect",
+          "openssl x509 -noout -dates"
+        ],
+        "aliases": [
+          "s_client"
+        ]
+      },
+      "disambiguation": "server certificate details",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "openssl s_client -connect lab.example:443 -servername lab.example < /dev/null | openssl x509 -noout -subject -dates",
+          "effect": "Connects over TLS, then prints the certificate subject and its notBefore and notAfter (expiry) dates.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-cert-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenSSL 3.0 documentation, openssl-s_client",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-s_client/",
+              "claim": "-connect host:port selects the server; -servername sets the TLS SNI extension; -showcerts displays the certificate list sent by the server, which is not a verified chain."
+            },
+            {
+              "title": "OpenSSL 3.0 documentation, openssl-x509",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-x509/",
+              "claim": "-noout prevents output except what is requested; -dates prints the start and expiry dates; -enddate prints the notAfter date; -subject prints the subject name."
+            },
+            {
+              "title": "GNU Bash manual, Redirections",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html",
+              "claim": "> opens the file for writing, creating it or truncating an existing file to zero size (unless noclobber); >> appends; < opens a file for reading on standard input; the order matters: ls > dirlist 2>&1 sends both streams to dirlist, ls 2>&1 > dirlist only standard output; &> word is equivalent to > word 2>&1."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "s_client -connect host:443",
+              "meaning": "TLS client"
+            },
+            {
+              "token": "-servername",
+              "meaning": "SNI: which site on a shared IP"
+            },
+            {
+              "token": "< /dev/null",
+              "meaning": "close the connection at once"
+            },
+            {
+              "token": "x509 -noout -dates",
+              "meaning": "print only the validity dates"
+            }
+          ],
+          "why": {
+            "idea": "Without -servername a shared server may present a different certificate.",
+            "mistake": "Forgetting < /dev/null: s_client waits for input."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "openssl s_client -connect lab.example:443 -servername lab.example < /dev/null | openssl x509 -noout -subject -dates",
+          "effect": "Same command; macOS 14 ships LibreSSL as /usr/bin/openssl, which accepts these options.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-cert-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenSSL 3.0 documentation, openssl-s_client",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-s_client/",
+              "claim": "-connect host:port selects the server; -servername sets the TLS SNI extension; -showcerts displays the certificate list sent by the server, which is not a verified chain."
+            },
+            {
+              "title": "OpenSSL 3.0 documentation, openssl-x509",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-x509/",
+              "claim": "-noout prevents output except what is requested; -dates prints the start and expiry dates; -enddate prints the notAfter date; -subject prints the subject name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-servername",
+              "meaning": "SNI"
+            },
+            {
+              "token": "x509 -noout -dates",
+              "meaning": "validity dates"
+            }
+          ],
+          "why": {
+            "idea": "Same idea as Linux.",
+            "mistake": "Same caveat on SNI."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "openssl s_client -connect lab.example:443 -servername lab.example",
+          "effect": "Windows has no built-in openssl; install OpenSSL, or view the certificate in a browser.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-cert-a"
+          },
+          "unsupported": "No built-in OpenSSL on Windows. Install OpenSSL and run openssl s_client … | openssl x509 -noout -dates, or inspect the certificate in a browser.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenSSL 3.0 documentation, openssl-s_client",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-s_client/",
+              "claim": "-connect host:port selects the server; -servername sets the TLS SNI extension; -showcerts displays the certificate list sent by the server, which is not a verified chain."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "openssl",
+              "meaning": "not part of Windows"
+            }
+          ],
+          "why": {
+            "idea": "Check the expiry in a browser if no tool is installed.",
+            "mistake": "Assuming openssl exists on Windows."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "openssl s_client -connect lab.example:443",
+          "effect": "Not built in; same alternative as PowerShell.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-cert-a"
+          },
+          "unsupported": "No built-in OpenSSL in cmd.exe. Install OpenSSL, or inspect the certificate in a browser.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenSSL 3.0 documentation, openssl-s_client",
+              "url": "https://docs.openssl.org/3.0/man1/openssl-s_client/",
+              "claim": "-connect host:port selects the server; -servername sets the TLS SNI extension; -showcerts displays the certificate list sent by the server, which is not a verified chain."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "openssl",
+              "meaning": "not part of Windows"
+            }
+          ],
+          "why": {
+            "idea": "Install a tool first.",
+            "mistake": "Assuming openssl exists on Windows."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-cert-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-cert-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-cert-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-cert-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.http.headers"
+      ]
+    },
+    {
+      "id": "terminal.http.checksum",
+      "track": "terminal",
+      "moduleIds": [
+        "20",
+        "10"
+      ],
+      "title": "Verify a download with its checksum",
+      "formalTerm": "SHA-256 checksum",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "verify a sha256 checksum",
+          "check the hash of a downloaded file",
+          "sha256sum",
+          "is my download corrupted"
+        ],
+        "fr": [
+          "vérifier la somme de contrôle",
+          "calculer le hash sha256 d'un fichier"
+        ],
+        "syntax": [
+          "sha256sum",
+          "sha256sum -c",
+          "shasum -a 256",
+          "Get-FileHash",
+          "certutil -hashfile"
+        ],
+        "aliases": [
+          "shasum",
+          "hash"
+        ]
+      },
+      "disambiguation": "file integrity",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "sha256sum -c app.tar.gz.sha256",
+          "effect": "Reads the expected hash and file name from app.tar.gz.sha256 and prints app.tar.gz: OK or FAILED; sha256sum app.tar.gz just prints the hash.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-checksum-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, sha2 utilities",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html",
+              "claim": "sha224sum, sha256sum, sha384sum and sha512sum compute SHA-2 checksums and can determine whether a file and checksum are consistent."
+            },
+            {
+              "title": "GNU Coreutils manual, cksum common options",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/cksum-common-options.html",
+              "claim": "-c/--check reads file names and checksum information from a file and reports whether the checksums match the contents."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "sha256sum file",
+              "meaning": "print the SHA-256 hash"
+            },
+            {
+              "token": "-c",
+              "meaning": "check against a list of hashes"
+            }
+          ],
+          "why": {
+            "idea": "Compare the whole hash, from a source you trust (the publisher's site, not the same mirror).",
+            "mistake": "Comparing the first few characters by eye."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "shasum -a 256 -c app.tar.gz.sha256",
+          "effect": "Same check with shasum; without -a it would use SHA-1.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-checksum-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "perldoc, shasum",
+              "url": "https://perldoc.perl.org/shasum",
+              "claim": "shasum prints or checks SHA checksums; -a/--algorithm selects 1 (default), 224, 256, 384, 512; -c/--check reads SHA sums from files and checks them."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "shasum",
+              "meaning": "SHA checksums"
+            },
+            {
+              "token": "-a 256",
+              "meaning": "SHA-256 (default is SHA-1)"
+            },
+            {
+              "token": "-c",
+              "meaning": "check"
+            }
+          ],
+          "why": {
+            "idea": "macOS 14 has shasum rather than sha256sum.",
+            "mistake": "Forgetting -a 256 and comparing a SHA-1 hash to a SHA-256 one."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-FileHash .\\app.tar.gz",
+          "effect": "Prints the SHA256 hash (the default algorithm) of the file.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-checksum-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-FileHash",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash",
+              "claim": "Get-FileHash computes the hash of a file with the specified algorithm; the default is SHA256; the same content always gives the same hash whatever the file name."
+            },
+            {
+              "title": "Microsoft Learn, about_Operators / about_Comparison_Operators",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_comparison_operators",
+              "claim": "Comparison uses -eq, -lt, -gt and similar operators; the < character is not a comparison or input operator in PowerShell (\"reserved for future use\")."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-FileHash",
+              "meaning": "hash of a file"
+            },
+            {
+              "token": "-Algorithm",
+              "meaning": "SHA256 by default"
+            }
+          ],
+          "why": {
+            "idea": "Compare with: (Get-FileHash file).Hash -eq 'expected'.",
+            "mistake": "Comparing the hashes by eye instead of with -eq."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "certutil -hashfile app.tar.gz SHA256",
+          "effect": "Displays the SHA256 hash of the file.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-20-checksum-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, certutil",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/certutil",
+              "claim": "certutil -hashfile InFile [HashAlgorithm] generates and displays a cryptographic hash over a file."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-hashfile",
+              "meaning": "hash a file"
+            },
+            {
+              "token": "SHA256",
+              "meaning": "algorithm"
+            }
+          ],
+          "why": {
+            "idea": "Always name the algorithm.",
+            "mistake": "Omitting SHA256 and comparing a different algorithm's hash."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-checksum-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-checksum-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-20-checksum-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.http.download"
+      ]
+    },
+    {
+      "id": "terminal.ssh.connect",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Log into a remote server",
+      "formalTerm": "SSH",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "connect to a server with ssh",
+          "ssh login",
+          "ssh on another port",
+          "remote shell to a linux box",
+          "host key verification failed",
+          "ssh into a server",
+          "connect to a server",
+          "log in to a remote machine"
+        ],
+        "fr": [
+          "se connecter en ssh",
+          "connexion à un serveur distant",
+          "se connecter a un serveur",
+          "ssh sur un serveur"
+        ],
+        "syntax": [
+          "ssh user@host",
+          "ssh -p 2222",
+          "ssh -i key"
+        ],
+        "aliases": [
+          "ssh"
+        ]
+      },
+      "disambiguation": "remote shell",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ssh user@lab.example",
+          "effect": "Opens a shell on lab.example as user; the first time, it asks you to confirm the host key and stores it in ~/.ssh/known_hosts.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-connect-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh(1)",
+              "url": "https://man.openbsd.org/ssh.1",
+              "claim": "ssh logs into a remote machine; -p sets the port; -i selects the identity (private key) file; host keys are stored in ~/.ssh/known_hosts; ~/.ssh/authorized_keys lists the public keys permitted to log in."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "user@host",
+              "meaning": "account and server"
+            },
+            {
+              "token": "-p 2222",
+              "meaning": "non-default port"
+            },
+            {
+              "token": "-i ~/.ssh/id_ed25519",
+              "meaning": "which private key"
+            },
+            {
+              "token": "exit",
+              "meaning": "close the session"
+            }
+          ],
+          "why": {
+            "idea": "Verify the host key fingerprint the first time; afterwards a change is a warning sign.",
+            "mistake": "Deleting the known_hosts line every time the warning appears without asking why the key changed."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ssh user@lab.example",
+          "effect": "Same OpenSSH client on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-connect-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh(1)",
+              "url": "https://man.openbsd.org/ssh.1",
+              "claim": "ssh logs into a remote machine; -p sets the port; -i selects the identity (private key) file; host keys are stored in ~/.ssh/known_hosts; ~/.ssh/authorized_keys lists the public keys permitted to log in."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-p",
+              "meaning": "port"
+            },
+            {
+              "token": "-i",
+              "meaning": "key file"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "ssh user@lab.example",
+          "effect": "Windows 10 (1809) and later include the OpenSSH client; same options.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-connect-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get started with OpenSSH for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse",
+              "claim": "OpenSSH for Windows requires Windows 10 (build 1809) or Windows Server 2019 or later; the OpenSSH Client is installed from optional features if missing."
+            },
+            {
+              "title": "OpenBSD manual, ssh(1)",
+              "url": "https://man.openbsd.org/ssh.1",
+              "claim": "ssh logs into a remote machine; -p sets the port; -i selects the identity (private key) file; host keys are stored in ~/.ssh/known_hosts; ~/.ssh/authorized_keys lists the public keys permitted to log in."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ssh",
+              "meaning": "OpenSSH client"
+            },
+            {
+              "token": "-p / -i",
+              "meaning": "port / key"
+            }
+          ],
+          "why": {
+            "idea": "Same client and options as on Linux.",
+            "mistake": "Installing a separate SSH program when the built-in client is available."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "ssh user@lab.example",
+          "effect": "Same built-in OpenSSH client from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-connect-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get started with OpenSSH for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse",
+              "claim": "OpenSSH for Windows requires Windows 10 (build 1809) or Windows Server 2019 or later; the OpenSSH Client is installed from optional features if missing."
+            },
+            {
+              "title": "OpenBSD manual, ssh(1)",
+              "url": "https://man.openbsd.org/ssh.1",
+              "claim": "ssh logs into a remote machine; -p sets the port; -i selects the identity (private key) file; host keys are stored in ~/.ssh/known_hosts; ~/.ssh/authorized_keys lists the public keys permitted to log in."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "user@host",
+              "meaning": "account and server"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Same as PowerShell."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-connect-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-connect-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-connect-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-connect-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.ssh.keygen",
+        "terminal.ssh.config",
+        "terminal.ssh.copy"
+      ]
+    },
+    {
+      "id": "terminal.ssh.keygen",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Create an SSH key and install it on a server",
+      "formalTerm": "SSH key authentication",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "generate an ssh key",
+          "ssh-keygen ed25519",
+          "login without a password",
+          "copy my ssh key to the server",
+          "ssh-copy-id"
+        ],
+        "fr": [
+          "générer une clé ssh",
+          "connexion ssh sans mot de passe"
+        ],
+        "syntax": [
+          "ssh-keygen -t ed25519",
+          "ssh-copy-id",
+          "authorized_keys"
+        ],
+        "aliases": [
+          "ssh-keygen",
+          "ssh-copy-id"
+        ]
+      },
+      "disambiguation": "key pair for SSH login",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ssh-keygen -t ed25519 -C \"user laptop\" && ssh-copy-id user@lab.example",
+          "effect": "Creates ~/.ssh/id_ed25519 (private) and id_ed25519.pub (public), then appends the public key to the server's ~/.ssh/authorized_keys.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-keygen-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh-keygen(1)",
+              "url": "https://man.openbsd.org/ssh-keygen.1",
+              "claim": "-t specifies the key type (ed25519, ecdsa, rsa…); -C provides a comment; the private key is stored in a file such as ~/.ssh/id_ed25519 and the public key in the same name with .pub appended; the passphrase encrypts the private key; the private key file should not be readable by anyone but the user."
+            },
+            {
+              "title": "man7.org, ssh-copy-id(1)",
+              "url": "https://man7.org/linux/man-pages/man1/ssh-copy-id.1.html",
+              "claim": "ssh-copy-id logs into a remote machine with ssh (usually with a password) and installs your public keys into the remote authorized_keys, skipping keys already installed."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-t ed25519",
+              "meaning": "key type"
+            },
+            {
+              "token": "-C",
+              "meaning": "comment to recognise the key"
+            },
+            {
+              "token": "passphrase",
+              "meaning": "encrypts the private key"
+            },
+            {
+              "token": "ssh-copy-id",
+              "meaning": "install the public key remotely"
+            }
+          ],
+          "why": {
+            "idea": "Only the .pub file ever leaves your machine.",
+            "mistake": "Sending the private key (the file without .pub) to a colleague or server."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ssh-keygen -t ed25519 -C \"user laptop\" && ssh-copy-id user@lab.example",
+          "effect": "Same on macOS, which ships ssh-copy-id.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-keygen-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh-keygen(1)",
+              "url": "https://man.openbsd.org/ssh-keygen.1",
+              "claim": "-t specifies the key type (ed25519, ecdsa, rsa…); -C provides a comment; the private key is stored in a file such as ~/.ssh/id_ed25519 and the public key in the same name with .pub appended; the passphrase encrypts the private key; the private key file should not be readable by anyone but the user."
+            },
+            {
+              "title": "man7.org, ssh-copy-id(1)",
+              "url": "https://man7.org/linux/man-pages/man1/ssh-copy-id.1.html",
+              "claim": "ssh-copy-id logs into a remote machine with ssh (usually with a password) and installs your public keys into the remote authorized_keys, skipping keys already installed."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-t ed25519",
+              "meaning": "key type"
+            },
+            {
+              "token": "ssh-copy-id",
+              "meaning": "install the key"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "ssh-keygen -t ed25519; Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh user@lab.example \"cat >> ~/.ssh/authorized_keys\"",
+          "effect": "Creates the key pair, then appends the public key to authorized_keys on a Linux server (Windows has no ssh-copy-id).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-keygen-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, OpenSSH key management for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement",
+              "claim": "ssh-keygen generates key pairs on Windows; the public key must be placed in the server's authorized_keys (the user profile .ssh\\authorized_keys, or C:\\ProgramData\\ssh\\administrators_authorized_keys for administrators on a Windows server)."
+            },
+            {
+              "title": "OpenBSD manual, ssh(1)",
+              "url": "https://man.openbsd.org/ssh.1",
+              "claim": "ssh logs into a remote machine; -p sets the port; -i selects the identity (private key) file; host keys are stored in ~/.ssh/known_hosts; ~/.ssh/authorized_keys lists the public keys permitted to log in."
+            },
+            {
+              "title": "Microsoft Learn, Get-Content",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-content",
+              "claim": "Get-Content reads a file line by line; -TotalCount (aliases First, Head) returns lines from the beginning; -Tail (alias Last) returns lines from the end; -Wait keeps the file open and outputs new lines, checking once per second, until interrupted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ssh-keygen",
+              "meaning": "built-in on Windows"
+            },
+            {
+              "token": "Get-Content … | ssh",
+              "meaning": "send the public key"
+            },
+            {
+              "token": "cat >> ~/.ssh/authorized_keys",
+              "meaning": "append on the server"
+            }
+          ],
+          "why": {
+            "idea": "Same files and same idea as ssh-copy-id.",
+            "mistake": "Overwriting authorized_keys with > instead of appending with >>."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "type %USERPROFILE%\\.ssh\\id_ed25519.pub | ssh user@lab.example \"cat >> ~/.ssh/authorized_keys\"",
+          "effect": "After ssh-keygen -t ed25519, sends the public key to the Linux server's authorized_keys.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-keygen-b"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, OpenSSH key management for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement",
+              "claim": "ssh-keygen generates key pairs on Windows; the public key must be placed in the server's authorized_keys (the user profile .ssh\\authorized_keys, or C:\\ProgramData\\ssh\\administrators_authorized_keys for administrators on a Windows server)."
+            },
+            {
+              "title": "OpenBSD manual, ssh(1)",
+              "url": "https://man.openbsd.org/ssh.1",
+              "claim": "ssh logs into a remote machine; -p sets the port; -i selects the identity (private key) file; host keys are stored in ~/.ssh/known_hosts; ~/.ssh/authorized_keys lists the public keys permitted to log in."
+            },
+            {
+              "title": "Microsoft Learn, type",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/type",
+              "claim": "type is a built-in cmd.exe command that displays the contents of a text file without modifying it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "type … | ssh",
+              "meaning": "send the public key"
+            },
+            {
+              "token": ">>",
+              "meaning": "append on the server"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Using > and erasing the keys already authorized."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-keygen-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-keygen-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-keygen-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.ssh.connect",
+        "terminal.ssh.config"
+      ]
+    },
+    {
+      "id": "terminal.ssh.copy",
+      "track": "terminal",
+      "moduleIds": [
+        "19",
+        "10"
+      ],
+      "title": "Copy files to or from a server",
+      "formalTerm": "scp",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "copy a file to a server",
+          "scp a folder",
+          "download a file from a remote server",
+          "copy over ssh"
+        ],
+        "fr": [
+          "copier un fichier vers un serveur",
+          "copier en ssh"
+        ],
+        "syntax": [
+          "scp",
+          "scp -r",
+          "scp -P"
+        ],
+        "aliases": [
+          "scp"
+        ]
+      },
+      "disambiguation": "one-off copy over SSH; repeated sync is rsync",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "scp -r site/ user@lab.example:/srv/",
+          "effect": "Copies the site folder to /srv/ on the server over SSH.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, scp(1)",
+              "url": "https://man.openbsd.org/scp.1",
+              "claim": "source and target are local paths or [user@]host:[path]; -r recursively copies entire directories; -P (capital) sets the remote port; -p preserves times and modes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-r",
+              "meaning": "recursive"
+            },
+            {
+              "token": "user@host:path",
+              "meaning": "remote side (colon!)"
+            },
+            {
+              "token": "-P 2222",
+              "meaning": "port (capital P)"
+            }
+          ],
+          "why": {
+            "idea": "The host: prefix marks the remote side ([user@]host:[path]).",
+            "mistake": "Using -p for the port: in scp the port is -P, -p preserves times."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "scp -r site/ user@lab.example:/srv/",
+          "effect": "Same OpenSSH scp on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, scp(1)",
+              "url": "https://man.openbsd.org/scp.1",
+              "claim": "source and target are local paths or [user@]host:[path]; -r recursively copies entire directories; -P (capital) sets the remote port; -p preserves times and modes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-r",
+              "meaning": "recursive"
+            },
+            {
+              "token": "-P",
+              "meaning": "port"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "scp -r .\\site user@lab.example:/srv/",
+          "effect": "Built-in OpenSSH scp on Windows.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, scp(1)",
+              "url": "https://man.openbsd.org/scp.1",
+              "claim": "source and target are local paths or [user@]host:[path]; -r recursively copies entire directories; -P (capital) sets the remote port; -p preserves times and modes."
+            },
+            {
+              "title": "Microsoft Learn, Get started with OpenSSH for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse",
+              "claim": "OpenSSH for Windows requires Windows 10 (build 1809) or Windows Server 2019 or later; the OpenSSH Client is installed from optional features if missing."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-r",
+              "meaning": "recursive"
+            },
+            {
+              "token": "host:path",
+              "meaning": "remote side"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Forgetting the colon after the host name."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "scp -r site user@lab.example:/srv/",
+          "effect": "Same scp from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, scp(1)",
+              "url": "https://man.openbsd.org/scp.1",
+              "claim": "source and target are local paths or [user@]host:[path]; -r recursively copies entire directories; -P (capital) sets the remote port; -p preserves times and modes."
+            },
+            {
+              "title": "Microsoft Learn, Get started with OpenSSH for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse",
+              "claim": "OpenSSH for Windows requires Windows 10 (build 1809) or Windows Server 2019 or later; the OpenSSH Client is installed from optional features if missing."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "-r",
+              "meaning": "recursive"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Same as PowerShell."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-copy-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-copy-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-copy-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.backup.sync",
+        "terminal.ssh.connect"
+      ]
+    },
+    {
+      "id": "terminal.ssh.config",
+      "track": "terminal",
+      "moduleIds": [
+        "19"
+      ],
+      "title": "Save connection settings in ~/.ssh/config",
+      "formalTerm": "ssh_config",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "ssh config file",
+          "ssh alias for a server",
+          "stop typing the port and user every time",
+          "ssh config host"
+        ],
+        "fr": [
+          "fichier de configuration ssh",
+          "raccourci ssh vers un serveur"
+        ],
+        "syntax": [
+          "~/.ssh/config",
+          "Host",
+          "HostName",
+          "IdentityFile"
+        ],
+        "aliases": [
+          "ssh_config"
+        ]
+      },
+      "disambiguation": "client-side shortcuts",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "nano ~/.ssh/config",
+          "effect": "Add a block such as Host lab / HostName lab.example / User user / Port 2222 / IdentityFile ~/.ssh/id_ed25519; then ssh lab is enough.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-config-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh_config(5)",
+              "url": "https://man.openbsd.org/ssh_config.5",
+              "claim": "The user configuration file ~/.ssh/config holds Host sections with keywords such as HostName, User, Port and IdentityFile."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Host lab",
+              "meaning": "short name you type"
+            },
+            {
+              "token": "HostName",
+              "meaning": "real address"
+            },
+            {
+              "token": "User / Port",
+              "meaning": "defaults for that host"
+            },
+            {
+              "token": "IdentityFile",
+              "meaning": "key to use"
+            }
+          ],
+          "why": {
+            "idea": "scp, rsync and git over SSH use the same aliases.",
+            "mistake": "Putting a Host * block first: for each setting the first value found wins, so it overrides the specific hosts below."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "nano ~/.ssh/config",
+          "effect": "Same file and keywords on macOS.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-config-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh_config(5)",
+              "url": "https://man.openbsd.org/ssh_config.5",
+              "claim": "The user configuration file ~/.ssh/config holds Host sections with keywords such as HostName, User, Port and IdentityFile."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Host / HostName",
+              "meaning": "alias and address"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Same as Linux."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "notepad $env:USERPROFILE\\.ssh\\config",
+          "effect": "Same file format, stored in your Windows profile's .ssh folder.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-config-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh_config(5)",
+              "url": "https://man.openbsd.org/ssh_config.5",
+              "claim": "The user configuration file ~/.ssh/config holds Host sections with keywords such as HostName, User, Port and IdentityFile."
+            },
+            {
+              "title": "Microsoft Learn, OpenSSH key management for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement",
+              "claim": "ssh-keygen generates key pairs on Windows; the public key must be placed in the server's authorized_keys (the user profile .ssh\\authorized_keys, or C:\\ProgramData\\ssh\\administrators_authorized_keys for administrators on a Windows server)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "$env:USERPROFILE\\.ssh\\config",
+              "meaning": "user config file"
+            }
+          ],
+          "why": {
+            "idea": "Same keywords as on Linux.",
+            "mistake": "Saving it as config.txt."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "notepad %USERPROFILE%\\.ssh\\config",
+          "effect": "Same file from cmd.exe.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-19-config-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "OpenBSD manual, ssh_config(5)",
+              "url": "https://man.openbsd.org/ssh_config.5",
+              "claim": "The user configuration file ~/.ssh/config holds Host sections with keywords such as HostName, User, Port and IdentityFile."
+            },
+            {
+              "title": "Microsoft Learn, OpenSSH key management for Windows",
+              "url": "https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement",
+              "claim": "ssh-keygen generates key pairs on Windows; the public key must be placed in the server's authorized_keys (the user profile .ssh\\authorized_keys, or C:\\ProgramData\\ssh\\administrators_authorized_keys for administrators on a Windows server)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "%USERPROFILE%",
+              "meaning": "your profile folder"
+            }
+          ],
+          "why": {
+            "idea": "Same as PowerShell.",
+            "mistake": "Saving it as config.txt."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-config-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-config-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-19-config-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.ssh.connect"
+      ]
+    }
+  ]
+}

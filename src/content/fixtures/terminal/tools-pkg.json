@@ -1,0 +1,284 @@
+{
+  "id": "tools-pkg",
+  "title": "A workstation with a few packages installed and updates waiting",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "Downloads/": null
+  },
+  "world": {
+    "packages": {
+      "catalog": [
+        {
+          "manager": "apt",
+          "name": "curl",
+          "version": "8.5.0-2ubuntu10.1",
+          "installed": true,
+          "description": "command line tool for transferring data with URL syntax",
+          "sizeKb": 512,
+          "dependencies": [],
+          "latest": "8.5.0-2ubuntu10.4"
+        },
+        {
+          "manager": "apt",
+          "name": "git",
+          "version": "1:2.43.0-1ubuntu7",
+          "installed": true,
+          "description": "fast, scalable, distributed revision control system",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "apt",
+          "name": "nginx",
+          "version": "1.24.0-2ubuntu7",
+          "installed": true,
+          "description": "small, powerful, scalable web/proxy server",
+          "sizeKb": 512,
+          "dependencies": [],
+          "latest": "1.24.0-2ubuntu7.1"
+        },
+        {
+          "manager": "apt",
+          "name": "htop",
+          "version": "3.3.0-4build1",
+          "installed": false,
+          "description": "interactive processes viewer",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "apt",
+          "name": "jq",
+          "version": "1.7.1-3build1",
+          "installed": false,
+          "description": "lightweight and flexible command-line JSON processor",
+          "sizeKb": 512,
+          "dependencies": [
+            "libjq1"
+          ]
+        },
+        {
+          "manager": "apt",
+          "name": "libjq1",
+          "version": "1.7.1-3build1",
+          "installed": false,
+          "description": "lightweight and flexible command-line JSON processor - shared library",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "apt",
+          "name": "tree",
+          "version": "2.1.1-2ubuntu3",
+          "installed": false,
+          "description": "displays an indented directory tree, in color",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "apt",
+          "name": "python3-venv",
+          "version": "3.12.3-0ubuntu2",
+          "installed": false,
+          "description": "venv module for python3 (default python3 version)",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "brew",
+          "name": "jq",
+          "version": "1.7.1",
+          "installed": false,
+          "description": "Lightweight and flexible command-line JSON processor",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "brew",
+          "name": "tree",
+          "version": "2.1.3",
+          "installed": false,
+          "description": "Display directories as trees (with optional color/HTML output)",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "brew",
+          "name": "htop",
+          "version": "3.3.0",
+          "installed": false,
+          "description": "Improved top (interactive process viewer)",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "brew",
+          "name": "wget",
+          "version": "1.24.5",
+          "installed": true,
+          "description": "Internet file retriever",
+          "sizeKb": 512,
+          "dependencies": [],
+          "latest": "1.25.0"
+        },
+        {
+          "manager": "brew",
+          "name": "git",
+          "version": "2.45.2",
+          "installed": true,
+          "description": "Distributed revision control system",
+          "sizeKb": 512,
+          "dependencies": [],
+          "latest": "2.46.0"
+        },
+        {
+          "manager": "winget",
+          "name": "Git",
+          "version": "2.45.2",
+          "installed": true,
+          "description": "Git for Windows",
+          "sizeKb": 512,
+          "dependencies": [],
+          "id": "Git.Git",
+          "latest": "2.47.0"
+        },
+        {
+          "manager": "winget",
+          "name": "jq",
+          "version": "1.7.1",
+          "installed": false,
+          "description": "Command-line JSON processor",
+          "sizeKb": 512,
+          "dependencies": [],
+          "id": "jqlang.jq"
+        },
+        {
+          "manager": "winget",
+          "name": "7-Zip",
+          "version": "23.01",
+          "installed": true,
+          "description": "Free and open source file archiver",
+          "sizeKb": 512,
+          "dependencies": [],
+          "id": "7zip.7zip",
+          "latest": "24.07"
+        },
+        {
+          "manager": "winget",
+          "name": "Python 3.12",
+          "version": "3.12.4",
+          "installed": false,
+          "description": "Python programming language",
+          "sizeKb": 512,
+          "dependencies": [],
+          "id": "Python.Python.3.12"
+        },
+        {
+          "manager": "pip",
+          "name": "requests",
+          "version": "2.32.3",
+          "installed": false,
+          "description": "Python HTTP for Humans.",
+          "sizeKb": 512,
+          "dependencies": [
+            "urllib3",
+            "idna"
+          ]
+        },
+        {
+          "manager": "pip",
+          "name": "urllib3",
+          "version": "2.2.2",
+          "installed": false,
+          "description": "HTTP library with thread-safe connection pooling",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "pip",
+          "name": "idna",
+          "version": "3.7",
+          "installed": false,
+          "description": "Internationalized Domain Names in Applications",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "pip",
+          "name": "rich",
+          "version": "13.7.1",
+          "installed": false,
+          "description": "Render rich text and beautiful formatting in the terminal",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "npm",
+          "name": "lodash",
+          "version": "4.17.21",
+          "installed": false,
+          "description": "Lodash modular utilities.",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "npm",
+          "name": "express",
+          "version": "4.19.2",
+          "installed": false,
+          "description": "Fast, unopinionated, minimalist web framework",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "npm",
+          "name": "typescript",
+          "version": "5.5.3",
+          "installed": false,
+          "description": "TypeScript is a language for application scale JavaScript development",
+          "sizeKb": 512,
+          "dependencies": []
+        },
+        {
+          "manager": "winget",
+          "name": "PowerToys",
+          "version": "0.92.1",
+          "installed": false,
+          "description": "Microsoft PowerToys: utilities for power users",
+          "sizeKb": 250000,
+          "dependencies": [],
+          "id": "Microsoft.PowerToys"
+        },
+        {
+          "manager": "winget",
+          "name": "Python 3.13",
+          "version": "3.13.0",
+          "installed": false,
+          "description": "Python programming language",
+          "sizeKb": 300,
+          "dependencies": [],
+          "id": "Python.Python.3.13"
+        },
+        {
+          "manager": "winget",
+          "name": "Python Launcher",
+          "version": "3.13.0",
+          "installed": false,
+          "description": "Python launcher for Windows",
+          "sizeKb": 300,
+          "dependencies": [],
+          "id": "Python.Launcher"
+        }
+      ],
+      "indexFresh": {},
+      "venvs": {},
+      "activeVenv": null
+    },
+    "identity": {
+      "sudoCached": true
+    }
+  }
+}

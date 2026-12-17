@@ -1,0 +1,100 @@
+{
+  "id": "system-perms",
+  "title": "Files and folders with owners, modes and ACLs to inspect and fix",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "deploy.sh": "#!/bin/sh\necho \"deploying the site\"\n",
+    "secret.txt": "personal notes, keep private\n",
+    "notes.txt": "Meeting notes\n",
+    "upload/": null,
+    "site/index.html": "<h1>Lab site</h1>\n",
+    "site/css/app.css": "body { margin: 0; }\n",
+    "project/README.md": "# Project\n",
+    "project/build/app.js": "console.log('built');\n",
+    "Reports/q1.txt": "Q1 figures\n",
+    "Reports/q2.txt": "Q2 figures\n",
+    "Shared/plan.txt": "Team plan\n",
+    "Public/readme.txt": "Anyone may read this\n"
+  },
+  "meta": {
+    "deploy.sh": {
+      "mode": "644"
+    },
+    "secret.txt": {
+      "mode": "644"
+    },
+    "notes.txt": {
+      "mode": "644"
+    },
+    "upload": {
+      "mode": "777"
+    },
+    "site": {
+      "owner": "root",
+      "group": "root",
+      "mode": "755"
+    },
+    "site/index.html": {
+      "owner": "root",
+      "group": "root",
+      "mode": "644"
+    },
+    "site/css": {
+      "owner": "root",
+      "group": "root",
+      "mode": "755"
+    },
+    "site/css/app.css": {
+      "owner": "root",
+      "group": "root",
+      "mode": "644"
+    },
+    "project/build": {
+      "owner": "root",
+      "group": "wheel",
+      "mode": "755"
+    },
+    "project/build/app.js": {
+      "owner": "root",
+      "group": "wheel",
+      "mode": "644"
+    },
+    "Reports": {
+      "owner": "Administrators",
+      "acl": [
+        {
+          "principal": "NT AUTHORITY\\SYSTEM",
+          "rights": "F",
+          "inheritance": "(OI)(CI)"
+        },
+        {
+          "principal": "BUILTIN\\Administrators",
+          "rights": "F",
+          "inheritance": "(OI)(CI)"
+        },
+        {
+          "principal": "BUILTIN\\Users",
+          "rights": "RX",
+          "inheritance": "(OI)(CI)"
+        }
+      ]
+    },
+    "Public": {
+      "acl": [
+        {
+          "principal": "Everyone",
+          "rights": "F",
+          "inheritance": "(OI)(CI)"
+        }
+      ]
+    }
+  },
+  "world": {
+    "identity": {
+      "sudoAllowed": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "system-jobs",
+  "title": "Build and backup scripts for every shell, to run in the background",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "build.sh": "#!/bin/sh\necho \"building\"\nsleep 120\necho \"build done\"\n",
+    "backup.sh": "#!/bin/sh\necho \"backup started\"\nsleep 3600\n",
+    "build.ps1": "Write-Output 'building'\nStart-Sleep -Seconds 120\n",
+    "backup.ps1": "Write-Output 'backup started'\nStart-Sleep -Seconds 3600\n",
+    "build.cmd": "@echo off\necho building\ntimeout /t 120 /nobreak > nul\n",
+    "backup.cmd": "@echo off\necho backup started\ntimeout /t 3600 /nobreak > nul\n",
+    "notes.txt": "Meeting notes\n"
+  },
+  "meta": {
+    "build.sh": {
+      "mode": "755"
+    },
+    "backup.sh": {
+      "mode": "755"
+    }
+  },
+  "world": {
+    "identity": {
+      "sudoAllowed": true
+    }
+  }
+}

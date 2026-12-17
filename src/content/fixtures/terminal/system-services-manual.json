@@ -1,0 +1,79 @@
+{
+  "id": "system-services-manual",
+  "title": "nginx and the Print Spooler run now but do not start at boot",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "After the last reboot the web server and printing were down.\n"
+  },
+  "world": {
+    "identity": {
+      "sudoAllowed": true
+    },
+    "services": {
+      "units": [
+        {
+          "name": "nginx.service",
+          "description": "A high performance web server and a reverse proxy server",
+          "active": "active",
+          "sub": "running",
+          "enabled": "disabled",
+          "mainPid": 812,
+          "exec": "/usr/sbin/nginx -g daemon off;",
+          "since": "2025-06-12 08:30:12",
+          "memoryMb": 6.1,
+          "unitFile": "/usr/lib/systemd/system/nginx.service"
+        },
+        {
+          "name": "ssh.service",
+          "description": "OpenBSD Secure Shell server",
+          "active": "active",
+          "sub": "running",
+          "enabled": "enabled",
+          "mainPid": 612,
+          "exec": "/usr/sbin/sshd -D",
+          "since": "2025-06-12 08:30:09",
+          "memoryMb": 4.2,
+          "unitFile": "/usr/lib/systemd/system/ssh.service"
+        },
+        {
+          "name": "cron.service",
+          "description": "Regular background program processing daemon",
+          "active": "active",
+          "sub": "running",
+          "enabled": "enabled",
+          "mainPid": 540,
+          "exec": "/usr/sbin/cron -f",
+          "since": "2025-06-12 08:30:08",
+          "memoryMb": 1.1,
+          "unitFile": "/usr/lib/systemd/system/cron.service"
+        }
+      ],
+      "winServices": [
+        {
+          "name": "Spooler",
+          "displayName": "Print Spooler",
+          "status": "Running",
+          "startType": "Manual",
+          "pid": 1320
+        },
+        {
+          "name": "W32Time",
+          "displayName": "Windows Time",
+          "status": "Stopped",
+          "startType": "Manual",
+          "pid": null
+        },
+        {
+          "name": "wuauserv",
+          "displayName": "Windows Update",
+          "status": "Running",
+          "startType": "Manual",
+          "pid": 812
+        }
+      ]
+    }
+  }
+}

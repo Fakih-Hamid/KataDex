@@ -1,0 +1,52 @@
+.view { display: flex; flex-direction: column; gap: var(--space-4); max-width: 1200px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); flex-wrap: wrap; }
+.h1 { margin: 0; font-size: 2.2rem; }
+.h1::before { content: '型'; color: var(--seal); margin-right: 10px; font-family: serif; }
+.intro { margin: 4px 0 0; color: var(--ink-3); }
+.counter { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.counterNum { font-family: var(--font-label); font-size: 2.2rem; font-weight: 800; color: var(--seal); }
+.toolbar { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: var(--space-2) 0; border-bottom: var(--rule); }
+.filter { flex: 1 1 240px; }
+.input { width: 100%; min-height: 40px; padding: 6px 12px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: var(--font-mono); }
+.input:focus { border-color: var(--seal); outline: none; box-shadow: 3px 3px 0 var(--seal); }
+.tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+.tab {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-2); padding: 8px 10px;
+  font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
+  border-bottom: 3px solid transparent;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.9rem; }
+.empty { color: var(--ink-3); }
+.track { display: flex; flex-direction: column; gap: var(--space-3); }
+.trackHead { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; border-left: 8px solid var(--accent); padding-left: var(--space-3); }
+.h2 { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 1.3rem; }
+.h2 svg { color: var(--accent); }
+.platforms { display: flex; gap: 4px; flex-wrap: wrap; }
+.platform { border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink-2); padding: 4px 10px; font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+.platform[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.module { border: 2px solid var(--line-strong); background: var(--surface); box-shadow: var(--shadow-1); }
+.moduleHead { display: flex; gap: 10px; align-items: baseline; padding: 6px 12px; border-bottom: 2px solid var(--line); background: var(--surface-2); }
+.moduleId { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); font-weight: 800; }
+.moduleTitle { font-weight: 700; font-size: 0.95rem; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(160px, 1.6fr) auto auto; gap: var(--space-3); align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row:hover { background: var(--surface-2); }
+.title { text-align: left; background: none; border: 0; padding: 0; color: var(--ink); font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+.title:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.basic { color: var(--amber); margin-right: 6px; font-size: 0.8rem; }
+.answer { color: var(--ink); background: var(--bg); padding: 3px 8px; border: 1px solid var(--line); font-size: 0.88rem; overflow-wrap: anywhere; }
+.answerOff { color: var(--ink-3); font-style: italic; font-family: var(--font-sans); }
+.meta { white-space: nowrap; }
+.actions { display: flex; gap: 4px; }
+.mini { min-width: 32px; min-height: 32px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: 0.9rem; }
+.mini:hover { color: var(--accent); border-color: var(--accent); }
+.mini[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr auto; }
+  .answer { grid-column: 1 / -1; }
+  .meta { display: none; }
+  .toolbar { position: static; }
+}

@@ -1,0 +1,26 @@
+.view { display: flex; flex-direction: column; gap: var(--space-3); max-width: 1100px; }
+.h1 { margin: 0; font-size: 1.5rem; }
+.h2 { margin: var(--space-2) 0; font-size: 1.1rem; }
+.muted { color: var(--ink-3); font-size: 0.9rem; margin: 0; }
+.budgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); max-width: 720px; }
+.budget {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
+  border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); padding: 14px 16px;
+  box-shadow: var(--shadow-1); transition: transform var(--motion), border-color var(--motion), box-shadow var(--motion);
+}
+.budget:hover { transform: translateY(-2px); border-color: var(--accent); }
+.budget svg { color: var(--accent); }
+.budgetActive { border-color: var(--accent); box-shadow: 4px 4px 0 var(--accent); background: var(--accent-soft); }
+.budgetLabel { font-weight: 800; font-size: 1.05rem; }
+.budgetHint { color: var(--ink-3); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .budget, .budget:hover { transition: none; transform: none; } }
+.filters { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
+.filters legend { font-weight: 600; padding: 0 4px; }
+.checks { display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-1) 0; }
+.check { display: inline-flex; align-items: center; gap: 6px; }
+.row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.progress { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; color: var(--ink-2); }
+.pill { font-size: 0.8rem; padding: 1px 8px; border-radius: var(--radius-sm); background: var(--paper-3); }
+.reason { font-size: 0.85rem; color: var(--ink-3); margin-right: auto; }
+.list { margin: 0; padding-left: var(--space-4); }
+.linkBtn { background: none; border: 0; padding: 0; color: var(--slate); font-weight: 600; text-decoration: underline; }

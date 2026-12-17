@@ -1,0 +1,63 @@
+/* Stamp motif: the level is a hanko impression; badges are seals. */
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink);
+  padding: 3px 10px 3px 3px; border: 2px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface);
+  box-shadow: 3px 3px 0 var(--line-strong);
+}
+.chip:hover { background: var(--surface-2); }
+.chipLevel {
+  width: 28px; height: 28px; border-radius: var(--radius-sm); display: grid; place-items: center; font-weight: 900; color: var(--ink);
+  background: var(--seal); transform: rotate(-6deg); font-family: var(--font-label);
+}
+.chipText { display: flex; flex-direction: column; gap: 3px; min-width: 86px; }
+.chipName { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; line-height: 1; }
+.chipBar { height: 4px; background: var(--surface-3); overflow: hidden; }
+.chipFill { display: block; height: 100%; background: var(--seal); transition: width var(--motion); }
+.chipXp { font-family: var(--font-label); font-size: 0.72rem; color: var(--ink-3); font-weight: 700; }
+
+.view { display: flex; flex-direction: column; gap: var(--space-5); max-width: 1100px; }
+.hero {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); align-items: center;
+  padding: var(--space-5); border: 2px solid var(--line-strong); background: var(--surface); box-shadow: var(--shadow-1);
+}
+.levelBig { display: flex; align-items: center; gap: var(--space-4); }
+.levelNum {
+  width: 84px; height: 84px; display: grid; place-items: center; font-size: 2.4rem; font-weight: 900; color: var(--ink);
+  background: var(--seal); border: 3px solid var(--ink); outline: 3px solid var(--seal); outline-offset: -8px;
+  transform: rotate(-6deg); font-family: var(--font-label);
+}
+.levelLabel { display: block; font-family: var(--font-label); font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.12em; }
+.levelName { display: block; font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; }
+.xpBlock { display: flex; flex-direction: column; gap: 8px; }
+.xpRow { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 1.05rem; font-family: var(--font-label); }
+.bar { height: 12px; background: var(--surface-3); border: 2px solid var(--line-strong); overflow: hidden; }
+.fill { height: 100%; background: var(--seal); transition: width var(--motion); }
+.muted { color: var(--ink-3); font-size: 0.9rem; margin: 0; display: block; }
+.h2 { margin: 0 0 var(--space-3); font-size: 0.8rem; font-family: var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.tracks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.trackCard {
+  display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3);
+  background: var(--surface); border: 2px solid var(--line-strong); border-left: 8px solid var(--accent); box-shadow: var(--shadow-1);
+}
+.trackName { font-weight: 900; font-size: 1.05rem; }
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.badge {
+  display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3);
+  background: var(--surface); border: 2px dashed var(--line-strong); opacity: 0.55;
+}
+.badgeOn { opacity: 1; border-style: solid; border-color: var(--seal); box-shadow: 4px 4px 0 var(--seal); }
+.badgeIcon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--seal); color: var(--ink); flex-shrink: 0; transform: rotate(-6deg); border: 2px solid var(--ink); }
+.badge:not(.badgeOn) .badgeIcon { background: var(--surface-3); border-color: var(--line-strong); color: var(--ink-3); transform: none; }
+.badgeName { display: block; font-weight: 800; }
+
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 32px)); }
+.toast {
+  display: flex; gap: 10px; align-items: center; padding: 10px 12px;
+  background: var(--bg-2); border: 2px solid var(--seal); box-shadow: 4px 4px 0 var(--seal);
+  animation: toastIn var(--motion) both;
+}
+.toastIcon { width: 36px; height: 36px; display: grid; place-items: center; background: var(--seal); color: var(--ink); flex-shrink: 0; transform: rotate(-6deg); }
+.toastBody { display: block; color: var(--ink-3); font-size: 0.85rem; }
+.toastClose { margin-left: auto; background: none; border: 0; color: var(--ink-3); font-size: 1.2rem; }
+@keyframes toastIn { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }

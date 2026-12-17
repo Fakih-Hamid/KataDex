@@ -1,0 +1,45 @@
+{
+  "id": "system-perms-shares",
+  "title": "A web root under /srv owned by root, and a Reports folder only its owner can open",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "Reports/q1.txt": "Q1 figures\n",
+    "Reports/q2.txt": "Q2 figures\n"
+  },
+  "absolute": {
+    "posix": {
+      "/srv/site/index.html": "<h1>Lab site</h1>\n",
+      "/srv/site/css/app.css": "body { margin: 0; }\n"
+    }
+  },
+  "meta": {
+    "/srv/site": {
+      "owner": "root",
+      "group": "root",
+      "mode": "755"
+    },
+    "/srv/site/index.html": {
+      "owner": "root",
+      "group": "root",
+      "mode": "644"
+    },
+    "/srv/site/css": {
+      "owner": "root",
+      "group": "root",
+      "mode": "755"
+    },
+    "/srv/site/css/app.css": {
+      "owner": "root",
+      "group": "root",
+      "mode": "644"
+    }
+  },
+  "world": {
+    "identity": {
+      "sudoAllowed": true
+    }
+  }
+}

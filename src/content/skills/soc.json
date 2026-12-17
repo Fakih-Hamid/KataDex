@@ -1,0 +1,2667 @@
+{
+  "track": "soc",
+  "skills": [
+    {
+      "id": "soc.concept.event-alert-case",
+      "track": "soc",
+      "moduleIds": [
+        "S01"
+      ],
+      "title": "Tell an event, a copy, an alert and a case apart",
+      "formalTerm": "Source event / received copy / alert / case",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "three alerts means three incidents?",
+          "what is the difference between an event and an alert",
+          "why do I have two alerts for the same thing",
+          "duplicate alerts same event id",
+          "what does an alert actually prove",
+          "trace a record from source to alert to case"
+        ],
+        "fr": [
+          "trois alertes ça fait trois incidents",
+          "différence entre un événement et une alerte",
+          "pourquoi deux alertes pour la même chose",
+          "alertes en double même identifiant"
+        ],
+        "syntax": [
+          "event_id",
+          "alert_id",
+          "row_id"
+        ],
+        "aliases": [
+          "alert vs event",
+          "alert vs incident",
+          "duplicate alert",
+          "doublon"
+        ]
+      },
+      "disambiguation": "counting what happened, not how many rules fired",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "source event → received copy (row) → alert (rule fired on a row) → case (your folder)",
+          "spoken": "one event, possibly several copies, each copy may raise an alert, all alerts go in one case",
+          "effect": "Three alerts on FILE-01 replay as: E41 arrives twice (R1, R2) and E42 once (R3); three alerts, two changes, one case.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "alert_id | row_id | event_id\nA1 | R1 | E41\nA2 | R2 | E41\nA3 | R3 | E42",
+            "after": "change (source:event_id) | copies | alerts\nfiles:E41 | R1, R2 | A1, A2\nfiles:E42 | R3 | A3\n→ 3 alerts, 2 distinct changes, 1 case"
+          },
+          "tokens": [
+            {
+              "token": "source event",
+              "meaning": "what the fictional system recorded once (E41)"
+            },
+            {
+              "token": "received copy",
+              "meaning": "a row as the SOC got it; E41 arrived twice (R1, R2)"
+            },
+            {
+              "token": "alert",
+              "meaning": "a rule fired on a row; it says \"look here\", not \"this happened\""
+            },
+            {
+              "token": "case",
+              "meaning": "the folder where all three alerts are worked and one decision is made"
+            }
+          ],
+          "why": {
+            "idea": "Alerts are produced by rules reading copies; copies can repeat. Only the (source, event_id) pair counts a change.",
+            "mistake": "Counting alerts or rows as incidents inflates the picture and earns nothing: an incident needs established impact."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-01"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS models one event with its own id and timestamps; the same event may be ingested more than once."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s01-trace-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s01-trace-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s01-trace-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.scope.distinct-changes",
+        "soc.time.two-clocks"
+      ]
+    },
+    {
+      "id": "soc.time.two-clocks",
+      "track": "soc",
+      "moduleIds": [
+        "S09",
+        "S04"
+      ],
+      "title": "Read the two clocks: event time and ingestion time",
+      "formalTerm": "Event time vs ingestion time (ECS @timestamp vs event.ingested)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "which timestamp should I use",
+          "event time vs ingestion time",
+          "why does the later alert describe an earlier event",
+          "convert +02:00 to UTC",
+          "order events by time with different offsets",
+          "what is ingested time"
+        ],
+        "fr": [
+          "quelle horodatage utiliser",
+          "heure de l'événement ou heure de réception",
+          "convertir +02:00 en UTC",
+          "ordre des événements fuseaux différents"
+        ],
+        "syntax": [
+          "event_time",
+          "ingested_utc",
+          "+02:00",
+          "Z",
+          "sort by event_time",
+          "sort by ingested_utc",
+          "display utc"
+        ],
+        "aliases": [
+          "two clocks",
+          "timestamp",
+          "timezone offset",
+          "UTC",
+          "fuseau horaire"
+        ]
+      },
+      "disambiguation": "when it happened versus when the SOC received it",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "| display utc  then  | sort by event_time   (arrival order: | sort by ingested_utc)",
+          "spoken": "show UTC, then sort on the event clock; use the ingestion clock only to explain arrival",
+          "effect": "E41 (11:00+02:00 = 09:00Z) comes before E42 (09:03Z), although R2, a copy of E41, arrived after R3.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "row | event_time (original) | ingested_utc\nR1 | 2025-06-15T11:00:00+02:00 | 09:01Z\nR2 | 2025-06-15T11:00:00+02:00 | 09:06Z\nR3 | 2025-06-15T09:03:00Z | 09:04Z",
+            "after": "event clock (UTC): E41 09:00Z → E42 09:03Z\ningestion clock: R1 09:01Z → R3 09:04Z → R2 09:06Z"
+          },
+          "tokens": [
+            {
+              "token": "event_time",
+              "meaning": "when the source says it happened; keeps its offset"
+            },
+            {
+              "token": "+02:00",
+              "meaning": "two hours ahead of UTC: subtract two hours to get UTC"
+            },
+            {
+              "token": "Z",
+              "meaning": "already UTC"
+            },
+            {
+              "token": "ingested_utc",
+              "meaning": "when the SOC received the copy"
+            }
+          ],
+          "why": {
+            "idea": "Two clocks answer two questions: what happened first, and what arrived first. Mixing them reorders history.",
+            "mistake": "Comparing original strings (11:00 vs 09:03) without the offset puts E42 before E41."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-01"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS separates @timestamp / event.created (when the event happened) from event.ingested (when it reached the pipeline)."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-final-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s09-order-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s09-order-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s09-order-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.concept.event-alert-case",
+        "soc.scope.distinct-changes"
+      ]
+    },
+    {
+      "id": "soc.scope.distinct-changes",
+      "track": "soc",
+      "moduleIds": [
+        "S04",
+        "S09"
+      ],
+      "title": "Count distinct changes and check their coverage",
+      "formalTerm": "Distinct (source, event_id) pairs; approval coverage",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how many changes actually happened",
+          "count distinct events not rows",
+          "group by asset and count distinct",
+          "does the change request cover this change",
+          "same change reference different folder",
+          "conflicting copies same event id"
+        ],
+        "fr": [
+          "combien de changements ont réellement eu lieu",
+          "compter les événements distincts",
+          "la demande de changement couvre-t-elle cette modification"
+        ],
+        "syntax": [
+          "count distinct event_id",
+          "count distinct change",
+          "group by asset",
+          "change_ref"
+        ],
+        "aliases": [
+          "distinct count",
+          "scope",
+          "coverage",
+          "périmètre"
+        ]
+      },
+      "disambiguation": "scope of what changed, not severity of the alert",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "asset = FILE-01 | count distinct change   → 2 ; then match each change to an approval on ref + asset + folder + action + window",
+          "spoken": "filter the asset, count distinct source-and-event-id pairs, then check each pair against the register",
+          "effect": "Two distinct changes: files:E41 (Reports, covered by CH-7) and files:E42 (Archive, no approval).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "3 rows: R1 E41 Reports CH-7 · R2 E41 Reports CH-7 · R3 E42 Archive CH-7",
+            "after": "files:E41 Reports 09:00Z copies R1,R2 → covered (C1: CH-7 Reports 08:55-09:15Z)\nfiles:E42 Archive 09:03Z copies R3 → uncovered (C2: no approval for Archive)"
+          },
+          "tokens": [
+            {
+              "token": "count distinct change",
+              "meaning": "count unique (source, event_id) pairs"
+            },
+            {
+              "token": "CH-7",
+              "meaning": "a reference carried by the record; a claim until the register matches it"
+            },
+            {
+              "token": "covered",
+              "meaning": "reference, asset, folder, action and time window all match an approval"
+            }
+          ],
+          "why": {
+            "idea": "The source contract says one (source, event_id) is one change. Copies are kept, grouped, and flagged when they disagree.",
+            "mistake": "R3 carries CH-7 too, but CH-7 approves Reports, not Archive: same reference, different folder, not covered."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-01"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "Elastic Common Schema · event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "event.id identifies a unique event; duplicates of the same id are copies, not new events."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-final-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s04-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s04-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s04-count-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.concept.event-alert-case",
+        "soc.decide.verify-with-owner"
+      ]
+    },
+    {
+      "id": "soc.evidence.attach",
+      "track": "soc",
+      "moduleIds": [
+        "S03",
+        "S10"
+      ],
+      "title": "Attach the records that support each claim",
+      "formalTerm": "Evidence linking",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "which records should I attach",
+          "pin evidence to a claim",
+          "what does this record prove",
+          "what the records do not show",
+          "do I need both copies"
+        ],
+        "fr": [
+          "quelles pièces joindre",
+          "épingler une preuve",
+          "ce que les enregistrements ne montrent pas"
+        ],
+        "syntax": [
+          "compare R2 R3"
+        ],
+        "aliases": [
+          "evidence",
+          "attach",
+          "pin",
+          "preuve"
+        ]
+      },
+      "disambiguation": "linking records to claims, not collecting everything",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "attach one copy of E41 (R1 or R2), R3, the approval C1 and the register statement C2; list what no record shows",
+          "spoken": "one copy per change, the approval that covers, the statement that nothing covers, plus the explicit gaps",
+          "effect": "Every sentence of the handover points to an id; the gap \"no file was read\" is stated, not implied.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "claim | evidence\nCH-7 covers Reports | ?\nArchive needs verification | ?\nNo file read | ?",
+            "after": "claim | evidence\nCH-7 covers Reports | R1 (or R2) + C1\nArchive needs verification | R3 + C2 + C3 (owner)\nNo file read | no record supplied (stated as a limitation)"
+          },
+          "why": {
+            "idea": "A claim without an id cannot be checked by the next shift. A missing record is itself a finding.",
+            "mistake": "Attaching both copies as two events, or attaching nothing for the negative claim."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-01"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background on documenting evidence during incident analysis. No claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-final-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s03-attach-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s03-attach-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s03-attach-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.handover.provisional",
+        "soc.scope.distinct-changes"
+      ]
+    },
+    {
+      "id": "soc.decide.verify-with-owner",
+      "track": "soc",
+      "moduleIds": [
+        "S11"
+      ],
+      "title": "Decide: close, verify with the owner, or declare impact",
+      "formalTerm": "Playbook decision",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "should I close this case",
+          "when do I escalate",
+          "no approval found what next",
+          "can I declare data loss",
+          "the register is unavailable what can I conclude",
+          "alarming title benign cause"
+        ],
+        "fr": [
+          "dois-je clore le dossier",
+          "quand escalader",
+          "pas d'approbation trouvée",
+          "le registre est indisponible"
+        ],
+        "syntax": [
+          "verify-with-owner",
+          "close-case",
+          "declare-data-loss",
+          "flag-for-review"
+        ],
+        "aliases": [
+          "decision",
+          "escalation",
+          "owner check",
+          "playbook"
+        ]
+      },
+      "disambiguation": "what the records justify, not what the title suggests",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "verify-with-owner · folder Archive · support R3 · limitation: no approval for Archive, no file access shown",
+          "spoken": "refer the uncovered change to the file-services team; neither close nor declare loss",
+          "effect": "The case stays open on one question the owner can answer; nothing is claimed beyond the records.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "option | fits the records?\nclose-case | CH-7 covers Reports only → premature\ndeclare-data-loss | no record shows a read → exceeds evidence\nverify-with-owner | Archive unmatched → playbook rule 2",
+            "after": "decision: verify-with-owner (Archive)\nsupport: R3 (+ C2)\nlimitation: no approval for Archive; no file access shown\nseverity (supplied: high) ≠ confidence (yours) ≠ impact (none established) ≠ priority (before the business day)"
+          },
+          "tokens": [
+            {
+              "token": "verify-with-owner",
+              "meaning": "ask the accountable team to confirm or deny the change"
+            },
+            {
+              "token": "limitation",
+              "meaning": "what the records cannot tell you; always stated"
+            }
+          ],
+          "why": {
+            "idea": "The playbook routes unmatched changes to the owner. Impact needs its own evidence. Missing documentation is not intent.",
+            "mistake": "Closing because CH-7 appears on every row, or declaring loss because the title says \"unauthorised access\"."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-01"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background on analysis and prioritisation in incident response. The playbook here is fictional."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-d",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s11-decide-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s11-decide-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s11-decide-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.scope.distinct-changes",
+        "soc.handover.provisional"
+      ]
+    },
+    {
+      "id": "soc.handover.provisional",
+      "track": "soc",
+      "moduleIds": [
+        "S12"
+      ],
+      "title": "Hand over a provisional conclusion",
+      "formalTerm": "Shift handover",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how do I write a handover",
+          "what goes in a shift handover note",
+          "fact vs plausible explanation vs unsupported claim",
+          "update the handover after a new record",
+          "provisional conclusion"
+        ],
+        "fr": [
+          "comment rédiger une relève",
+          "que mettre dans la note de relève",
+          "fait ou hypothèse"
+        ],
+        "syntax": [],
+        "aliases": [
+          "handover",
+          "relève",
+          "shift note",
+          "provisional"
+        ]
+      },
+      "disambiguation": "a note the next shift can act on, not a final report",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "facts (with ids) · confidence · contrary evidence · impact · missing data · next action · linked evidence",
+          "spoken": "seven fields, each short, every fact tied to a record id",
+          "effect": "Model note: \"Three alerts correspond to two changes on FILE-01. CH-7 covers Reports. The access added to Archive still has to be confirmed with the file-services team. The available records show no file being read.\"",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "field | before\nfacts | \"suspicious access on FILE-01\"\nimpact | \"probable data exposure\"\nnext action | escalate",
+            "after": "field | after\nfacts | R1/R2 = E41 Reports 09:00Z; R3 = E42 Archive 09:03Z; C1 covers Reports only\nimpact | none established\nmissing data | owner confirmation for Archive; any access record\nnext action | verify-with-owner (file-services team)\nlinked | R1, R3, C1, C2"
+          },
+          "why": {
+            "idea": "A handover separates a fact, a plausible explanation, an unsupported claim and a verification request so the next shift can revise it when a record arrives.",
+            "mistake": "Writing conclusions without ids, or stating a suspicion as established impact."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-01"
+          },
+          "verification": "demonstration",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background on communicating incident status. The handover structure here is the training example's."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-01-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-final-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s12-handover-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s12-handover-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s12-handover-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.evidence.attach",
+        "soc.decide.verify-with-owner"
+      ]
+    },
+    {
+      "id": "soc.concept.alert-scope",
+      "track": "soc",
+      "moduleIds": [
+        "S01"
+      ],
+      "title": "Say what an alert establishes and what stays unknown",
+      "formalTerm": "Scope of an alert",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "what does this alert prove",
+          "what does an alert not tell me",
+          "alert says unauthorised access, is it true",
+          "what is still unknown after an alert",
+          "alert title vs record"
+        ],
+        "fr": [
+          "qu'est-ce que l'alerte établit",
+          "ce que l’alerte ne dit pas",
+          "le titre de l'alerte est-il une preuve"
+        ],
+        "syntax": [],
+        "aliases": [
+          "alert scope",
+          "what is known"
+        ]
+      },
+      "disambiguation": "what the record behind an alert shows, not the rule title",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "alert → its row → what that row records; everything else is unknown",
+          "effect": "A3 establishes that read access was added on FILE-01 \\ Archive at 09:03 UTC; no record shows a file read or who did it.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "alert | title\nA3 | Possible unauthorised access to FILE-01 \\ Archive",
+            "after": "established | R3: read access added on Archive, 09:03 UTC\nunknown | file read? who? approved?"
+          },
+          "why": {
+            "idea": "An alert is a rule saying \"look here\"; only the record it points at is evidence.",
+            "mistake": "Reading the rule title (\"unauthorised access\") as a finding."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s01-scope-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS gives each event its own id and separates when it happened from when it was ingested."
+            },
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s01-scope-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s01-scope-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s01-scope-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.concept.event-alert-case"
+      ]
+    },
+    {
+      "id": "soc.triage.policy-order",
+      "track": "soc",
+      "moduleIds": [
+        "S02"
+      ],
+      "title": "Order cases by the written policy",
+      "formalTerm": "Triage by impact × scope",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "which alert should I handle first",
+          "prioritise the alert queue",
+          "triage order impact and scope",
+          "is severity the priority",
+          "order cases by policy"
+        ],
+        "fr": [
+          "quelle alerte traiter en premier",
+          "prioriser la file des alertes",
+          "ordre de triage impact et périmètre"
+        ],
+        "syntax": [
+          "impact × scope"
+        ],
+        "aliases": [
+          "triage",
+          "priority",
+          "queue order"
+        ]
+      },
+      "disambiguation": "priority from the policy, not arrival time or severity label",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "score = impact × scope (per the written policy); ties → earlier first event",
+          "effect": "K-2 (business-critical × six accounts = 9) goes before K-3 (4) and K-1 (1), although K-1 arrived first and K-3 is labelled critical.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "case | arrived | severity | impact | scope\nK-1 | 08:01 | high | 1 | 1\nK-2 | 08:05 | medium | 3 | 3\nK-3 | 08:09 | critical | 2 | 2",
+            "after": "order | score\nK-2 | 9\nK-3 | 4\nK-1 | 1"
+          },
+          "tokens": [
+            {
+              "token": "impact",
+              "meaning": "from the service inventory"
+            },
+            {
+              "token": "scope",
+              "meaning": "how many assets or accounts"
+            },
+            {
+              "token": "severity",
+              "meaning": "the rule's label, not a priority"
+            }
+          ],
+          "why": {
+            "idea": "A written policy makes triage repeatable and defensible; the queue order and colours are not the policy.",
+            "mistake": "Working the queue top-down, or by the reddest label."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s02-order-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-order-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-order-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-order-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.triage.defend-first",
+        "soc.triage.duplicate-alert"
+      ]
+    },
+    {
+      "id": "soc.triage.defend-first",
+      "track": "soc",
+      "moduleIds": [
+        "S02"
+      ],
+      "title": "Defend the first case with two facts",
+      "formalTerm": "Triage justification",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "justify why this case comes first",
+          "two facts to defend priority",
+          "explain my triage choice",
+          "why is this case first",
+          "defend the first choice"
+        ],
+        "fr": [
+          "justifier le premier cas",
+          "deux faits pour défendre la priorité",
+          "expliquer mon choix de triage"
+        ],
+        "syntax": [],
+        "aliases": [
+          "justify priority"
+        ]
+      },
+      "disambiguation": "cite impact and scope, not the label or arrival",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "fact 1 = impact (inventory) · fact 2 = scope (count of assets or accounts)",
+          "effect": "K-2 first because PAY-01 is business-critical (F1) and six service accounts are affected (F2).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "fact | statement\nF1 | PAY-01 is business-critical\nF2 | six service accounts\nF3 | rule rated it medium\nF5 | K-1 arrived first",
+            "after": "defence | F1 (impact) + F2 (scope)"
+          },
+          "why": {
+            "idea": "The defence repeats the policy inputs, so anyone can check it.",
+            "mistake": "Citing the severity label or arrival time, which the policy excludes."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s02-defend-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-defend-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-defend-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-defend-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.triage.policy-order"
+      ]
+    },
+    {
+      "id": "soc.triage.duplicate-alert",
+      "track": "soc",
+      "moduleIds": [
+        "S02"
+      ],
+      "title": "Spot a duplicate alert for the same event",
+      "formalTerm": "Duplicate alert",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "two alerts for the same event",
+          "is this a duplicate alert",
+          "same title different event",
+          "merge duplicate alerts in the queue",
+          "spot duplicates in the queue"
+        ],
+        "fr": [
+          "alerte en double dans la file",
+          "même titre événement différent",
+          "repérer un doublon"
+        ],
+        "syntax": [],
+        "aliases": [
+          "duplicate",
+          "dedup"
+        ]
+      },
+      "disambiguation": "same source event, not the same title",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "same source + event_id → one case; same title alone → maybe two changes",
+          "effect": "Q1 and Q4 carry files:E85 (one case); Q3 has the same title but files:E86 (another case).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "alert | title | event\nQ1 | Permission changed on FILE-02 | files:E85\nQ3 | Permission changed on FILE-02 | files:E86\nQ4 | Permission changed on FILE-02 | files:E85",
+            "after": "case | alerts\nK-1 | Q1, Q4\nK-3 | Q3"
+          },
+          "why": {
+            "idea": "Rules can fire twice on copies of one event; titles repeat across different events.",
+            "mistake": "Merging alerts by title, or counting copies as more scope."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s02-dup-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS gives each event its own id and separates when it happened from when it was ingested."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-dup-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-dup-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s02-dup-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.concept.event-alert-case",
+        "soc.triage.policy-order"
+      ]
+    },
+    {
+      "id": "soc.logs.read-record",
+      "track": "soc",
+      "moduleIds": [
+        "S03"
+      ],
+      "title": "Read what, where, when and the result in a record",
+      "formalTerm": "Reading a log record",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how to read a log line",
+          "what does this log record say",
+          "did the sign in succeed or fail",
+          "which host did it happen on",
+          "read windows linux and application logs"
+        ],
+        "fr": [
+          "lire une ligne de journal",
+          "la connexion a-t-elle réussi",
+          "sur quelle machine cela est arrivé"
+        ],
+        "syntax": [
+          "result",
+          "host",
+          "forwarded_by"
+        ],
+        "aliases": [
+          "log reading",
+          "journal"
+        ]
+      },
+      "disambiguation": "host field, not the collector; result field, not the action",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "action + host + time (with offset → UTC) + result",
+          "effect": "W2: svc-backup failed to sign in on WEB-01 at 07:12 UTC (09:12+02:00); LOG-01 only forwarded it.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "record | time | host | account | action | result | forwarded_by\nW2 | 09:12:30+02:00 | WEB-01 | svc-backup | sign-in | failure | LOG-01",
+            "after": "what | sign-in failure (bad password)\nwhere | WEB-01\nwhen | 07:12:30 UTC\nresult | failure"
+          },
+          "tokens": [
+            {
+              "token": "host",
+              "meaning": "where it happened"
+            },
+            {
+              "token": "forwarded_by",
+              "meaning": "the collector that passed it on"
+            },
+            {
+              "token": "result",
+              "meaning": "what the system recorded as the outcome"
+            }
+          ],
+          "why": {
+            "idea": "A record answers four questions; each has its own field.",
+            "mistake": "Taking the collector for the location, or the action for its success."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s03-read-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-92, Guide to Computer Security Log Management",
+              "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+              "claim": "Background reading on log sources, log content and keeping original log data."
+            },
+            {
+              "title": "RFC 3339 — Date and Time on the Internet: Timestamps",
+              "url": "https://www.rfc-editor.org/rfc/rfc3339",
+              "claim": "A timestamp carries its offset from UTC; Z means UTC."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s03-read-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s03-read-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s03-read-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.evidence.attach",
+        "soc.time.two-clocks"
+      ]
+    },
+    {
+      "id": "soc.siem.time-window",
+      "track": "soc",
+      "moduleIds": [
+        "S04"
+      ],
+      "title": "See how the time window changes the count",
+      "formalTerm": "Time window in a SIEM query",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "how does the time range change my results",
+          "count events in a time window",
+          "filter events between two times",
+          "siem time picker changes the answer",
+          "events per hour on one asset"
+        ],
+        "fr": [
+          "fenêtre de temps change le résultat",
+          "compter les événements entre deux heures",
+          "filtrer par période"
+        ],
+        "syntax": [
+          "event_time >= 08:00",
+          "event_time < 09:00",
+          "asset = FILE-01"
+        ],
+        "aliases": [
+          "time range",
+          "time window"
+        ]
+      },
+      "disambiguation": "the window and the clock are part of the question",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "asset = FILE-01 and event_time >= 08:00 and event_time < 09:00 → count distinct source + event_id",
+          "effect": "FILE-01 has two distinct events from 08:00 to 09:00 UTC and three over the whole morning.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "window | FILE-01 distinct events\n08:00–09:00 | ?\nall day | ?",
+            "after": "window | FILE-01 distinct events\n08:00–09:00 | 2 (E10, E11)\nall day | 3 (E10, E11, E13)"
+          },
+          "why": {
+            "idea": "A count is only true for the window and the clock it was computed on.",
+            "mistake": "Reusing a count after changing the window, or filtering on arrival time instead of event time."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s04-window-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS gives each event its own id and separates when it happened from when it was ingested."
+            },
+            {
+              "title": "NIST SP 800-92, Guide to Computer Security Log Management",
+              "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+              "claim": "Background reading on log sources, log content and keeping original log data."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s04-window-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s04-window-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s04-window-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.scope.distinct-changes",
+        "soc.time.two-clocks"
+      ]
+    },
+    {
+      "id": "soc.identity.membership-not-use",
+      "track": "soc",
+      "moduleIds": [
+        "S05"
+      ],
+      "title": "A group add shows membership, not use",
+      "formalTerm": "Group membership vs exercised permission",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "added to a group means it used the access?",
+          "did the account use its new permission",
+          "group membership vs access",
+          "what does a group add record prove",
+          "member of admin group did it do anything"
+        ],
+        "fr": [
+          "ajouté au groupe veut dire qu'il a utilisé l'accès",
+          "appartenance au groupe ou utilisation",
+          "le compte a-t-il utilisé ses droits"
+        ],
+        "syntax": [
+          "add member"
+        ],
+        "aliases": [
+          "membership",
+          "group add"
+        ]
+      },
+      "disambiguation": "being able to, not having done",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "group-add record → membership; use → an access record by that account, after the add",
+          "effect": "I1 shows svc-report added to Finance-Readers at 09:14 UTC; no access record shows it reading anything.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "record | account | group\nI1 | svc-report | Finance-Readers",
+            "after": "evidenced | membership since 09:14 UTC\nnot evidenced | any read by svc-report"
+          },
+          "why": {
+            "idea": "A permission granted is a possibility; an access record is an action.",
+            "mistake": "Writing \"svc-report accessed finance files\" from a group-add record."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s05-member-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — group fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-group",
+              "claim": "ECS describes the group relevant to an event (group name, id, domain)."
+            },
+            {
+              "title": "MITRE ATT&CK — Account Manipulation (T1098)",
+              "url": "https://attack.mitre.org/techniques/T1098/",
+              "claim": "Adding accounts to groups is a documented technique; group changes are observable in identity logs."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-member-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-member-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-member-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.identity.match-request",
+        "soc.identity.approval-not-change"
+      ]
+    },
+    {
+      "id": "soc.identity.match-request",
+      "track": "soc",
+      "moduleIds": [
+        "S05"
+      ],
+      "title": "Match an identity change to its approved request",
+      "formalTerm": "Change-to-request reconciliation",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "match a group change to a ticket",
+          "which request approved this change",
+          "is this access change approved",
+          "reconcile identity changes with requests",
+          "ticket matches account and time"
+        ],
+        "fr": [
+          "quelle demande a approuvé ce changement",
+          "rapprocher un changement et un ticket",
+          "ce changement est-il approuvé"
+        ],
+        "syntax": [
+          "ticket",
+          "window"
+        ],
+        "aliases": [
+          "reconciliation",
+          "access request"
+        ]
+      },
+      "disambiguation": "account, access and window together, not the requester name",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "request matches when account + group + time window all match the change",
+          "effect": "I2 (user → VPN-Users, 09:20 UTC) matches T-101; T-103 has the same requester but another group.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "change | account | group | time\nI2 | user | VPN-Users | 09:20 UTC",
+            "after": "request | match?\nT-101 | yes (account, group, 09:00–10:00)\nT-103 | no (Payroll-Admins)"
+          },
+          "why": {
+            "idea": "A request is evidence of permission only for the exact change it describes.",
+            "mistake": "Matching on the requester or the group alone, or ignoring the date in the window."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s05-match-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53 Rev. 5, Security and Privacy Controls",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "Account management (AC-2) covers approving, creating and reviewing accounts and group memberships."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-match-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-match-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-match-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.identity.approval-not-change",
+        "soc.decide.verify-with-owner"
+      ]
+    },
+    {
+      "id": "soc.identity.approval-not-change",
+      "track": "soc",
+      "moduleIds": [
+        "S05"
+      ],
+      "title": "An approval does not prove the change happened",
+      "formalTerm": "Approval vs recorded change",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "the request is approved so the change was made?",
+          "approved but did it happen",
+          "approval without change record",
+          "does an approved ticket prove the access",
+          "check if approved access was applied"
+        ],
+        "fr": [
+          "la demande est approuvée donc c'est fait",
+          "approbation sans changement",
+          "le ticket prouve-t-il l'accès"
+        ],
+        "syntax": [],
+        "aliases": [
+          "approval",
+          "approved request"
+        ]
+      },
+      "disambiguation": "allowed is not done",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "approval → allowed; change record (result success) → done",
+          "effect": "T-103 is approved, but no identity record adds user to Payroll-Admins: nothing changed.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "request | access | status\nT-103 | Payroll-Admins | approved",
+            "after": "change record | none\nconclusion | allowed, not done"
+          },
+          "why": {
+            "idea": "Approvals and changes live in different systems; each needs its own record.",
+            "mistake": "Listing an approved request as a granted permission."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s05-approval-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-53 Rev. 5, Security and Privacy Controls",
+              "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "claim": "Account management (AC-2) covers approving, creating and reviewing accounts and group memberships."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-approval-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-approval-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s05-approval-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.identity.match-request"
+      ]
+    },
+    {
+      "id": "soc.endpoint.device-identity",
+      "track": "soc",
+      "moduleIds": [
+        "S06"
+      ],
+      "title": "Match one device across hostname, asset tag and serial",
+      "formalTerm": "Device identity resolution",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "which device is this alert about",
+          "same hostname two devices",
+          "match endpoint alert to asset inventory",
+          "hostname vs serial number",
+          "renamed computer in the inventory"
+        ],
+        "fr": [
+          "quelle machine est concernée par l'alerte",
+          "même nom deux machines",
+          "rapprocher l'alerte et l'inventaire"
+        ],
+        "syntax": [
+          "device_id",
+          "serial",
+          "asset_tag"
+        ],
+        "aliases": [
+          "asset tag",
+          "hostname"
+        ]
+      },
+      "disambiguation": "stable identifiers, not the display name",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "match on device_id or serial; then read the asset tag; hostname only confirms",
+          "effect": "E-1 (LAPTOP-07, d-4471, SN-77A1) is AT-1007; AT-1012 shares the name but is a retired laptop.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "tag | hostname | serial | device_id\nAT-1007 | LAPTOP-07 | SN-77A1 | d-4471\nAT-1012 | LAPTOP-07 | SN-90C2 | d-5520",
+            "after": "E-1 → AT-1007 (device_id and serial match)"
+          },
+          "why": {
+            "idea": "Names are reused and changed; hardware and agent ids stay with the device.",
+            "mistake": "Joining sources on the hostname alone."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s06-device-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — host fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-host",
+              "claim": "ECS keeps host.name (a name) apart from host.id (a unique host id)."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-device-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-device-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-device-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.endpoint.deployment-match"
+      ]
+    },
+    {
+      "id": "soc.endpoint.time-offset",
+      "track": "soc",
+      "moduleIds": [
+        "S06"
+      ],
+      "title": "Line up device times and UTC windows",
+      "formalTerm": "Clock offsets between sources",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "endpoint time vs deployment window time zone",
+          "convert device local time to utc",
+          "alert time has an offset",
+          "compare times from two sources",
+          "minus four hours offset to utc"
+        ],
+        "fr": [
+          "convertir l'heure du poste en UTC",
+          "décalage horaire entre deux sources",
+          "comparer l'heure de l'alerte et la fenêtre"
+        ],
+        "syntax": [
+          "-04:00",
+          "+09:00"
+        ],
+        "aliases": [
+          "offset",
+          "time zone"
+        ]
+      },
+      "disambiguation": "normalise both sides to UTC before comparing",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "UTC = local time − offset   (10:05+02:00 → 08:05Z; 15:40-04:00 → 19:40Z)",
+          "effect": "E-1 at 10:05+02:00 is 08:05 UTC, inside DEP-32 (07:30–08:30 UTC).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "source | time\nendpoint | 2025-06-20T10:05:00+02:00\ndeployment | 07:30–08:30 UTC",
+            "after": "endpoint (UTC) | 08:05Z → inside the window"
+          },
+          "tokens": [
+            {
+              "token": "+02:00",
+              "meaning": "subtract two hours for UTC"
+            },
+            {
+              "token": "-04:00",
+              "meaning": "add four hours for UTC"
+            },
+            {
+              "token": "Z",
+              "meaning": "already UTC"
+            }
+          ],
+          "why": {
+            "idea": "Two sources only agree on a time after both are in UTC.",
+            "mistake": "Comparing a local time with a UTC window, or applying the offset in the wrong direction."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s06-time-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "RFC 3339 — Date and Time on the Internet: Timestamps",
+              "url": "https://www.rfc-editor.org/rfc/rfc3339",
+              "claim": "A timestamp carries its offset from UTC; Z means UTC."
+            },
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS gives each event its own id and separates when it happened from when it was ingested."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-time-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-time-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-time-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.time.two-clocks",
+        "soc.endpoint.deployment-match"
+      ]
+    },
+    {
+      "id": "soc.endpoint.deployment-match",
+      "track": "soc",
+      "moduleIds": [
+        "S06"
+      ],
+      "title": "A deployment explains a process only if device and time match",
+      "formalTerm": "Change correlation for endpoint alerts",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "is this new process from the software deployment",
+          "does the deployment explain the alert",
+          "endpoint alert during patch window",
+          "deployment target and time match",
+          "new process after software update"
+        ],
+        "fr": [
+          "le déploiement explique-t-il le processus",
+          "alerte pendant la fenêtre de déploiement",
+          "nouveau processus après mise à jour"
+        ],
+        "syntax": [],
+        "aliases": [
+          "deployment",
+          "patch window"
+        ]
+      },
+      "disambiguation": "both device and time, not one of them",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "explained ⇔ deployment target = device asset tag AND event (UTC) inside the window AND status completed",
+          "effect": "DEP-32 explains E-1 (AT-1007, 08:05 UTC in 07:30–08:30); DEP-31 targets the retired AT-1012.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "deployment | target | window\nDEP-31 | AT-1012 | 06:00–07:00 UTC\nDEP-32 | AT-1007 | 07:30–08:30 UTC",
+            "after": "E-1 (AT-1007, 08:05Z) → DEP-32 ✓ · DEP-31 ✗ (other device)"
+          },
+          "why": {
+            "idea": "A planned change explains an observation only when it touches the same object at the same time.",
+            "mistake": "Accepting a deployment that matches the name or the time but not both."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s06-deploy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — host fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-host",
+              "claim": "ECS keeps host.name (a name) apart from host.id (a unique host id)."
+            },
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-deploy-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-deploy-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s06-deploy-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.endpoint.device-identity",
+        "soc.endpoint.time-offset"
+      ]
+    },
+    {
+      "id": "soc.network.dns-not-connection",
+      "track": "soc",
+      "moduleIds": [
+        "S07"
+      ],
+      "title": "A DNS answer is not a connection",
+      "formalTerm": "Name resolution vs network connection",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "dns lookup means it connected?",
+          "resolved the domain but did it connect",
+          "what does a dns log prove",
+          "nxdomain meaning",
+          "dns query vs connection"
+        ],
+        "fr": [
+          "une requête dns veut dire une connexion",
+          "nom résolu mais connexion",
+          "que prouve un journal DNS"
+        ],
+        "syntax": [
+          "NOERROR",
+          "NXDOMAIN"
+        ],
+        "aliases": [
+          "dns",
+          "lookup"
+        ]
+      },
+      "disambiguation": "a lookup, not traffic",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "DNS answer → a name resolved for a client; connection → a gateway record from that client to that address",
+          "effect": "D3 shows 198.51.100.50 resolved the partner name; no gateway record shows it connecting.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "dns | client | query | answer\nD3 | 198.51.100.50 | reports.partner.lab.example | 203.0.113.40",
+            "after": "gateway records for .50 | none\nconclusion | resolved, no recorded connection"
+          },
+          "why": {
+            "idea": "Resolution, connection and request are three steps logged by three systems.",
+            "mistake": "Reporting \"the host contacted the domain\" from a resolver log."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s07-dns-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "RFC 1035 — Domain names: implementation and specification",
+              "url": "https://www.rfc-editor.org/rfc/rfc1035",
+              "claim": "A DNS response carries answers and a response code; a name error (NXDOMAIN) means the name does not exist."
+            },
+            {
+              "title": "Elastic Common Schema — DNS fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-dns",
+              "claim": "ECS describes DNS activity (question name, answers, response code) as its own field set."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-dns-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-dns-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-dns-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.network.connection-not-request",
+        "soc.network.correlate"
+      ]
+    },
+    {
+      "id": "soc.network.connection-not-request",
+      "track": "soc",
+      "moduleIds": [
+        "S07"
+      ],
+      "title": "A connection record is not a completed request",
+      "formalTerm": "Connection vs application request",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "connection in firewall log means download?",
+          "bytes sent but did the request succeed",
+          "gateway log vs proxy log",
+          "http status 403 meaning",
+          "did the upload complete"
+        ],
+        "fr": [
+          "connexion au pare-feu veut dire téléchargement",
+          "des octets envoyés mais la requête a réussi",
+          "statut http 403"
+        ],
+        "syntax": [
+          "200",
+          "201",
+          "403",
+          "413",
+          "bytes_in"
+        ],
+        "aliases": [
+          "http status",
+          "gateway"
+        ]
+      },
+      "disambiguation": "packets exchanged versus an application result",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "gateway record → traffic; proxy/app record + status → the request and its result",
+          "effect": "Both clients sent ~50 KB, but only P4 completed (201); P5 was refused (413).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "conn | client | bytes_out | state\nG6 | .80 | 52000 | closed\nG7 | .81 | 48000 | closed",
+            "after": "req | client | status\nP4 | .80 | 201 completed\nP5 | .81 | 413 refused"
+          },
+          "why": {
+            "idea": "Only the application knows whether a request succeeded; the network sees bytes.",
+            "mistake": "Treating bytes out, or a closed connection, as a successful transfer."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s07-conn-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "RFC 9110 — HTTP Semantics",
+              "url": "https://www.rfc-editor.org/rfc/rfc9110",
+              "claim": "The status code of a response states the result of the request (2xx success, 4xx client error such as 403 or 413)."
+            },
+            {
+              "title": "Elastic Common Schema — HTTP fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-http",
+              "claim": "ECS records the HTTP response status code and response bytes of a request."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-conn-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-conn-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-conn-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.network.dns-not-connection",
+        "soc.network.correlate"
+      ]
+    },
+    {
+      "id": "soc.network.correlate",
+      "track": "soc",
+      "moduleIds": [
+        "S07"
+      ],
+      "title": "Correlate DNS, gateway and application records",
+      "formalTerm": "Cross-source correlation",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "link dns gateway and proxy logs",
+          "correlate network logs by time",
+          "which connection belongs to this request",
+          "join logs on client ip and time",
+          "match proxy record to firewall record"
+        ],
+        "fr": [
+          "corréler les journaux dns passerelle et proxy",
+          "relier une requête et une connexion",
+          "joindre les journaux par ip et heure"
+        ],
+        "syntax": [
+          "client",
+          "dest",
+          "port",
+          "time"
+        ],
+        "aliases": [
+          "correlation",
+          "join"
+        ]
+      },
+      "disambiguation": "client, address, port and time together",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "same client + resolved address + port + time (seconds apart) → one chain D → G → P",
+          "effect": "P1 ↔ G1 ↔ D1 (198.51.100.21, 203.0.113.40:443, 09:00:01–02); G3 is the same pair 30 minutes later.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "P1 | .21 | GET /monthly | 09:00:02\nG1 | .21 → 203.0.113.40:443 | 09:00:02\nG3 | .21 → 203.0.113.40:443 | 09:30:12",
+            "after": "chain | D1 → G1 → P1\nG3 → P2 (another request)"
+          },
+          "why": {
+            "idea": "One key field is rarely unique; the combination with time is.",
+            "mistake": "Joining on the client or the address alone."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s07-corr-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — DNS fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-dns",
+              "claim": "ECS describes DNS activity (question name, answers, response code) as its own field set."
+            },
+            {
+              "title": "Elastic Common Schema — HTTP fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-http",
+              "claim": "ECS records the HTTP response status code and response bytes of a request."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-corr-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-corr-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s07-corr-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.network.dns-not-connection",
+        "soc.network.connection-not-request"
+      ]
+    },
+    {
+      "id": "soc.email.delivery-open-click",
+      "track": "soc",
+      "moduleIds": [
+        "S08"
+      ],
+      "title": "Tell delivered, opened and clicked apart",
+      "formalTerm": "Message delivery vs user action",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "the phishing email was delivered so the user clicked?",
+          "delivered vs opened vs clicked",
+          "did the user click the link",
+          "what does the mail trace show",
+          "user reported clicking a link"
+        ],
+        "fr": [
+          "le mail a été livré donc l'utilisateur a cliqué",
+          "livré ouvert ou cliqué",
+          "l'utilisateur a-t-il cliqué sur le lien"
+        ],
+        "syntax": [],
+        "aliases": [
+          "phishing report",
+          "mail trace"
+        ]
+      },
+      "disambiguation": "three records, plus a statement",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "delivered (mail trace) ≠ opened (client event) ≠ clicked (proxy/endpoint record); a report is a statement",
+          "effect": "user: delivered (T1), opened (C1); the click rests only on the report U1.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "source | user\nmail trace | delivered\nclient | opened\nreport | \"I think I clicked\"",
+            "after": "recorded | delivered, opened\nreported only | click"
+          },
+          "why": {
+            "idea": "Each stage is logged by a different system; a missing log is a gap, not a no.",
+            "mistake": "Turning \"delivered\" into \"opened\", or a report into a recorded click."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s08-stage-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Elastic Common Schema — email fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-email",
+              "claim": "ECS describes email messages with their own fields (sender, recipients, delivery timestamp)."
+            },
+            {
+              "title": "MITRE ATT&CK — Phishing (T1566)",
+              "url": "https://attack.mitre.org/techniques/T1566/",
+              "claim": "Phishing is a documented technique; detection relies on several data sources, not one verdict."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-stage-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-stage-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-stage-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.email.verdict-headers",
+        "soc.email.next-evidence"
+      ]
+    },
+    {
+      "id": "soc.email.verdict-headers",
+      "track": "soc",
+      "moduleIds": [
+        "S08"
+      ],
+      "title": "Read the mail verdict and authentication headers",
+      "formalTerm": "Authentication-Results and mail verdicts",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "what does spf fail mean",
+          "read authentication results header",
+          "clean verdict means safe?",
+          "display name vs sender domain",
+          "dmarc pass meaning"
+        ],
+        "fr": [
+          "que veut dire spf fail",
+          "lire l'en-tête authentication-results",
+          "verdict propre veut dire sûr"
+        ],
+        "syntax": [
+          "Authentication-Results",
+          "spf=fail",
+          "dkim=pass",
+          "dmarc=pass"
+        ],
+        "aliases": [
+          "headers",
+          "verdict",
+          "SPF",
+          "DMARC"
+        ]
+      },
+      "disambiguation": "which domain authenticated, not whether the content is harmless",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "Authentication-Results → did the sending domain authenticate; verdict → did a rule match; display name → free text",
+          "effect": "\"Payroll Team\" <notice@payroll-notice.lab.example> with spf=fail, dmarc=fail: the domain did not authenticate.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "header | value\nFrom | \"Payroll Team\" <notice@payroll-notice.lab.example>\nAuthentication-Results | spf=fail; dkim=none; dmarc=fail",
+            "after": "established | the sending domain failed authentication\nnot established | who sent it, whether it is harmful"
+          },
+          "why": {
+            "idea": "Authentication says which domain sent a message; it does not judge the content.",
+            "mistake": "Trusting the display name, or reading a clean verdict as proof of safety."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s08-verdict-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "RFC 8601 — Message Header Field for Indicating Message Authentication Status",
+              "url": "https://www.rfc-editor.org/rfc/rfc8601",
+              "claim": "The Authentication-Results header reports the results of checks such as SPF, DKIM and DMARC."
+            },
+            {
+              "title": "RFC 7489 — DMARC",
+              "url": "https://www.rfc-editor.org/rfc/rfc7489",
+              "claim": "DMARC evaluates whether the domain in From is authenticated; it says nothing about the content."
+            },
+            {
+              "title": "RFC 5322 — Internet Message Format",
+              "url": "https://www.rfc-editor.org/rfc/rfc5322",
+              "claim": "The From field may carry a free-text display name before the address."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-verdict-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-verdict-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-verdict-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.email.delivery-open-click"
+      ]
+    },
+    {
+      "id": "soc.email.next-evidence",
+      "track": "soc",
+      "moduleIds": [
+        "S08"
+      ],
+      "title": "Ask for the next evidence instead of concluding",
+      "formalTerm": "Evidence request",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "what evidence do I need to confirm a click",
+          "which log shows the user clicked",
+          "what to request after a phishing report",
+          "next step for an email report",
+          "how to confirm an attachment was opened"
+        ],
+        "fr": [
+          "quelle preuve demander après un signalement",
+          "quel journal montre le clic",
+          "comment confirmer l'ouverture d'une pièce jointe"
+        ],
+        "syntax": [],
+        "aliases": [
+          "next evidence",
+          "proxy log",
+          "endpoint record"
+        ]
+      },
+      "disambiguation": "name the source that would hold the missing record",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "missing click → proxy log of the device in the time range; missing launch → endpoint record of the device",
+          "effect": "For user's reported click: request the proxy log for user's device between 09:15 (open) and 09:31 (report).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "stage | record\ndelivered | T1\nopened | C1\nclicked | none (report U1 only)",
+            "after": "request | proxy log, user device, 09:15–09:31 UTC"
+          },
+          "why": {
+            "idea": "An open question is closed by the record that would answer it, not by an opinion.",
+            "mistake": "Closing on the user's word, or repeating a source that cannot hold the answer."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s08-next-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            },
+            {
+              "title": "MITRE ATT&CK — Phishing (T1566)",
+              "url": "https://attack.mitre.org/techniques/T1566/",
+              "claim": "Phishing is a documented technique; detection relies on several data sources, not one verdict."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-next-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-next-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s08-next-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.email.delivery-open-click",
+        "soc.decide.owner-next-step"
+      ]
+    },
+    {
+      "id": "soc.timeline.uncertain-order",
+      "track": "soc",
+      "moduleIds": [
+        "S09"
+      ],
+      "title": "Flag an order the clocks cannot settle",
+      "formalTerm": "Timestamp precision and ordering uncertainty",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "two events in the same minute which came first",
+          "log only has minutes not seconds",
+          "uncertain order in a timeline",
+          "timestamp precision problem",
+          "cannot tell which happened first"
+        ],
+        "fr": [
+          "deux événements dans la même minute",
+          "ordre incertain dans la chronologie",
+          "précision des horodatages"
+        ],
+        "syntax": [
+          "precision"
+        ],
+        "aliases": [
+          "uncertain order",
+          "precision"
+        ]
+      },
+      "disambiguation": "precision overlap, not different offsets",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "normalise to UTC, then: minute-precise record vs any record inside that minute → flag \"order uncertain\"",
+          "effect": "X2 (door, 08:02 to the minute) and X5 (VPN, 08:02:30) cannot be ordered; X1 and X3 order cleanly once in UTC.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "rec | event_time (UTC) | precision\nX2 | 08:02 | minute\nX5 | 08:02:30 | second",
+            "after": "X2 ? X5 → flagged: order uncertain"
+          },
+          "why": {
+            "idea": "A timeline states what the clocks support; where they overlap, it says so.",
+            "mistake": "Inventing seconds for a minute-precise record, or flagging pairs that only differ in offset."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s09-uncertain-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "RFC 3339 — Date and Time on the Internet: Timestamps",
+              "url": "https://www.rfc-editor.org/rfc/rfc3339",
+              "claim": "A timestamp carries its offset from UTC; Z means UTC."
+            },
+            {
+              "title": "NIST SP 800-92, Guide to Computer Security Log Management",
+              "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+              "claim": "Background reading on log sources, log content and keeping original log data."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s09-uncertain-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s09-uncertain-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s09-uncertain-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.time.two-clocks"
+      ]
+    },
+    {
+      "id": "soc.scope.service-map",
+      "track": "soc",
+      "moduleIds": [
+        "S10"
+      ],
+      "title": "Follow the guest to the business services that depend on it",
+      "formalTerm": "Service dependency mapping",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "which business service is affected by this server",
+          "what depends on this virtual machine",
+          "map an asset to business services",
+          "impact of a change on a guest",
+          "service map dependency"
+        ],
+        "fr": [
+          "quel service métier dépend de ce serveur",
+          "cartographie des dépendances",
+          "impact d'un changement sur une VM"
+        ],
+        "syntax": [
+          "depends_on"
+        ],
+        "aliases": [
+          "service map",
+          "dependency"
+        ]
+      },
+      "disambiguation": "the guest named in the record, not its host neighbours",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "record asset (guest) → services whose depends_on lists it; host neighbours are not dependencies",
+          "effect": "FILE-01 → S-1 Monthly reporting; BACKUP-01 shares host HV-02 but S-3 does not depend on FILE-01.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "asset | runs_on\nFILE-01 | HV-02\nBACKUP-01 | HV-02",
+            "after": "FILE-01 → S-1 Monthly reporting (depends_on FILE-01)"
+          },
+          "why": {
+            "idea": "Scope follows dependencies, not physical neighbours.",
+            "mistake": "Listing every service on the same host as affected."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s10-map-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s10-map-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s10-map-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s10-map-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.scope.confirmed-plausible",
+        "infra.locate.service-host"
+      ]
+    },
+    {
+      "id": "soc.scope.confirmed-plausible",
+      "track": "soc",
+      "moduleIds": [
+        "S10"
+      ],
+      "title": "Separate confirmed effects, plausible dependencies and unknown scope",
+      "formalTerm": "Confirmed / plausible / unknown scope",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "is the impact confirmed or just possible",
+          "confirmed vs plausible impact",
+          "no logs means no impact?",
+          "unknown scope of a case",
+          "classify impact statements"
+        ],
+        "fr": [
+          "l'impact est-il confirmé ou possible",
+          "pas de journaux veut dire pas d’impact",
+          "périmètre inconnu"
+        ],
+        "syntax": [],
+        "aliases": [
+          "scope class",
+          "impact"
+        ]
+      },
+      "disambiguation": "record, map link, or nothing",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "record shows it → confirmed · map links it, no record → plausible · nothing covers it → unknown",
+          "effect": "\"Monthly reporting is affected\" is plausible (S-1 depends on FILE-01, no record shows an effect).",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "statement\nMonthly reporting is affected\nA share link was created on Uploads\nOther servers on HV-03 changed",
+            "after": "class\nplausible (map link only)\nconfirmed (F3)\nunknown (no logs supplied)"
+          },
+          "why": {
+            "idea": "Three labels keep a scope statement honest about its evidence.",
+            "mistake": "Promoting a dependency to a confirmed effect, or reading missing logs as \"no effect\"."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s10-class-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s10-class-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s10-class-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s10-class-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.scope.service-map",
+        "soc.concept.alert-scope"
+      ]
+    },
+    {
+      "id": "soc.decide.owner-next-step",
+      "track": "soc",
+      "moduleIds": [
+        "S11"
+      ],
+      "title": "Name the owner and the next observation needed",
+      "formalTerm": "Owner assignment and verification request",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "who should I ask to verify this change",
+          "who owns this server",
+          "what question to ask the service owner",
+          "next step after deciding to verify",
+          "assign an owner to the case"
+        ],
+        "fr": [
+          "à qui demander de vérifier ce changement",
+          "qui est le propriétaire du service",
+          "quelle question poser au propriétaire"
+        ],
+        "syntax": [],
+        "aliases": [
+          "owner",
+          "verification request"
+        ]
+      },
+      "disambiguation": "the service owner in the register, with one precise question",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "owner = service owner from the register; request = the change + the exact question the records cannot answer",
+          "effect": "Ask the file-services team (C3): was read access on FILE-01 \\ Archive part of CH-7?",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "open point | E42 Archive, no approval\nowner (C3) | file-services team",
+            "after": "request | file-services team: was Archive in scope of CH-7?"
+          },
+          "why": {
+            "idea": "A referral is useful only if it reaches the owner with a question they can answer.",
+            "mistake": "Asking the host team, guessing the actor, or waiting for more alerts."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s11-owner-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s11-owner-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s11-owner-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s11-owner-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.decide.verify-with-owner",
+        "soc.handover.provisional"
+      ]
+    },
+    {
+      "id": "soc.handover.update",
+      "track": "soc",
+      "moduleIds": [
+        "S12"
+      ],
+      "title": "Update the handover when a new record arrives",
+      "formalTerm": "Revising a provisional conclusion",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "a new record arrived what changes",
+          "update the handover after new evidence",
+          "late record changes the conclusion?",
+          "owner answered update the case",
+          "revise conclusion with new log"
+        ],
+        "fr": [
+          "un nouvel enregistrement est arrivé",
+          "mettre à jour la passation",
+          "réviser la conclusion"
+        ],
+        "syntax": [],
+        "aliases": [
+          "update",
+          "late record"
+        ]
+      },
+      "disambiguation": "a new copy, a new answer or a new change",
+      "answers": [
+        {
+          "profile": "soc-lab",
+          "answer": "new row → same (source, event_id)? copy, nothing new · new event_id → new change · owner answer → resolves the open point",
+          "effect": "R4 is a late copy of E42 (still two changes); C5, the owner's answer, closes Archive; F5 (E80) adds a fourth change.",
+          "beforeAfter": {
+            "kind": "table",
+            "before": "arrival | carries\nR4 | files:E42\nC5 | owner statement on Archive\nF5 | app:E80",
+            "after": "update\nno change in count\nclose with C5 as reason\nnew uncovered change → owner"
+          },
+          "why": {
+            "idea": "A provisional conclusion is revised by the record it was waiting for, and only by what that record says.",
+            "mistake": "Counting a late copy as a new change, or ignoring the owner's answer."
+          },
+          "tryScene": {
+            "engine": "soc",
+            "scenarioId": "soc-s12-update-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations",
+              "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "claim": "Background reading on incident response, prioritisation and evidence handling. KataDex makes no claim of alignment."
+            },
+            {
+              "title": "Elastic Common Schema — event fields",
+              "url": "https://www.elastic.co/docs/reference/ecs/ecs-event",
+              "claim": "ECS gives each event its own id and separates when it happened from when it was ingested."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s12-update-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s12-update-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "soc",
+          "scenarioId": "soc-s12-update-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "soc.handover.provisional"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+/** find.by-name, find.large-files, find.old-files, find.links (module 07). */
+import type { Scenario } from '../types.ts';
+import { BASH, choice, CMD, goal, NOT_CMD, notPrinted, POSIX, printed, PWSH, WINDOWS } from './common.ts';
+
+const NOT_PWSH = ['linux-bash', 'macos-zsh', 'windows-cmd'] as const;
+
+// ───────────────────────────── find.by-name ─────────────────────────────
+
+const byName: Scenario[] = [
+  goal({
+    id: 'term-07-by-name-a',
+    skill: 'find.by-name',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find every .log file under this folder, subfolders included.',
+    checks: [printed(String.raw`2025-03-01\.log`, 'the log in logs/old was found')],
+    misconceptions: [
+      { code: 'unquoted-find-pattern', text: 'Unquoted, *.log is expanded by the shell before find sees it; quote the pattern.', when: { commandRan: 'find' }, only: POSIX },
+      { code: 'no-recurse', text: 'Without -Recurse (/s) only this folder is searched.', when: { any: [{ commandRan: 'Get-ChildItem', withoutFlag: '-Recurse' }, { commandRan: 'dir', withoutFlag: '/s' }] }, only: WINDOWS },
+    ],
+    traps: [
+      { profiles: BASH, steps: ['find . -name *.log'], misconception: 'unquoted-find-pattern' },
+      { profiles: PWSH, steps: ['Get-ChildItem -Filter *.log'], misconception: 'no-recurse' },
+      { profiles: CMD, steps: ['dir /b *.log'], misconception: 'no-recurse' },
+    ],
+    concept: 'A search walks down every subfolder from a starting point.',
+    partial: { bash: "find . -name 'PATTERN' searches from here; quote the pattern.", cmd: 'dir /s /b searches subfolders and prints full paths.', pwsh: 'Get-ChildItem -Recurse -Filter searches subfolders.' },
+    worked: { bash: "find . -name '*.log'", cmd: 'dir /s /b *.log', pwsh: 'Get-ChildItem -Recurse -Filter *.log' },
+    solution: { bash: ["find . -name '*.log'"], cmd: ['dir /s /b *.log'], pwsh: ['Get-ChildItem -Recurse -Filter *.log'] },
+  }),
+  goal({
+    id: 'term-07-by-name-b',
+    skill: 'find.by-name',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the log files whatever the case of .log (ERROR.LOG too).',
+    checks: [printed(String.raw`ERROR\.LOG`, 'ERROR.LOG was found'), printed(String.raw`app\.log`, 'app.log was found')],
+    misconceptions: [{ code: 'name-is-case-sensitive', text: '-name compares case exactly; -iname ignores case.', when: { commandRan: 'find', withoutFlag: '-iname' }, only: POSIX }],
+    traps: [{ profiles: POSIX, steps: ["find . -name '*.log'"], misconception: 'name-is-case-sensitive' }],
+    concept: 'Unix names are case-sensitive; Windows matching ignores case.',
+    partial: { bash: 'find has a case-insensitive twin of -name.', cmd: 'Windows already ignores case: dir /s /b *.log.', pwsh: 'Windows already ignores case: Get-ChildItem -Recurse -Filter *.log.' },
+    worked: { bash: "find . -iname '*.log'", cmd: 'dir /s /b *.log', pwsh: 'Get-ChildItem -Recurse -Filter *.log' },
+    solution: { bash: ["find . -iname '*.log'"], cmd: ['dir /s /b *.log'], pwsh: ['Get-ChildItem -Recurse -Filter *.log'] },
+  }),
+  goal({
+    id: 'term-07-by-name-c',
+    skill: 'find.by-name',
+    module: '07',
+    fixture: 'shell-project',
+    goal: 'Find every file named notes.txt anywhere under your home folder.',
+    checks: [
+      printed(String.raw`project[/\\]logs[/\\]notes\.txt`, 'the copy in project/logs was found', NOT_PWSH),
+      printed(String.raw`Directory: C:\\Users\\user\\project\\logs\s*\n(.*\n)*?.*\snotes\.txt`, 'the copy in project/logs was found', PWSH),
+    ],
+    misconceptions: [{ code: 'find-path-then-test', text: 'find takes the folder first and the name after -name; find notes.txt only looks at that one path.', when: { commandRan: 'find', withoutFlag: '-name' }, only: POSIX }],
+    traps: [{ profiles: BASH, steps: ['find notes.txt'], misconception: 'find-path-then-test' }],
+    concept: 'Search from the top folder down, by exact name.',
+    partial: { bash: 'find STARTFOLDER -name NAME', cmd: 'dir /s /b NAME', pwsh: 'Get-ChildItem -Recurse -Filter NAME' },
+    worked: { bash: 'find . -name notes.txt', cmd: 'dir /s /b notes.txt', pwsh: 'Get-ChildItem -Recurse -Filter notes.txt' },
+    solution: { bash: ['find . -name notes.txt'], cmd: ['dir /s /b notes.txt'], pwsh: ['Get-ChildItem -Recurse -Filter notes.txt'] },
+  }),
+];
+
+// ───────────────────────────── find.large-files ─────────────────────────────
+
+const BIG = [printed(String.raw`db\.dump`, 'db.dump was found'), printed(String.raw`intro\.mp4`, 'intro.mp4 was found')];
+
+const largeFiles: Scenario[] = [
+  goal({
+    id: 'term-07-large-files-a',
+    skill: 'find.large-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the files bigger than 2 KB below this folder.',
+    checks: [...BIG, notPrinted(String.raw`thumb\.png`, 'thumb.png (exactly 2 KB) is not listed')],
+    misconceptions: [{ code: 'size-without-plus', text: 'Without +, -size 2k means "about 2 KiB" (rounded up); +2k means more than 2 KiB.', when: { check: printed(String.raw`thumb\.png`, 'thumb.png listed') } }],
+    traps: [{ profiles: POSIX, steps: ['find . -type f -size 2k'], misconception: 'size-without-plus' }],
+    concept: 'Size tests compare with a threshold: more than, less than, or equal.',
+    partial: { bash: 'find -size +2k means more than 2 KiB.', cmd: 'forfiles can test @fsize: cmd /c if @fsize GTR 2048 echo @path.', pwsh: 'Filter with Where-Object Length -gt 2KB.' },
+    worked: { bash: 'find . -type f -size +2k', cmd: 'forfiles /S /C "cmd /c if @fsize GTR 2048 echo @path"', pwsh: 'Get-ChildItem -Recurse -File | Where-Object Length -gt 2KB' },
+    solution: { bash: ['find . -type f -size +2k'], cmd: ['forfiles /S /C "cmd /c if @fsize GTR 2048 echo @path"'], pwsh: ['Get-ChildItem -Recurse -File | Where-Object Length -gt 2KB'] },
+  }),
+  goal({
+    id: 'term-07-large-files-b',
+    skill: 'find.large-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the files bigger than 2500 bytes.',
+    checks: BIG,
+    misconceptions: [{ code: 'size-units-are-blocks', text: 'Without a unit, find -size counts 512-byte blocks; add c for bytes.', when: { commandRan: 'find', withFlag: '-size' }, only: POSIX }],
+    traps: [{ profiles: BASH, steps: ['find . -type f -size +2500'], misconception: 'size-units-are-blocks' }],
+    concept: 'Know the unit a size test counts in.',
+    partial: { bash: 'The c suffix means bytes: -size +2500c.', cmd: '@fsize is in bytes.', pwsh: 'Length is in bytes.' },
+    worked: { bash: 'find . -type f -size +2500c', cmd: 'forfiles /S /C "cmd /c if @fsize GTR 2500 echo @path"', pwsh: 'Get-ChildItem -Recurse -File | Where-Object Length -gt 2500' },
+    solution: { bash: ['find . -type f -size +2500c'], cmd: ['forfiles /S /C "cmd /c if @fsize GTR 2500 echo @path"'], pwsh: ['Get-ChildItem -Recurse -File | Where-Object Length -gt 2500'] },
+  }),
+  goal({
+    id: 'term-07-large-files-c',
+    skill: 'find.large-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the large files of this project: which one is the biggest?',
+    checks: [printed(String.raw`intro\.mp4`, 'intro.mp4 was found')],
+    question: choice('Which file is the biggest?', 'intro.mp4', ['db.dump', 'thumb.png']),
+    misconceptions: [
+      { code: 'size-without-plus', text: 'Without +, -size 2k means "about 2 KiB" (rounded up); +2k means more than 2 KiB.', when: { check: printed(String.raw`thumb\.png`, 'thumb.png listed') } },
+      { code: 'size-is-not-age', text: 'db.dump is the oldest file, not the biggest; compare the sizes.', when: { answer: 'db.dump' } },
+    ],
+    traps: [{ profiles: POSIX, steps: ['find . -type f -size 2k'], misconception: 'size-without-plus' }],
+    concept: 'List the big files with their sizes, then compare.',
+    partial: { bash: 'find -size +2k, then ls -l the results.', cmd: 'forfiles can print @fsize next to @path.', pwsh: 'Where-Object Length -gt 2KB keeps the Length column.' },
+    worked: { bash: 'find . -type f -size +2k', cmd: 'forfiles /S /C "cmd /c if @fsize GTR 2048 echo @fsize @path"', pwsh: 'Get-ChildItem -Recurse -File | Where-Object Length -gt 2KB' },
+    solution: { bash: ['find . -type f -size +2k', 'ls -l media/intro.mp4 backup/db.dump'], cmd: ['forfiles /S /C "cmd /c if @fsize GTR 2048 echo @fsize @path"'], pwsh: ['Get-ChildItem -Recurse -File | Where-Object Length -gt 2KB'] },
+  }),
+  goal({
+    id: 'term-07-large-files-d',
+    skill: 'find.large-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    profiles: CMD,
+    goal: 'From cmd.exe, ask PowerShell for files bigger than 100 MB.',
+    checks: [{ kind: 'commandRan', name: ['Where-Object', 'where'], label: 'the files were filtered by size' }, notPrinted(String.raw`\S`, 'no file is that big')],
+    misconceptions: [{ code: 'where-is-not-a-filter', text: 'cmd.exe has no size filter: where.exe looks for programs on PATH. Ask PowerShell with powershell -Command.', when: { commandRan: 'where' } }],
+    traps: [{ profiles: CMD, steps: ['where /r . *'], misconception: 'where-is-not-a-filter' }],
+    concept: 'cmd.exe can hand a one-line job to PowerShell.',
+    partial: 'powershell -NoProfile -Command "Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB"',
+    worked: { bash: 'This task is for cmd.exe.', cmd: 'powershell -NoProfile -Command "Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB"', pwsh: 'This task is for cmd.exe.' },
+    solution: { bash: [], cmd: ['powershell -NoProfile -Command "Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB"'], pwsh: [] },
+  }),
+  goal({
+    id: 'term-07-large-files-e',
+    skill: 'find.large-files',
+    module: '07',
+    fixture: 'shell-media',
+    start: '~/Videos',
+    profiles: NOT_CMD,
+    goal: 'Find the videos bigger than 100 MB in this folder.',
+    checks: [printed(String.raw`talk-2025\.mp4`, 'talk-2025.mp4 was found'), printed(String.raw`session\.mov`, 'raw/session.mov was found'), notPrinted(String.raw`clip\.mp4`, 'clip.mp4 (50 MB) is not listed')],
+    misconceptions: [{ code: 'size-without-plus', text: 'Without +, -size 100M means "about 100 MiB"; +100M means more than 100 MiB.', when: { check: notPrinted(String.raw`talk-2025\.mp4`, 'nothing found') }, only: POSIX }],
+    traps: [{ profiles: POSIX, steps: ['find . -type f -size 100M'], misconception: 'size-without-plus' }],
+    concept: 'Size tests compare with a threshold.',
+    partial: { bash: 'find -size +100M means more than 100 MiB.', cmd: 'forfiles can test @fsize.', pwsh: 'Where-Object Length -gt 100MB.' },
+    worked: { bash: 'find . -type f -size +100M', cmd: 'forfiles /S /C "cmd /c if @fsize GTR 104857600 echo @path"', pwsh: 'Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB' },
+    solution: { bash: ['find . -type f -size +100M'], cmd: [], pwsh: ['Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB'] },
+  }),
+];
+
+// ───────────────────────────── find.old-files ─────────────────────────────
+
+const OLD = [printed(String.raw`2025-04-20\.log`, '2025-04-20.log was found'), printed(String.raw`2025-03-01\.log`, 'the old log in logs/old was found'), notPrinted(String.raw`2025-06-01\.log`, 'the June log is not listed')];
+const PS_OLD = "Get-ChildItem logs -Recurse -Filter *.log | Where-Object LastWriteTime -lt '2025-05-16'";
+const CMD_OLD = 'forfiles /P logs /S /M *.log /D -30 /C "cmd /c echo @path"';
+
+const oldFiles: Scenario[] = [
+  goal({
+    id: 'term-07-old-files-a',
+    skill: 'find.old-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the .log files under logs untouched for over 30 days.',
+    checks: OLD,
+    misconceptions: [{ code: 'mtime-sign', text: '-30 (or -gt) means newer than 30 days; +30 (or -lt) means older.', when: { check: printed(String.raw`2025-06-01\.log`, 'June log listed') } }],
+    traps: [
+      { profiles: POSIX, steps: ["find logs -name '*.log' -mtime -30"], misconception: 'mtime-sign' },
+      { profiles: PWSH, steps: ["Get-ChildItem logs -Recurse -Filter *.log | Where-Object LastWriteTime -gt '2025-05-16'"], misconception: 'mtime-sign' },
+    ],
+    concept: 'Age tests compare the modification time with a number of days ago.',
+    partial: { bash: 'find -mtime +30 means more than 30 days ago.', cmd: 'forfiles /D -30 keeps files last changed 30 or more days ago.', pwsh: "Compare LastWriteTime with the date 30 days ago: -lt '2025-05-16'." },
+    worked: { bash: "find logs -name '*.log' -mtime +30", cmd: CMD_OLD, pwsh: PS_OLD },
+    solution: { bash: ["find logs -name '*.log' -mtime +30"], cmd: [CMD_OLD], pwsh: [PS_OLD] },
+  }),
+  goal({
+    id: 'term-07-old-files-b',
+    skill: 'find.old-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the files in logs changed after logs/ERROR.LOG was.',
+    checks: [printed(String.raw`a10\.log`, 'a10.log was found'), notPrinted(String.raw`2025-06-01\.log`, 'the older June log is not listed')],
+    misconceptions: [{ code: 'newer-path-from-here', text: '-newer takes a path from where you are: logs/ERROR.LOG, not ERROR.LOG.', when: { check: printed(String.raw`ERROR\.LOG.*No such file`, 'reference not found') }, only: POSIX }],
+    traps: [{ profiles: BASH, steps: ['find logs -newer ERROR.LOG'], misconception: 'newer-path-from-here' }],
+    concept: 'A file can serve as the reference time.',
+    partial: { bash: 'find -newer FILE keeps what changed after FILE.', cmd: 'forfiles /D with a date keeps files changed on or after it.', pwsh: 'Where-Object LastWriteTime -gt the time of ERROR.LOG (2025-06-10 12:00).' },
+    worked: { bash: 'find logs -newer logs/ERROR.LOG', cmd: 'forfiles /P logs /D 06/11/2025 /C "cmd /c echo @file"', pwsh: "Get-ChildItem logs | Where-Object LastWriteTime -gt '2025-06-10 12:00:00'" },
+    solution: { bash: ['find logs -newer logs/ERROR.LOG'], cmd: ['forfiles /P logs /D 06/11/2025 /C "cmd /c echo @file"'], pwsh: ["Get-ChildItem logs | Where-Object LastWriteTime -gt '2025-06-10 12:00:00'"] },
+  }),
+  goal({
+    id: 'term-07-old-files-c',
+    skill: 'find.old-files',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'How many .log files under logs are older than 30 days?',
+    checks: OLD,
+    question: choice('How many .log files are older than 30 days?', '3', ['2', '4']),
+    misconceptions: [
+      { code: 'mtime-sign', text: '-30 (or -gt) means newer than 30 days; +30 (or -lt) means older.', when: { check: printed(String.raw`2025-06-01\.log`, 'June log listed') } },
+      { code: 'forgot-subfolder', text: 'logs/old holds one more old log: the search goes into subfolders.', when: { answer: '2' } },
+    ],
+    traps: [{ profiles: POSIX, steps: ["find logs -name '*.log' -mtime -30"], misconception: 'mtime-sign' }],
+    concept: 'Count the results of an age search.',
+    partial: { bash: 'find logs -name "*.log" -mtime +30, then count the lines.', cmd: 'forfiles /S /D -30 lists them.', pwsh: 'Get-ChildItem -Recurse with a LastWriteTime filter lists them.' },
+    worked: { bash: "find logs -name '*.log' -mtime +30", cmd: CMD_OLD, pwsh: PS_OLD },
+    solution: { bash: ["find logs -name '*.log' -mtime +30"], cmd: [CMD_OLD], pwsh: [PS_OLD] },
+  }),
+  goal({
+    id: 'term-07-old-files-d',
+    skill: 'find.old-files',
+    module: '07',
+    fixture: 'shell-varlog',
+    profiles: BASH,
+    goal: 'Find the .log files in /var/log untouched for over 30 days.',
+    checks: [printed(String.raw`installer\.log`, 'installer.log was found'), printed(String.raw`apt/history\.log`, 'apt/history.log was found'), printed(String.raw`nginx/error\.log`, 'nginx/error.log was found'), notPrinted(String.raw`(syslog|auth\.log|dpkg\.log)`, 'the recent logs are not listed')],
+    misconceptions: [{ code: 'mtime-sign', text: '-30 means newer than 30 days; +30 means older.', when: { check: printed(String.raw`dpkg\.log`, 'recent log listed') } }],
+    traps: [{ profiles: BASH, steps: ["find /var/log -type f -name '*.log' -mtime -30"], misconception: 'mtime-sign' }],
+    concept: 'Age tests compare the modification time with a number of days ago.',
+    partial: 'Today is 15 June 2025. find -mtime +30 means more than 30 days ago.',
+    worked: { bash: "find /var/log -type f -name '*.log' -mtime +30", cmd: CMD_OLD, pwsh: PS_OLD },
+    solution: { bash: ["find /var/log -type f -name '*.log' -mtime +30"], cmd: [], pwsh: [] },
+  }),
+];
+
+// ───────────────────────────── find.links ─────────────────────────────
+
+const links: Scenario[] = [
+  goal({
+    id: 'term-07-links-a',
+    skill: 'find.links',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Show where the link named current points.',
+    checks: [printed(String.raw`releases[/\\]v2`, 'the target releases/v2 is on screen')],
+    misconceptions: [{ code: 'listing-follows-link', text: 'Listing current follows the link into the folder; readlink (Get-Item, dir /al) shows the link itself.', when: { check: printed(String.raw`app\.txt`, 'contents of the target listed') } }],
+    traps: [
+      { profiles: BASH, steps: ['ls current'], misconception: 'listing-follows-link' },
+      { profiles: PWSH, steps: ['Get-ChildItem current'], misconception: 'listing-follows-link' },
+      { profiles: CMD, steps: ['dir current'], misconception: 'listing-follows-link' },
+    ],
+    concept: 'A symbolic link is a small file that stores a path to its target.',
+    partial: { bash: 'readlink prints the stored target.', cmd: 'dir /al lists links with their target in brackets.', pwsh: 'Get-Item shows LinkType and LinkTarget.' },
+    worked: { bash: 'readlink current', cmd: 'dir /al', pwsh: 'Get-Item current | Select-Object LinkType, LinkTarget' },
+    solution: { bash: ['readlink current'], cmd: ['dir /al'], pwsh: ['Get-Item current | Select-Object LinkType, LinkTarget'] },
+  }),
+  goal({
+    id: 'term-07-links-b',
+    skill: 'find.links',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find the broken link of this project.',
+    checks: [
+      printed(String.raw`^\./old-report$`, 'old-report is listed', POSIX),
+      notPrinted(String.raw`^\./current$`, 'working links are not listed', POSIX),
+      printed(String.raw`reports[/\\]2024\.txt`, 'the missing target is on screen', WINDOWS),
+    ],
+    question: choice('Which link is broken?', 'old-report', ['current', 'latest.log']),
+    misconceptions: [{ code: 'type-l-lists-all-links', text: 'find -type l lists every link; with -L the working ones are followed, so only broken links stay links.', when: { check: printed(String.raw`^\./current$`, 'current listed') }, only: POSIX }],
+    traps: [{ profiles: POSIX, steps: ['find . -type l'], misconception: 'type-l-lists-all-links' }],
+    concept: 'A link whose target is missing still exists, but leads nowhere.',
+    partial: { bash: 'find -L . -type l keeps only the links that cannot be followed.', cmd: 'dir /al shows each target: look for one that does not exist.', pwsh: 'List the links with their targets and check which target is missing.' },
+    worked: { bash: 'find -L . -type l', cmd: 'dir /al', pwsh: 'Get-ChildItem -Attributes ReparsePoint' },
+    solution: { bash: ['find -L . -type l'], cmd: ['dir /al', 'dir reports'], pwsh: ['Get-ChildItem -Attributes ReparsePoint', 'Test-Path reports\\2024.txt'] },
+  }),
+  goal({
+    id: 'term-07-links-c',
+    skill: 'find.links',
+    module: '07',
+    fixture: 'shell-project',
+    start: '~/project',
+    goal: 'Find which real file latest.log stands for, as a full path.',
+    checks: [
+      printed(String.raw`^/(home|Users)/user/project/logs/app\.log$`, 'the full target path is on screen', POSIX),
+      printed(String.raw`logs\\app\.log`, 'the target is on screen', WINDOWS),
+    ],
+    misconceptions: [{ code: 'readlink-is-relative', text: 'readlink alone prints the stored, relative target; -f resolves it to a full path.', when: { check: printed('^logs/app\\.log$', 'relative target printed') }, only: POSIX }],
+    traps: [{ profiles: POSIX, steps: ['readlink latest.log'], misconception: 'readlink-is-relative' }],
+    concept: 'A link target can be relative to the folder of the link.',
+    partial: { bash: 'readlink -f (or realpath) follows the link to the end.', cmd: 'dir /al shows the target next to the link.', pwsh: 'Get-Item shows the LinkTarget.' },
+    worked: { bash: 'readlink -f latest.log', cmd: 'dir /al', pwsh: 'Get-Item latest.log | Select-Object LinkTarget' },
+    solution: { bash: ['readlink -f latest.log'], cmd: ['dir /al'], pwsh: ['Get-Item latest.log | Select-Object LinkTarget'] },
+  }),
+];
+
+export const FIND_SCENARIOS: readonly Scenario[] = [...byName, ...largeFiles, ...oldFiles, ...links];

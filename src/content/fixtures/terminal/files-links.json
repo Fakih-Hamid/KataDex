@@ -1,0 +1,12 @@
+{
+  "id": "files-links",
+  "title": "Home with a link named current pointing at an old site",
+  "timestamp": { "date": "2025-06-15", "time": "09:00" },
+  "entries": {
+    "projects/site/index.html": "<h1>Site</h1>\n",
+    "projects/old-site/index.html": "<h1>Old site</h1>\n"
+  },
+  "links": {
+    "current": "projects/old-site"
+  }
+}

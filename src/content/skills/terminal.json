@@ -1,0 +1,2615 @@
+{
+  "track": "terminal",
+  "skills": [
+    {
+      "id": "terminal.nav.where-am-i",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "Where am I?",
+      "formalTerm": "Print working directory",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "where am i",
+          "show current location",
+          "print working directory",
+          "current folder",
+          "which directory am i in",
+          "what folder is this"
+        ],
+        "fr": [
+          "je suis ou",
+          "je suis où",
+          "où suis-je",
+          "afficher le dossier courant",
+          "chemin courant",
+          "dans quel dossier je suis"
+        ],
+        "syntax": [
+          "pwd",
+          "Get-Location",
+          "cd"
+        ],
+        "aliases": [
+          "gl",
+          "pwd"
+        ]
+      },
+      "disambiguation": "the current location, not the listing of its contents",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "pwd",
+          "effect": "Prints the absolute path of the current directory, from the root / down to where you are.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "cd with no argument changes to $HOME; cd - changes to the previous directory; pwd prints the absolute pathname of the current working directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pwd",
+              "meaning": "print working directory"
+            }
+          ],
+          "why": {
+            "idea": "The shell always has a current directory; pwd makes it visible as an absolute path.",
+            "mistake": "Reading only the last component. The whole path tells you which Documents folder this is."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-where-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "pwd",
+          "effect": "Prints the absolute path of the current directory. The default zsh prompt shows only the last component, so pwd gives the full picture.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "pwd",
+              "meaning": "print working directory"
+            }
+          ],
+          "why": {
+            "idea": "The prompt's %1~ shows one component; pwd shows the whole chain of folders.",
+            "mistake": "Trusting the prompt alone: 'Documents' could be any Documents folder."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-where-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Location",
+          "effect": "Prints a small table whose Path column holds the current location. cd and pwd are aliases of Get-Location / Set-Location, not separate commands.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Location",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-location",
+              "claim": "Get-Location returns a PathInfo object for the current working location; the default display shows a Path column."
+            },
+            {
+              "title": "Microsoft Learn, Using aliases (PowerShell)",
+              "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/using-aliases",
+              "claim": "PowerShell aliases are alternate names for cmdlets: cd, chdir and sl for Set-Location; pwd and gl for Get-Location; ls, dir and gci for Get-ChildItem; cat, type and gc for Get-Content; sls for Select-String; cls and clear for Clear-Host. Aliases exist on a given host and are not portable to other shells."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Location",
+              "meaning": "canonical cmdlet: Verb-Noun, 'get the location'"
+            },
+            {
+              "token": "pwd",
+              "meaning": "alias of Get-Location, kept for Unix habits"
+            },
+            {
+              "token": "gl",
+              "meaning": "short alias of Get-Location"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell commands are objects rendered for display: the Path row is the value, the header is the view.",
+            "mistake": "Believing pwd is a different command. It resolves to Get-Location on this host and may not exist on another."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-where-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd",
+          "effect": "With no argument, cd prints the current drive and directory and does not move. cmd.exe has no separate pwd command.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; without parameters it displays the current drive and directory; cd.. is accepted; names with spaces are quoted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory; alone it displays the current directory"
+            }
+          ],
+          "why": {
+            "idea": "The same command name does two jobs in cmd.exe: display without argument, move with one.",
+            "mistake": "Expecting bare cd to go home as in bash. In cmd.exe it only prints the location."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-where-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-where-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-where-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-where-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.bare-cd",
+        "terminal.nav.list"
+      ]
+    },
+    {
+      "id": "terminal.nav.list",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "What is here?",
+      "formalTerm": "List directory contents",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "list files",
+          "what is in this folder",
+          "show folder contents",
+          "list directory",
+          "see files here",
+          "what is here"
+        ],
+        "fr": [
+          "lister les fichiers",
+          "qu'y a-t-il ici",
+          "voir le contenu du dossier",
+          "afficher les fichiers",
+          "contenu du dossier"
+        ],
+        "syntax": [
+          "ls",
+          "ls -1",
+          "ls -a",
+          "dir",
+          "Get-ChildItem"
+        ],
+        "aliases": [
+          "gci",
+          "dir",
+          "ls"
+        ]
+      },
+      "disambiguation": "the contents of the current folder, not its path",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ls",
+          "effect": "Prints the names in the current directory in columns; ls -1 prints one name per line; ls -a adds hidden entries (. and ..).",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, ls invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html",
+              "claim": "ls lists directory contents; -1 lists one file per line; -a does not ignore entries starting with a dot; output to a terminal is formatted in columns."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ls",
+              "meaning": "list"
+            },
+            {
+              "token": "-1",
+              "meaning": "one entry per line (digit one)"
+            },
+            {
+              "token": "-a",
+              "meaning": "all, including dot entries"
+            }
+          ],
+          "why": {
+            "idea": "The listing is the map of where you can go next: each folder name is a valid cd argument.",
+            "mistake": "Typing a lowercase L instead of the digit 1 in ls -1."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents   ← printed\n│   └── notes.txt\n└── Photos   ← printed\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-list-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ls",
+          "effect": "Prints the names in the current directory. macOS ships BSD ls: options -1 and -a behave the same, column spacing differs from GNU ls.",
+          "verification": "unverified",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ls",
+              "meaning": "list"
+            },
+            {
+              "token": "-1",
+              "meaning": "one entry per line"
+            }
+          ],
+          "why": {
+            "idea": "Same command, different implementation: BSD on macOS, GNU on Linux. The basics match; exotic options do not.",
+            "mistake": "Copying a Linux-only option such as --color=auto: BSD ls rejects long options."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n└── Photos",
+            "after": "user   ← you are here\n├── Documents   ← printed\n└── Photos   ← printed"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-list-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-ChildItem",
+          "effect": "Prints a table of items with Mode (d---- for folders), LastWriteTime, Length and Name. ls, dir and gci are aliases.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-ChildItem",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem",
+              "claim": "Get-ChildItem gets the items in a location; the FileSystem default view shows Mode, LastWriteTime, Length and Name; -Name returns only the names."
+            },
+            {
+              "title": "Microsoft Learn, Using aliases (PowerShell)",
+              "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/using-aliases",
+              "claim": "PowerShell aliases are alternate names for cmdlets: cd, chdir and sl for Set-Location; pwd and gl for Get-Location; ls, dir and gci for Get-ChildItem; cat, type and gc for Get-Content; sls for Select-String; cls and clear for Clear-Host. Aliases exist on a given host and are not portable to other shells."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-ChildItem",
+              "meaning": "canonical cmdlet: get the child items of a location"
+            },
+            {
+              "token": "-Name",
+              "meaning": "print only the names, one per line"
+            },
+            {
+              "token": "dir / ls / gci",
+              "meaning": "aliases on this host"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell returns objects; the table is one rendering of them. The Name column is what you type to move.",
+            "mistake": "Reading the Mode column as a name, or assuming ls options (-1, -a) work: they are not Get-ChildItem parameters."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n└── Photos",
+            "after": "user   ← you are here\n├── Documents   ← printed\n└── Photos   ← printed"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-list-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "dir",
+          "effect": "Prints the directory name, then one row per entry with date, time, <DIR> for folders or a size for files, and a summary of files and bytes.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, dir (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+              "claim": "dir displays a list of files and subdirectories with the volume label, directory name, last modification date and time, <DIR> markers, sizes and a summary of files and bytes."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "dir",
+              "meaning": "directory listing"
+            },
+            {
+              "token": "/B",
+              "meaning": "bare: names only, one per line"
+            }
+          ],
+          "why": {
+            "idea": "<DIR> marks the entries you can cd into; the others are files to open with type.",
+            "mistake": "Counting the . and .. rows as real folders: they are the current and parent directory."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n└── Photos",
+            "after": "user   ← you are here\n├── Documents   ← printed\n└── Photos   ← printed"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-list-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-list-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-list-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-list-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.where-am-i",
+        "terminal.nav.enter"
+      ]
+    },
+    {
+      "id": "terminal.nav.parent",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "Go up one folder",
+      "formalTerm": "Parent directory",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "go up one folder",
+          "go to parent directory",
+          "leave this folder",
+          "move up",
+          "back to the folder above",
+          "exit this directory"
+        ],
+        "fr": [
+          "remonter d'un dossier",
+          "remonter d’un dossier",
+          "aller au dossier parent",
+          "sortir du dossier",
+          "remonter",
+          "dossier du dessus"
+        ],
+        "syntax": [
+          "cd ..",
+          "Set-Location ..",
+          "cd.."
+        ],
+        "aliases": [
+          "sl",
+          "chdir"
+        ]
+      },
+      "disambiguation": "the parent folder, not the previous command or the previous folder",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cd ..",
+          "effect": "Moves to the directory that contains the current one. Nothing is printed; the prompt shows the new location.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "cd with no argument changes to $HOME; cd - changes to the previous directory; pwd prints the absolute pathname of the current working directory."
+            },
+            {
+              "title": "Dennis M. Ritchie, The Evolution of the Unix Time-sharing System (chdir)",
+              "url": "https://pdos.csail.mit.edu/6.828/2010/readings/ritchie79evolution.html",
+              "claim": "In early Unix, once commands ran as separate processes, chdir executed by a child only changed the child's directory; the shell therefore had to perform the directory change itself. Attributed to early Unix only; it does not explain the spelling of cd or PowerShell."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": " ",
+              "meaning": "the space separates the command from its argument"
+            },
+            {
+              "token": "..",
+              "meaning": "the parent directory, a path component that exists in every directory"
+            }
+          ],
+          "why": {
+            "idea": "A relative path starts from where you are. .. means 'one level up', whatever the current folder is called.",
+            "origin": "Dennis Ritchie recounts that in early Unix, once commands ran as separate processes, a chdir performed by the command's process only changed that process's directory; the shell stayed put. Executing the change inside the shell solved this. This is about early Unix; it does not explain the spelling of cd.",
+            "mistake": "cd.. without the space: bash reads one word, cd.., and reports 'command not found'."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-parent-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cd ..",
+          "effect": "Moves to the parent directory. The default prompt then shows ~ for home or the parent's name.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            },
+            {
+              "title": "Dennis M. Ritchie, The Evolution of the Unix Time-sharing System (chdir)",
+              "url": "https://pdos.csail.mit.edu/6.828/2010/readings/ritchie79evolution.html",
+              "claim": "In early Unix, once commands ran as separate processes, chdir executed by a child only changed the child's directory; the shell therefore had to perform the directory change itself. Attributed to early Unix only; it does not explain the spelling of cd or PowerShell."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "..",
+              "meaning": "the parent directory"
+            }
+          ],
+          "why": {
+            "idea": "Identical to bash here: cd is a builtin of both shells and .. is a filesystem convention, not a shell feature.",
+            "origin": "Dennis Ritchie's account of early Unix applies here too: the shell performs the directory change itself because a child process could not change its parent's directory. Early Unix only; it does not explain the spelling of cd.",
+            "mistake": "cd.. without a space is 'command not found' in zsh too."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-parent-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Location ..",
+          "effect": "Moves to the parent directory. The canonical cmdlet is Set-Location; cd, chdir and sl are aliases that call it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Location",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+              "claim": "Set-Location sets the current working location; .. names the parent; with no path it sets the location to the user's home directory (PowerShell 6.2 and later); an unknown path produces the error 'Cannot find path ... because it does not exist.'"
+            },
+            {
+              "title": "Microsoft Learn, Using aliases (PowerShell)",
+              "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/using-aliases",
+              "claim": "PowerShell aliases are alternate names for cmdlets: cd, chdir and sl for Set-Location; pwd and gl for Get-Location; ls, dir and gci for Get-ChildItem; cat, type and gc for Get-Content; sls for Select-String; cls and clear for Clear-Host. Aliases exist on a given host and are not portable to other shells."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Set-Location",
+              "meaning": "canonical cmdlet: set the working location"
+            },
+            {
+              "token": "..",
+              "meaning": "the parent directory"
+            },
+            {
+              "token": "cd",
+              "meaning": "alias of Set-Location on this host"
+            }
+          ],
+          "why": {
+            "idea": "Learn the Verb-Noun form once; recognise cd as a convenience alias so that Get-Help Set-Location makes sense.",
+            "mistake": "cd.. without a space: PowerShell looks for a command named cd.. and does not find it."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-parent-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd ..",
+          "effect": "Moves to the parent directory. cmd.exe also accepts cd.. without a space, a leniency the other shells do not share.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; without parameters it displays the current drive and directory; cd.. is accepted; names with spaces are quoted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "..",
+              "meaning": "the parent directory"
+            }
+          ],
+          "why": {
+            "idea": "Same idea as elsewhere, with backslash paths. cd and chdir are the same internal command.",
+            "mistake": "Carrying the cd.. habit to bash or PowerShell, where it fails."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-parent-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-parent-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-parent-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-parent-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.enter",
+        "terminal.nav.relative-path",
+        "terminal.nav.bare-cd"
+      ]
+    },
+    {
+      "id": "terminal.nav.enter",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "Enter a folder",
+      "formalTerm": "Change directory (relative name)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "enter a folder",
+          "open a folder in the terminal",
+          "go into Documents",
+          "change directory",
+          "move into a subfolder",
+          "cd into"
+        ],
+        "fr": [
+          "entrer dans un dossier",
+          "aller dans Documents",
+          "changer de dossier",
+          "ouvrir un dossier dans le terminal",
+          "se déplacer dans un sous-dossier"
+        ],
+        "syntax": [
+          "cd Documents",
+          "Set-Location Documents",
+          "cd Photos"
+        ],
+        "aliases": [
+          "sl",
+          "chdir"
+        ]
+      },
+      "disambiguation": "moving into a folder below the current one",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cd Documents",
+          "effect": "Enters Documents, a folder inside the current one. Names are case-sensitive on Linux; nothing is printed on success.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "cd with no argument changes to $HOME; cd - changes to the previous directory; pwd prints the absolute pathname of the current working directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "Documents",
+              "meaning": "a relative path: the folder named Documents inside the current directory"
+            }
+          ],
+          "why": {
+            "idea": "A bare name is a relative path. It only works if the listing shows that name right here.",
+            "mistake": "cd Document (missing letter) or cd documents (wrong case): 'No such file or directory', and you stay where you are."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-enter-b"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cd Documents",
+          "effect": "Enters Documents. The macOS filesystem ignores case, so cd documents also works, and the prompt then shows what you typed.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "Documents",
+              "meaning": "relative path to the folder inside the current directory"
+            }
+          ],
+          "why": {
+            "idea": "Case-insensitive lookup is a filesystem property, not a zsh feature: the same command fails on Linux with the wrong case.",
+            "mistake": "Getting used to wrong-case names and being surprised on a Linux server."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-enter-b"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Location Documents",
+          "effect": "Enters Documents. Use cd Documents for short; both call Set-Location.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Location",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+              "claim": "Set-Location sets the current working location; .. names the parent; with no path it sets the location to the user's home directory (PowerShell 6.2 and later); an unknown path produces the error 'Cannot find path ... because it does not exist.'"
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Set-Location",
+              "meaning": "canonical cmdlet"
+            },
+            {
+              "token": "Documents",
+              "meaning": "relative path; -Path is the implied parameter"
+            }
+          ],
+          "why": {
+            "idea": "The first positional argument binds to -Path. Set-Location -Path Documents is the explicit form.",
+            "mistake": "A misspelt name gives 'Cannot find path ... because it does not exist.' and the location is unchanged."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-enter-b"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd Documents",
+          "effect": "Enters Documents. A trailing backslash is accepted; names are case-insensitive.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; without parameters it displays the current drive and directory; cd.. is accepted; names with spaces are quoted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "Documents",
+              "meaning": "relative path inside the current directory"
+            }
+          ],
+          "why": {
+            "idea": "The prompt is your confirmation: $P$G prints the full path after every command.",
+            "mistake": "Misspelling gives 'The system cannot find the path specified.'; read the dir output to copy the exact name."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-enter-b"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-enter-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-enter-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-enter-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-invalid-a",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.parent",
+        "terminal.nav.list",
+        "terminal.nav.relative-path"
+      ]
+    },
+    {
+      "id": "terminal.nav.relative-path",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "Reach a sibling folder in one move",
+      "formalTerm": "Relative versus absolute path",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "go to a sibling folder",
+          "relative path",
+          "reach Documents from Photos",
+          "path with dot dot",
+          "absolute vs relative path",
+          "go up then down in one command"
+        ],
+        "fr": [
+          "aller dans un dossier voisin",
+          "chemin relatif",
+          "chemin absolu",
+          "remonter puis descendre",
+          "aller de Photos à Documents"
+        ],
+        "syntax": [
+          "cd ../Documents",
+          "cd ..\\Documents",
+          "Set-Location ..\\Documents"
+        ],
+        "aliases": [
+          "sl"
+        ]
+      },
+      "disambiguation": "a path that combines .. with a name; not the plain parent move",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cd ../Documents",
+          "effect": "Goes up to the parent and down into Documents in one command. Equivalent to cd .. followed by cd Documents, or to the absolute cd /home/user/Documents.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "cd with no argument changes to $HOME; cd - changes to the previous directory; pwd prints the absolute pathname of the current working directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "..",
+              "meaning": "up to the parent"
+            },
+            {
+              "token": "/",
+              "meaning": "separates path components"
+            },
+            {
+              "token": "Documents",
+              "meaning": "then down into Documents"
+            }
+          ],
+          "why": {
+            "idea": "A relative path is read left to right from where you stand; an absolute path starts at / and ignores where you stand.",
+            "mistake": "cd Documents from Photos: Documents is a sibling, not a child, so the shell finds nothing."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-relative-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cd ../Documents",
+          "effect": "Goes up then down in one command. The absolute form is cd /Users/user/Documents; the tilde form cd ~/Documents also works.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "../Documents",
+              "meaning": "parent, then Documents"
+            }
+          ],
+          "why": {
+            "idea": "~ is your home: ~/Documents is absolute in disguise, valid from anywhere.",
+            "mistake": "Forgetting that the home path differs per system (/Users on macOS, /home on Linux): prefer ~ or relative paths."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-relative-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Location ..\\Documents",
+          "effect": "Goes up then down in one command. PowerShell accepts both ..\\Documents and ../Documents; the absolute form is C:\\Users\\user\\Documents.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Location",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+              "claim": "Set-Location sets the current working location; .. names the parent; with no path it sets the location to the user's home directory (PowerShell 6.2 and later); an unknown path produces the error 'Cannot find path ... because it does not exist.'"
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Set-Location",
+              "meaning": "canonical cmdlet"
+            },
+            {
+              "token": "..",
+              "meaning": "parent"
+            },
+            {
+              "token": "\\",
+              "meaning": "Windows path separator (/ also accepted)"
+            },
+            {
+              "token": "Documents",
+              "meaning": "then down into Documents"
+            }
+          ],
+          "why": {
+            "idea": "Absolute Windows paths start with a drive letter and a colon. Relative ones start from the current location.",
+            "mistake": "Writing cd Documents from Photos: a sibling is not reachable by its bare name."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-relative-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd ..\\Documents",
+          "effect": "Goes up then down in one command. Forward slashes are accepted too; the absolute form is cd C:\\Users\\user\\Documents.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; without parameters it displays the current drive and directory; cd.. is accepted; names with spaces are quoted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "..\\Documents",
+              "meaning": "parent, then Documents"
+            }
+          ],
+          "why": {
+            "idea": "The prompt shows the absolute path after the move: compare it with the relative path you typed.",
+            "mistake": "Thinking the two moves and the one-path form differ in result: they end in the same folder."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-relative-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-relative-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-relative-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-relative-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-invalid-b",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.parent",
+        "terminal.nav.enter"
+      ]
+    },
+    {
+      "id": "terminal.nav.space-in-name",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "Enter a folder whose name has a space",
+      "formalTerm": "Quoting and escaping",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "folder name with a space",
+          "quote a path",
+          "space in file name",
+          "escape a space",
+          "cd into My notes",
+          "name with spaces"
+        ],
+        "fr": [
+          "dossier avec un espace",
+          "nom avec espace",
+          "guillemets dans un chemin",
+          "échapper un espace",
+          "entrer dans Mes notes"
+        ],
+        "syntax": [
+          "cd \"My notes\"",
+          "cd 'My notes'",
+          "cd My\\ notes",
+          "Set-Location 'My notes'"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "protecting a space inside one argument",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cd 'My notes'",
+          "effect": "Enters the folder named My notes. The quotes tell bash the space belongs to the name; they are removed before cd sees it. cd \"My notes\" and cd My\\ notes do the same.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "cd with no argument changes to $HOME; cd - changes to the previous directory; pwd prints the absolute pathname of the current working directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "'My notes'",
+              "meaning": "one argument; the quotes are removed by the shell"
+            },
+            {
+              "token": "My\\ notes",
+              "meaning": "alternative: a backslash protects the next character"
+            }
+          ],
+          "why": {
+            "idea": "The shell splits the line on spaces before running the command. Quoting changes where it splits, not what cd receives.",
+            "mistake": "cd My notes: two arguments, 'bash: cd: too many arguments'."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Archive\n├── Documents\n├── My notes\n│   └── todo.txt\n├── Photos\n└── Reports",
+            "after": "user\n├── Archive\n├── Documents\n├── My notes   ← you are here\n│   └── todo.txt\n├── Photos\n└── Reports"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-space-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cd 'My notes'",
+          "effect": "Enters My notes. Quotes or a backslash protect the space, exactly as in bash.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "'My notes'",
+              "meaning": "one quoted argument"
+            }
+          ],
+          "why": {
+            "idea": "Word splitting happens in the shell, so the rule is the same for every command, not just cd.",
+            "mistake": "cd My notes: zsh reads two arguments and reports 'cd: string not in pwd: My'."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Archive\n├── Documents\n├── My notes\n│   └── todo.txt\n├── Photos\n└── Reports",
+            "after": "user\n├── Archive\n├── Documents\n├── My notes   ← you are here\n│   └── todo.txt\n├── Photos\n└── Reports"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-space-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Location 'My notes'",
+          "effect": "Enters My notes. Single or double quotes make the two words one argument.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Location",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+              "claim": "Set-Location sets the current working location; .. names the parent; with no path it sets the location to the user's home directory (PowerShell 6.2 and later); an unknown path produces the error 'Cannot find path ... because it does not exist.'"
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Set-Location",
+              "meaning": "canonical cmdlet"
+            },
+            {
+              "token": "'My notes'",
+              "meaning": "one quoted argument bound to -Path"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell binds each argument to a parameter; an unquoted second word has no parameter to go to.",
+            "mistake": "Set-Location My notes: 'A positional parameter cannot be found that accepts argument notes.'"
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Archive\n├── Documents\n├── My notes\n│   └── todo.txt\n├── Photos\n└── Reports",
+            "after": "user\n├── Archive\n├── Documents\n├── My notes   ← you are here\n│   └── todo.txt\n├── Photos\n└── Reports"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-space-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd \"My notes\"",
+          "effect": "Enters My notes. cmd.exe's cd also accepts the unquoted cd My notes, but quoting works everywhere and is the habit to keep.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; without parameters it displays the current drive and directory; cd.. is accepted; names with spaces are quoted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory"
+            },
+            {
+              "token": "\"My notes\"",
+              "meaning": "quoted name; only double quotes exist in cmd.exe"
+            }
+          ],
+          "why": {
+            "idea": "cd is special in cmd.exe: it takes the rest of the line as the path. Most other commands need the quotes.",
+            "mistake": "Using single quotes: cmd.exe treats them as ordinary characters."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user   ← you are here\n├── Archive\n├── Documents\n├── My notes\n│   └── todo.txt\n├── Photos\n└── Reports",
+            "after": "user\n├── Archive\n├── Documents\n├── My notes   ← you are here\n│   └── todo.txt\n├── Photos\n└── Reports"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-space-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-space-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-space-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-space-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.enter",
+        "terminal.nav.list"
+      ]
+    },
+    {
+      "id": "terminal.nav.bare-cd",
+      "track": "terminal",
+      "moduleIds": [
+        "02"
+      ],
+      "title": "What does bare cd do?",
+      "formalTerm": "cd without an argument",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "cd with no argument",
+          "go home",
+          "return to home folder",
+          "cd alone",
+          "what does cd do by itself",
+          "home directory shortcut"
+        ],
+        "fr": [
+          "cd sans argument",
+          "retourner au dossier personnel",
+          "aller à la maison",
+          "cd tout seul",
+          "revenir dans mon dossier"
+        ],
+        "syntax": [
+          "cd",
+          "Set-Location",
+          "cd ~"
+        ],
+        "aliases": [
+          "sl"
+        ]
+      },
+      "disambiguation": "spot the difference: home in bash/zsh/PowerShell, print location in cmd.exe",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cd",
+          "effect": "With no argument, cd goes to your home directory (/home/user). cd ~ is the explicit form.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Bourne Shell Builtins",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+              "claim": "cd with no argument changes to $HOME; cd - changes to the previous directory; pwd prints the absolute pathname of the current working directory."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory; no argument means $HOME"
+            }
+          ],
+          "why": {
+            "idea": "Home is the default destination, so a bare cd is the quickest way back to a known place.",
+            "mistake": "Expecting it to print the location, as cmd.exe does. Use pwd for that."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-bare-cd-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cd",
+          "effect": "With no argument, cd goes to your home directory (/Users/user); the prompt then shows ~.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory; no argument means $HOME"
+            }
+          ],
+          "why": {
+            "idea": "Same as bash. The ~ in the default prompt is the visual confirmation.",
+            "mistake": "Reading the ~ prompt as 'nowhere': it is the home folder."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-bare-cd-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Set-Location",
+          "effect": "In PowerShell 7 (6.2 and later), Set-Location with no path goes to the home directory. Windows PowerShell 5.1 did nothing in that case.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Set-Location",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+              "claim": "Set-Location sets the current working location; .. names the parent; with no path it sets the location to the user's home directory (PowerShell 6.2 and later); an unknown path produces the error 'Cannot find path ... because it does not exist.'"
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Set-Location",
+              "meaning": "canonical cmdlet; no -Path means $HOME on PowerShell 6.2+"
+            }
+          ],
+          "why": {
+            "idea": "Behaviour changed between PowerShell editions: knowing the version matters.",
+            "mistake": "Relying on it on an old Windows PowerShell 5.1 console, where bare cd stays put."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents\n│   └── notes.txt\n└── Photos   ← you are here\n    └── lac.jpg",
+            "after": "user   ← you are here\n├── Documents\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-bare-cd-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "cd",
+          "effect": "With no argument, cd prints the current directory and does not move. There is no one-word 'go home' in cmd.exe; use cd %USERPROFILE% (variables are outside this simulator's coverage) or the full path.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, cd (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+              "claim": "cd displays the name of the current directory or changes it; without parameters it displays the current drive and directory; cd.. is accepted; names with spaces are quoted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cd",
+              "meaning": "change directory; alone it displays the current directory"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe reuses cd as its 'where am I' command, so it cannot also mean 'go home'.",
+            "mistake": "Typing cd to go home and ending up exactly where you were, with the path printed."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg",
+            "after": "user\n├── Documents   ← you are here\n│   └── notes.txt\n└── Photos\n    └── lac.jpg"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-02-bare-cd-b"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-bare-cd-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-bare-cd-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-02-bare-cd-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.where-am-i",
+        "terminal.nav.parent"
+      ]
+    },
+    {
+      "id": "terminal.history.recall",
+      "track": "terminal",
+      "moduleIds": [
+        "03"
+      ],
+      "title": "Recall and fix the previous command",
+      "formalTerm": "Command history (line editor)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "previous command",
+          "recall the last command",
+          "fix a typo in the last command",
+          "up arrow",
+          "repeat the previous line",
+          "edit the command I just ran",
+          "command history"
+        ],
+        "fr": [
+          "retrouver la commande d'avant",
+          "retrouver la commande d’avant",
+          "commande précédente",
+          "corriger la commande précédente",
+          "flèche du haut",
+          "historique des commandes",
+          "rejouer la dernière commande"
+        ],
+        "syntax": [
+          "↑",
+          "↓",
+          "history",
+          "Get-History"
+        ],
+        "aliases": [
+          "h",
+          "ghy"
+        ]
+      },
+      "disambiguation": "the previous command line, not the previous folder (cd -)",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "↑ then edit, then Enter",
+          "effect": "Up arrow brings back the previous line at the prompt. Edit it (for example fix the folder name) and press Enter to run the revised line. Down arrow moves back toward what you were typing.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Bash manual, Commands For Manipulating The History",
+              "url": "https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html",
+              "claim": "previous-history (C-p, Up) fetches the previous command from the history list; next-history (C-n, Down) moves forward, back toward the line being edited."
+            }
+          ],
+          "spoken": "Up arrow, edit, Enter",
+          "tokens": [
+            {
+              "token": "↑",
+              "meaning": "Readline previous-history: recall the older line"
+            },
+            {
+              "token": "↓",
+              "meaning": "next-history: move forward, back to your draft"
+            },
+            {
+              "token": "history",
+              "meaning": "builtin that prints numbered past lines"
+            }
+          ],
+          "why": {
+            "idea": "This is the line editor (GNU Readline), not a shell command: it edits text before the shell sees it.",
+            "mistake": "Retyping the whole command after a typo. Recall it and change only the wrong part."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-recall-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "↑ then edit, then Enter",
+          "effect": "Up arrow recalls the previous line through ZLE, zsh's line editor. Fix the argument and press Enter; Down arrow returns toward the draft.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "spoken": "Up arrow, edit, Enter",
+          "tokens": [
+            {
+              "token": "↑",
+              "meaning": "ZLE up-line-or-history"
+            },
+            {
+              "token": "↓",
+              "meaning": "down-line-or-history"
+            },
+            {
+              "token": "history",
+              "meaning": "prints recent lines (fc -l)"
+            }
+          ],
+          "why": {
+            "idea": "Line editing is separate from the shell: the same arrows work before any command runs.",
+            "mistake": "Pressing Enter on the recalled line without fixing it: the same error repeats."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-recall-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "↑ then edit, then Enter",
+          "effect": "Up arrow (PSReadLine) recalls the previous line. Edit it and press Enter; Down arrow moves forward toward the line you were typing. Get-History lists past commands.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, about_PSReadLine",
+              "url": "https://learn.microsoft.com/powershell/module/psreadline/about/about_psreadline",
+              "claim": "PSReadLine provides command-line history navigation: UpArrow recalls the previous command and DownArrow moves forward in history."
+            }
+          ],
+          "spoken": "Up arrow, edit, Enter",
+          "tokens": [
+            {
+              "token": "↑",
+              "meaning": "PSReadLine PreviousHistory"
+            },
+            {
+              "token": "↓",
+              "meaning": "NextHistory"
+            },
+            {
+              "token": "Get-History",
+              "meaning": "cmdlet listing the session's commands (alias h, history)"
+            }
+          ],
+          "why": {
+            "idea": "PSReadLine is the line editor module of PowerShell; the history it navigates is the session's command list.",
+            "mistake": "Confusing Get-History (a list) with recall (an editing action)."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-recall-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "↑ then edit, then Enter",
+          "effect": "Up arrow recalls the previous line from the console history (doskey). Edit it and press Enter; Down arrow moves forward.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, doskey (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/doskey",
+              "claim": "The command history in cmd.exe is recalled with the Up and Down arrow keys."
+            }
+          ],
+          "spoken": "Up arrow, edit, Enter",
+          "tokens": [
+            {
+              "token": "↑",
+              "meaning": "recall the previous command"
+            },
+            {
+              "token": "↓",
+              "meaning": "move forward in history"
+            },
+            {
+              "token": "F7",
+              "meaning": "show the history list (not simulated)"
+            }
+          ],
+          "why": {
+            "idea": "The console keeps the history for cmd.exe; the arrows work the same way as in the other shells.",
+            "mistake": "Assuming history survives closing the window: it does not by default."
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-03-recall-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-recall-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-recall-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-03-recall-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.enter"
+      ]
+    },
+    {
+      "id": "terminal.read.file",
+      "track": "terminal",
+      "moduleIds": [
+        "04"
+      ],
+      "title": "Read a file without changing it",
+      "formalTerm": "Print file contents",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "read a file",
+          "show file contents",
+          "print a text file",
+          "open a file in the terminal",
+          "see what is in notes.txt",
+          "display a file"
+        ],
+        "fr": [
+          "lire un fichier",
+          "afficher le contenu d'un fichier",
+          "voir un fichier dans le terminal",
+          "afficher notes.txt",
+          "ouvrir un fichier sans le modifier"
+        ],
+        "syntax": [
+          "cat notes.txt",
+          "type notes.txt",
+          "Get-Content notes.txt"
+        ],
+        "aliases": [
+          "gc",
+          "cat",
+          "type"
+        ]
+      },
+      "disambiguation": "printing a file's text, not listing a folder",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cat notes.txt",
+          "effect": "Prints the whole file to the terminal, line by line, without modifying it.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, cat invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html",
+              "claim": "cat copies each file to standard output without modifying it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cat",
+              "meaning": "concatenate: print files one after another"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "the file, relative to the current directory"
+            }
+          ],
+          "why": {
+            "idea": "Reading is safe: cat never writes to the file. For long files a pager (less) is the next step.",
+            "mistake": "cat Documents: 'Is a directory'. cat reads files, ls lists folders."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "Documents   ← you are here\n└── notes.txt",
+            "after": "Documents   ← you are here\n└── notes.txt   ← printed (3 lines)"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-04-read-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cat notes.txt",
+          "effect": "Prints the whole file. BSD cat on macOS behaves the same for plain printing.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, cat invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html",
+              "claim": "cat copies each file to standard output without modifying it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cat",
+              "meaning": "print the file"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "relative path to the file"
+            }
+          ],
+          "why": {
+            "idea": "The first and last printed lines are the first and last records of the file.",
+            "mistake": "Running cat on a binary file such as lac.jpg: it prints noise, not an image."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "Documents   ← you are here\n└── notes.txt",
+            "after": "Documents   ← you are here\n└── notes.txt   ← printed (3 lines)"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-04-read-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Get-Content notes.txt",
+          "effect": "Prints the file one line per output string. cat, type and gc are aliases.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Get-Content",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-content",
+              "claim": "Get-Content gets the content of the item at the specified location, one line per string."
+            },
+            {
+              "title": "Microsoft Learn, Using aliases (PowerShell)",
+              "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/using-aliases",
+              "claim": "PowerShell aliases are alternate names for cmdlets: cd, chdir and sl for Set-Location; pwd and gl for Get-Location; ls, dir and gci for Get-ChildItem; cat, type and gc for Get-Content; sls for Select-String; cls and clear for Clear-Host. Aliases exist on a given host and are not portable to other shells."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Get-Content",
+              "meaning": "canonical cmdlet: get the content of an item"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "relative path bound to -Path"
+            }
+          ],
+          "why": {
+            "idea": "Each line is a string object; rendered to the console they look like the file.",
+            "mistake": "Get-Content Documents: 'Access to the path ... is denied.' Folders are listed with Get-ChildItem."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "Documents   ← you are here\n└── notes.txt",
+            "after": "Documents   ← you are here\n└── notes.txt   ← printed (3 lines)"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-04-read-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "type notes.txt",
+          "effect": "Prints the file to the console without modifying it.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, type (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/type",
+              "claim": "type displays the contents of a text file without modifying it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "type",
+              "meaning": "display a text file"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "relative path to the file"
+            }
+          ],
+          "why": {
+            "idea": "type is cmd.exe's reader; it has nothing to do with the bash type command that identifies commands.",
+            "mistake": "type Documents: 'Access is denied.' Use dir for folders."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "Documents   ← you are here\n└── notes.txt",
+            "after": "Documents   ← you are here\n└── notes.txt   ← printed (3 lines)"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-04-read-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-04-read-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-04-read-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-04-read-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.nav.list",
+        "terminal.search.literal"
+      ]
+    },
+    {
+      "id": "terminal.search.literal",
+      "track": "terminal",
+      "moduleIds": [
+        "11"
+      ],
+      "title": "Find lines containing a word",
+      "formalTerm": "Literal text search with line numbers",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "find text in a file",
+          "search a file for a word",
+          "which lines contain ERROR",
+          "grep a log",
+          "find error lines",
+          "show matching lines with line numbers"
+        ],
+        "fr": [
+          "chercher un mot dans un fichier",
+          "trouver les lignes qui contiennent ERROR",
+          "grep un fichier",
+          "chercher dans un log",
+          "numéro de ligne d'une erreur"
+        ],
+        "syntax": [
+          "grep -n",
+          "grep -n 'ERROR' app.log",
+          "findstr /N",
+          "Select-String -Pattern"
+        ],
+        "aliases": [
+          "sls"
+        ]
+      },
+      "disambiguation": "finding lines of text inside a file, not finding files",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "grep -n 'ERROR' app.log",
+          "effect": "Prints each line of app.log that contains ERROR, prefixed with its line number. Lines 2 and 4 are kept; line 4 is printed once even though it contains ERROR twice.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU grep manual",
+              "url": "https://www.gnu.org/s/grep/manual/grep.pdf",
+              "claim": "grep prints lines matching a pattern; -n prefixes each line with its line number; -c prints only a count of matching lines; -i ignores case distinctions; -v selects non-matching lines; the exit status is 0 if a line is selected, 1 if no line is selected and 2 if an error occurred."
+            },
+            {
+              "title": "GNU ed manual, the g command (g/re/p)",
+              "url": "https://www.gnu.org/software/ed/manual/ed_manual.html",
+              "claim": "In the ed editor, g/re/p applies the print command p to every line matching the regular expression re. The grep command name follows this notation. No further anecdote about its creation is claimed here."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "grep",
+              "meaning": "print lines matching a pattern"
+            },
+            {
+              "token": "-n",
+              "meaning": "prefix each line with its number"
+            },
+            {
+              "token": "'ERROR'",
+              "meaning": "the pattern; the shell removes the quotes before grep sees it"
+            },
+            {
+              "token": "app.log",
+              "meaning": "the input file"
+            }
+          ],
+          "why": {
+            "idea": "grep is a filter: lines go in, only the matching ones come out. The pattern is matched per line.",
+            "origin": "The name follows the ed editor command g/re/p: globally, for lines matching the regular expression re, print. The historical notation and the modern command are different things.",
+            "mistake": "Omitting the file: grep then waits for keyboard input. Always name the file (pipelines come later)."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "kept\n2:ERROR lecture\n4:ERROR écriture ERROR disque"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-literal-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "grep -n 'ERROR' app.log",
+          "effect": "Prints matching lines with their numbers. macOS ships BSD grep; -n, -c, -i and -v behave the same for literal patterns.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU grep manual",
+              "url": "https://www.gnu.org/s/grep/manual/grep.pdf",
+              "claim": "grep prints lines matching a pattern; -n prefixes each line with its line number; -c prints only a count of matching lines; -i ignores case distinctions; -v selects non-matching lines; the exit status is 0 if a line is selected, 1 if no line is selected and 2 if an error occurred."
+            },
+            {
+              "title": "zsh manual, Shell Builtin Commands",
+              "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+              "claim": "cd, pwd, whence and history are zsh builtins; cd with no argument changes to $HOME; whence reports how a command name would be interpreted."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "grep",
+              "meaning": "print matching lines"
+            },
+            {
+              "token": "-n",
+              "meaning": "line numbers"
+            },
+            {
+              "token": "'ERROR'",
+              "meaning": "pattern"
+            },
+            {
+              "token": "app.log",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "The shell removes the quotes; grep receives ERROR. Quotes matter once a pattern contains spaces or special characters.",
+            "mistake": "Quoting the file name instead of the pattern changes nothing here, but quoting nothing breaks on patterns with spaces."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "kept\n2:ERROR lecture\n4:ERROR écriture ERROR disque"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-literal-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Select-String -Pattern 'ERROR' -Path app.log",
+          "effect": "Prints file:line:text for each matching line. Select-String ignores case by default, so it also keeps line 6 (error réseau); add -CaseSensitive to match grep.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Select-String",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-string",
+              "claim": "Select-String finds text in strings and files using regular expressions; matches are case-insensitive by default; -CaseSensitive makes them case-sensitive; -SimpleMatch uses a simple match instead of a regular expression; output shows file name, line number and line."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Select-String",
+              "meaning": "canonical cmdlet: find text in strings and files (alias sls)"
+            },
+            {
+              "token": "-Pattern",
+              "meaning": "the regular expression or text to find"
+            },
+            {
+              "token": "-Path",
+              "meaning": "the file to search"
+            },
+            {
+              "token": "-CaseSensitive",
+              "meaning": "exact-case matching, off by default"
+            }
+          ],
+          "why": {
+            "idea": "Each match is a MatchInfo object with Path, LineNumber and Line; the console renders them as path:number:text.",
+            "mistake": "Assuming grep's case-sensitive default: without -CaseSensitive, ERROR also matches error."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "kept (case-insensitive)\napp.log:2:ERROR lecture\napp.log:4:ERROR écriture ERROR disque\napp.log:6:error réseau"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-literal-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "findstr /N \"ERROR\" app.log",
+          "effect": "Prints matching lines prefixed with their numbers. Case-sensitive by default like grep. Only literal strings without regex characters are covered here.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, findstr (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/findstr",
+              "claim": "findstr searches for strings in files; /N prints the line number before each matching line; /I makes the search case-insensitive; /C:string uses the string as a literal search string."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "findstr",
+              "meaning": "find strings in files"
+            },
+            {
+              "token": "/N",
+              "meaning": "print line numbers"
+            },
+            {
+              "token": "\"ERROR\"",
+              "meaning": "search string"
+            },
+            {
+              "token": "app.log",
+              "meaning": "the file"
+            }
+          ],
+          "why": {
+            "idea": "findstr treats the string as a limited regular expression and splits unquoted spaces into several strings; the shared, verified subset is a single literal word.",
+            "mistake": "Searching \"ERROR disque\" expecting a phrase: findstr looks for ERROR or disque. Use /C:\"ERROR disque\" for a literal phrase."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "kept\n2:ERROR lecture\n4:ERROR écriture ERROR disque"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-literal-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-literal-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-literal-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-literal-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.search.count",
+        "terminal.search.ignore-case",
+        "terminal.read.file"
+      ]
+    },
+    {
+      "id": "terminal.search.count",
+      "track": "terminal",
+      "moduleIds": [
+        "11"
+      ],
+      "title": "Count the matching lines",
+      "formalTerm": "Count of selected lines",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "count matching lines",
+          "how many lines contain ERROR",
+          "count errors in a log",
+          "number of matches",
+          "grep count"
+        ],
+        "fr": [
+          "compter les lignes qui contiennent",
+          "combien de lignes avec ERROR",
+          "compter les erreurs",
+          "nombre de correspondances",
+          "grep -c"
+        ],
+        "syntax": [
+          "grep -c",
+          "grep -c 'ERROR' app.log"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "lines, not occurrences: a line with the word twice counts once",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "grep -c 'ERROR' app.log",
+          "effect": "Prints 2: the number of lines containing ERROR. Line 4 holds ERROR twice but is one line; the three occurrences are not what -c counts.",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU grep manual",
+              "url": "https://www.gnu.org/s/grep/manual/grep.pdf",
+              "claim": "grep prints lines matching a pattern; -n prefixes each line with its line number; -c prints only a count of matching lines; -i ignores case distinctions; -v selects non-matching lines; the exit status is 0 if a line is selected, 1 if no line is selected and 2 if an error occurred."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "grep",
+              "meaning": "print matching lines"
+            },
+            {
+              "token": "-c",
+              "meaning": "count the selected lines instead of printing them"
+            },
+            {
+              "token": "'ERROR'",
+              "meaning": "pattern"
+            },
+            {
+              "token": "app.log",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "grep decides line by line: a line either matches or not. -c reports how many did.",
+            "mistake": "Answering 3 (occurrences) instead of 2 (lines). Also: a count of 0 is a valid result; a missing file is an error with exit status 2."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "count\n2"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-count-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "grep -c 'ERROR' app.log",
+          "effect": "Prints 2, the number of matching lines, with BSD grep as with GNU grep.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU grep manual",
+              "url": "https://www.gnu.org/s/grep/manual/grep.pdf",
+              "claim": "grep prints lines matching a pattern; -n prefixes each line with its line number; -c prints only a count of matching lines; -i ignores case distinctions; -v selects non-matching lines; the exit status is 0 if a line is selected, 1 if no line is selected and 2 if an error occurred."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "grep",
+              "meaning": "print matching lines"
+            },
+            {
+              "token": "-c",
+              "meaning": "count selected lines"
+            },
+            {
+              "token": "'ERROR'",
+              "meaning": "pattern"
+            },
+            {
+              "token": "app.log",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "Same semantics on both userlands for -c.",
+            "mistake": "Reading 2 as 'two occurrences': it is two lines."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "count\n2"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-count-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Select-String -CaseSensitive -Pattern 'ERROR' -Path app.log",
+          "effect": "Prints the two matching lines; count them. Counting with Measure-Object or .Count needs a pipeline or an expression, which this simulator does not cover yet.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Select-String",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-string",
+              "claim": "Select-String finds text in strings and files using regular expressions; matches are case-insensitive by default; -CaseSensitive makes them case-sensitive; -SimpleMatch uses a simple match instead of a regular expression; output shows file name, line number and line."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Select-String",
+              "meaning": "find text"
+            },
+            {
+              "token": "-CaseSensitive",
+              "meaning": "match exact case, like grep"
+            },
+            {
+              "token": "-Pattern",
+              "meaning": "pattern"
+            },
+            {
+              "token": "-Path",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "Each printed row is one matching line; the count is the number of rows.",
+            "mistake": "Forgetting -CaseSensitive: a third row (error réseau) appears and the count becomes 3."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "rows\napp.log:2:ERROR lecture\napp.log:4:ERROR écriture ERROR disque"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-count-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "findstr /N \"ERROR\" app.log",
+          "effect": "Prints the two matching lines; count them. findstr has no count switch.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, findstr (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/findstr",
+              "claim": "findstr searches for strings in files; /N prints the line number before each matching line; /I makes the search case-insensitive; /C:string uses the string as a literal search string."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "findstr",
+              "meaning": "find strings"
+            },
+            {
+              "token": "/N",
+              "meaning": "line numbers help counting"
+            },
+            {
+              "token": "\"ERROR\"",
+              "meaning": "string"
+            },
+            {
+              "token": "app.log",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "Line numbers make counting easier and show which lines matched.",
+            "mistake": "Counting the words ERROR on line 4 twice."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "kept\n2:ERROR lecture\n4:ERROR écriture ERROR disque"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-count-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-count-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-count-d",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.search.literal",
+        "terminal.search.ignore-case"
+      ]
+    },
+    {
+      "id": "terminal.search.ignore-case",
+      "track": "terminal",
+      "moduleIds": [
+        "11"
+      ],
+      "title": "Search ignoring case",
+      "formalTerm": "Case-insensitive match",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "ignore case",
+          "case insensitive search",
+          "match error and ERROR",
+          "grep -i",
+          "find a word in any case"
+        ],
+        "fr": [
+          "ignorer la casse",
+          "recherche insensible à la casse",
+          "majuscules et minuscules",
+          "trouver error et ERROR",
+          "grep -i"
+        ],
+        "syntax": [
+          "grep -i",
+          "grep -ic 'ERROR' app.log",
+          "findstr /I",
+          "Select-String -CaseSensitive"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "treating ERROR, Error and error as the same word",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "grep -ic 'ERROR' app.log",
+          "effect": "Prints 3: with -i, the lowercase line 6 (error réseau) also matches. -ic combines -i (ignore case) and -c (count).",
+          "verification": "simulated-verified",
+          "sources": [
+            {
+              "title": "GNU grep manual",
+              "url": "https://www.gnu.org/s/grep/manual/grep.pdf",
+              "claim": "grep prints lines matching a pattern; -n prefixes each line with its line number; -c prints only a count of matching lines; -i ignores case distinctions; -v selects non-matching lines; the exit status is 0 if a line is selected, 1 if no line is selected and 2 if an error occurred."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "grep",
+              "meaning": "print matching lines"
+            },
+            {
+              "token": "-i",
+              "meaning": "ignore case distinctions"
+            },
+            {
+              "token": "-c",
+              "meaning": "count selected lines"
+            },
+            {
+              "token": "-ic",
+              "meaning": "the two single-letter options combined"
+            }
+          ],
+          "why": {
+            "idea": "Case-insensitive matching widens the set of selected lines; the count can only grow.",
+            "mistake": "Assuming -i is the default: grep is case-sensitive unless told otherwise."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "count (ignoring case)\n3"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-icase-a"
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "grep -ic 'ERROR' app.log",
+          "effect": "Prints 3 with BSD grep too; -i and -c combine freely.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU grep manual",
+              "url": "https://www.gnu.org/s/grep/manual/grep.pdf",
+              "claim": "grep prints lines matching a pattern; -n prefixes each line with its line number; -c prints only a count of matching lines; -i ignores case distinctions; -v selects non-matching lines; the exit status is 0 if a line is selected, 1 if no line is selected and 2 if an error occurred."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "grep",
+              "meaning": "print matching lines"
+            },
+            {
+              "token": "-i",
+              "meaning": "ignore case"
+            },
+            {
+              "token": "-c",
+              "meaning": "count"
+            }
+          ],
+          "why": {
+            "idea": "Combined short options are a shell-independent convention of the utility, not of zsh.",
+            "mistake": "Writing -i -c as -I -C: uppercase letters are different options."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "count (ignoring case)\n3"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-icase-a"
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Select-String -Pattern 'ERROR' -Path app.log",
+          "effect": "Case-insensitive by default: three rows are printed (lines 2, 4 and 6). Add -CaseSensitive to get only lines 2 and 4.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Select-String",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/select-string",
+              "claim": "Select-String finds text in strings and files using regular expressions; matches are case-insensitive by default; -CaseSensitive makes them case-sensitive; -SimpleMatch uses a simple match instead of a regular expression; output shows file name, line number and line."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Select-String",
+              "meaning": "find text"
+            },
+            {
+              "token": "-Pattern",
+              "meaning": "pattern"
+            },
+            {
+              "token": "-Path",
+              "meaning": "file"
+            },
+            {
+              "token": "(no -CaseSensitive)",
+              "meaning": "default: case is ignored"
+            }
+          ],
+          "why": {
+            "idea": "The default is the opposite of grep's: PowerShell string comparisons ignore case unless asked not to.",
+            "mistake": "Adding -CaseSensitive when the question says 'ignoring case'."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "rows (default, case ignored)\napp.log:2:ERROR lecture\napp.log:4:ERROR écriture ERROR disque\napp.log:6:error réseau"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-icase-a"
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "findstr /N /I \"ERROR\" app.log",
+          "effect": "/I makes findstr ignore case: lines 2, 4 and 6 are printed.",
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, findstr (Windows Commands)",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/findstr",
+              "claim": "findstr searches for strings in files; /N prints the line number before each matching line; /I makes the search case-insensitive; /C:string uses the string as a literal search string."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "findstr",
+              "meaning": "find strings"
+            },
+            {
+              "token": "/N",
+              "meaning": "line numbers"
+            },
+            {
+              "token": "/I",
+              "meaning": "ignore case"
+            },
+            {
+              "token": "\"ERROR\"",
+              "meaning": "string"
+            }
+          ],
+          "why": {
+            "idea": "Switches can be written separately (/N /I) or combined (/NI).",
+            "mistake": "Forgetting /I and concluding there are only two error lines."
+          },
+          "beforeAfter": {
+            "kind": "tree",
+            "before": "app.log (6 lines)\n1 INFO démarrage\n2 ERROR lecture\n3 WARN délai\n4 ERROR écriture ERROR disque\n5 INFO fin\n6 error réseau",
+            "after": "kept (ignoring case)\n2:ERROR lecture\n4:ERROR écriture ERROR disque\n6:error réseau"
+          },
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-11-icase-a"
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-icase-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-icase-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-11-icase-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.search.count",
+        "terminal.search.literal"
+      ]
+    }
+  ]
+}

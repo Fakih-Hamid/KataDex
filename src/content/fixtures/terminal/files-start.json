@@ -1,0 +1,11 @@
+{
+  "id": "files-start",
+  "title": "Home with a report, notes and an empty web folder",
+  "timestamp": { "date": "2025-06-15", "time": "09:00" },
+  "entries": {
+    "report.txt": "Quarterly report\nrevenue: 42\n",
+    "notes.txt": "Meeting notes\n",
+    "web/": null,
+    "Documents/": null
+  }
+}

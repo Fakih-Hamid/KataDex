@@ -1,0 +1,2793 @@
+{
+  "track": "sql",
+  "skills": [
+    {
+      "id": "sql.select.columns",
+      "track": "sql",
+      "moduleIds": [
+        "Q01"
+      ],
+      "title": "Pick the columns you need",
+      "formalTerm": "Select list",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "select some columns",
+          "show only two columns of a table",
+          "choose which columns a query returns",
+          "list hostname and os from a table"
+        ],
+        "fr": [
+          "sélectionner des colonnes",
+          "afficher seulement certaines colonnes"
+        ],
+        "syntax": [
+          "SELECT col1, col2 FROM t"
+        ],
+        "aliases": [
+          "projection",
+          "select list"
+        ]
+      },
+      "disambiguation": "columns, not rows (rows are WHERE)",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT hostname, os FROM devices;",
+          "effect": "Returns every row, but only the listed columns, in the listed order.",
+          "tokens": [
+            {
+              "token": "SELECT hostname, os",
+              "meaning": "the columns to return"
+            },
+            {
+              "token": "FROM devices",
+              "meaning": "the table to read"
+            }
+          ],
+          "why": {
+            "idea": "SELECT decides the columns; every row stays until WHERE filters it.",
+            "mistake": "A comma before FROM (SELECT a, b, FROM t) is a syntax error near \"FROM\"."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q01-columns-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Select lists",
+              "url": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+              "claim": "AS gives an output column a name; DISTINCT removes duplicate rows from the result."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-columns-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-columns-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-columns-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-rows-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-rows-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-rows-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-fix-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-fix-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-fix-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.select.star",
+        "sql.select.alias",
+        "sql.where.compare"
+      ]
+    },
+    {
+      "id": "sql.select.star",
+      "track": "sql",
+      "moduleIds": [
+        "Q01"
+      ],
+      "title": "Show every column",
+      "formalTerm": "Asterisk (*)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "show all columns of a table",
+          "see everything in a table",
+          "select star",
+          "preview a table"
+        ],
+        "fr": [
+          "afficher toutes les colonnes",
+          "voir tout le contenu d’une table"
+        ],
+        "syntax": [
+          "SELECT * FROM t",
+          "SELECT t.* FROM t"
+        ],
+        "aliases": [
+          "star",
+          "all columns"
+        ]
+      },
+      "disambiguation": "all columns of the rows, still every row",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT * FROM teams;",
+          "effect": "Returns every column of every row, in table order.",
+          "why": {
+            "idea": "* expands to the table’s columns at run time; t.* limits it to one table of a join.",
+            "mistake": "Keeping SELECT * in saved queries: the result changes when the table gains a column."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q01-star-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-star-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-star-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-star-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.select.columns"
+      ]
+    },
+    {
+      "id": "sql.select.alias",
+      "track": "sql",
+      "moduleIds": [
+        "Q01"
+      ],
+      "title": "Rename a result column",
+      "formalTerm": "Column alias (AS)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "rename a column in the result",
+          "give a column another name",
+          "column alias",
+          "name a computed column"
+        ],
+        "fr": [
+          "renommer une colonne dans le résultat",
+          "alias de colonne"
+        ],
+        "syntax": [
+          "SELECT col AS name FROM t"
+        ],
+        "aliases": [
+          "AS",
+          "alias"
+        ]
+      },
+      "disambiguation": "result header only; the table keeps its column names",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT hostname AS machine FROM devices;",
+          "effect": "The result column is called machine; the table is unchanged.",
+          "why": {
+            "idea": "An alias names an output column; ORDER BY can use it, WHERE cannot (it runs before SELECT).",
+            "mistake": "Using the alias in WHERE: no such column, because WHERE runs before SELECT."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q01-alias-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Select lists",
+              "url": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+              "claim": "AS gives an output column a name; DISTINCT removes duplicate rows from the result."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-alias-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-alias-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-alias-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.select.expressions",
+        "sql.order.by"
+      ]
+    },
+    {
+      "id": "sql.select.expressions",
+      "track": "sql",
+      "moduleIds": [
+        "Q01"
+      ],
+      "title": "Compute a column",
+      "formalTerm": "Expression in the select list",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "compute a new column in a query",
+          "convert minutes to hours in sql",
+          "join two text columns together",
+          "uppercase a column"
+        ],
+        "fr": [
+          "calculer une colonne",
+          "concaténer deux colonnes en sql"
+        ],
+        "syntax": [
+          "SELECT a / 60.0 AS h",
+          "SELECT a || b",
+          "UPPER(x)"
+        ],
+        "aliases": [
+          "concatenation",
+          "||",
+          "integer division"
+        ]
+      },
+      "disambiguation": "computed in the result only, nothing is stored",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, minutes / 60.0 AS hours FROM tickets;",
+          "effect": "Adds a computed column per row; the stored data does not change.",
+          "why": {
+            "idea": "Two integers divide as integers in SQLite (95 / 60 = 1); write 60.0 to keep decimals. || joins text; NULL in any part gives NULL.",
+            "mistake": "Using + to join text: SQLite adds numbers and turns the text into 0."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q01-expr-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            },
+            {
+              "title": "SQLite · Core functions",
+              "url": "https://www.sqlite.org/lang_corefunc.html",
+              "claim": "coalesce() returns its first non-NULL argument; upper(), lower(), length(), round() and abs() are built in."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-expr-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-expr-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q01-expr-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.select.alias",
+        "sql.null.coalesce"
+      ]
+    },
+    {
+      "id": "sql.where.compare",
+      "track": "sql",
+      "moduleIds": [
+        "Q02"
+      ],
+      "title": "Keep rows that match a value",
+      "formalTerm": "WHERE clause",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "filter rows in sql",
+          "keep only rows where status is open",
+          "where equals text value",
+          "compare a column with a number"
+        ],
+        "fr": [
+          "filtrer des lignes",
+          "garder les lignes où le statut vaut open"
+        ],
+        "syntax": [
+          "WHERE col = 'text'",
+          "WHERE n > 60"
+        ],
+        "aliases": [
+          "WHERE",
+          "filter"
+        ]
+      },
+      "disambiguation": "filters rows; HAVING filters groups",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, subject FROM tickets WHERE status = 'open';",
+          "effect": "Keeps only the rows where the condition is TRUE.",
+          "why": {
+            "idea": "Text goes in single quotes and = is exact (case included). Double quotes name a column.",
+            "mistake": "Writing \"open\" in double quotes: no such column: open."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q02-compare-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            },
+            {
+              "title": "PostgreSQL · Lexical structure",
+              "url": "https://www.postgresql.org/docs/current/sql-syntax-lexical.html",
+              "claim": "A string constant is written between single quotes; double quotes delimit an identifier."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-compare-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-compare-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-compare-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-fix-quotes-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-fix-quotes-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-fix-quotes-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.where.and-or",
+        "sql.where.in",
+        "sql.null.is-null"
+      ]
+    },
+    {
+      "id": "sql.where.and-or",
+      "track": "sql",
+      "moduleIds": [
+        "Q02"
+      ],
+      "title": "Combine conditions with AND / OR",
+      "formalTerm": "Boolean operators and precedence",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "combine two conditions in where",
+          "and or precedence sql",
+          "filter on two columns at once",
+          "parentheses in where clause"
+        ],
+        "fr": [
+          "combiner deux conditions",
+          "priorité entre AND et OR"
+        ],
+        "syntax": [
+          "WHERE a AND b",
+          "WHERE (a OR b) AND c"
+        ],
+        "aliases": [
+          "AND",
+          "OR",
+          "NOT"
+        ]
+      },
+      "disambiguation": "AND is evaluated before OR",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id FROM tickets WHERE (status = 'open' OR status = 'pending') AND priority = 'high';",
+          "effect": "Keeps rows where both the parenthesised OR and the AND part are TRUE.",
+          "why": {
+            "idea": "AND binds tighter than OR, like × before +. Parentheses make the intent explicit.",
+            "mistake": "a OR b AND c reads a OR (b AND c), not (a OR b) AND c."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q02-and-or-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-and-or-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-and-or-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-and-or-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.where.compare",
+        "sql.where.in"
+      ]
+    },
+    {
+      "id": "sql.where.in",
+      "track": "sql",
+      "moduleIds": [
+        "Q02"
+      ],
+      "title": "Match one of several values",
+      "formalTerm": "IN list",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "match a list of values",
+          "status is open or pending",
+          "where in list sql",
+          "filter by several ids"
+        ],
+        "fr": [
+          "correspondre à une liste de valeurs",
+          "filtrer avec IN"
+        ],
+        "syntax": [
+          "WHERE col IN ('a', 'b')",
+          "WHERE col NOT IN (1, 2)"
+        ],
+        "aliases": [
+          "IN",
+          "NOT IN"
+        ]
+      },
+      "disambiguation": "a fixed list; IN (SELECT …) is a subquery",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, status FROM tickets WHERE status IN ('open', 'pending');",
+          "effect": "Keeps rows whose value equals any value in the list.",
+          "why": {
+            "idea": "x IN ('a', 'b') is short for x = 'a' OR x = 'b'.",
+            "mistake": "status = 'open' OR 'pending' is not a list: the second side is just a text, read as false."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q02-in-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-in-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-in-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-in-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.where.and-or",
+        "sql.subquery.in"
+      ]
+    },
+    {
+      "id": "sql.where.between",
+      "track": "sql",
+      "moduleIds": [
+        "Q02"
+      ],
+      "title": "Keep a range of values or dates",
+      "formalTerm": "BETWEEN",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "filter a date range",
+          "values between two numbers",
+          "tickets opened in march",
+          "inclusive range sql"
+        ],
+        "fr": [
+          "filtrer une plage de dates",
+          "valeurs entre deux bornes"
+        ],
+        "syntax": [
+          "WHERE d BETWEEN '2025-03-01' AND '2025-03-31'"
+        ],
+        "aliases": [
+          "BETWEEN",
+          "range"
+        ]
+      },
+      "disambiguation": "both ends included",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, opened FROM tickets WHERE opened BETWEEN '2025-03-03' AND '2025-03-31';",
+          "effect": "Keeps rows with low <= value <= high, both ends included.",
+          "why": {
+            "idea": "x BETWEEN a AND b equals x >= a AND x <= b. ISO dates (YYYY-MM-DD) sort correctly as text.",
+            "mistake": "Using > and < and losing the first and last day."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q02-between-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-between-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-between-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-between-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.where.compare"
+      ]
+    },
+    {
+      "id": "sql.where.like",
+      "track": "sql",
+      "moduleIds": [
+        "Q02"
+      ],
+      "title": "Match a text pattern",
+      "formalTerm": "LIKE",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "find text that starts with",
+          "search a word inside a column",
+          "wildcard search sql",
+          "hostname starts with lab"
+        ],
+        "fr": [
+          "chercher un motif de texte",
+          "commence par en sql"
+        ],
+        "syntax": [
+          "WHERE col LIKE 'lab-%'",
+          "WHERE col LIKE '%vpn%'"
+        ],
+        "aliases": [
+          "LIKE",
+          "%",
+          "_",
+          "wildcard"
+        ]
+      },
+      "disambiguation": "pattern match; = compares the whole text",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT hostname FROM devices WHERE hostname LIKE 'lab-lt%';",
+          "effect": "Keeps rows whose text matches the pattern: % is any text, _ one character.",
+          "why": {
+            "idea": "In SQLite LIKE ignores case for ASCII letters by default; PostgreSQL LIKE is case-sensitive (ILIKE is not).",
+            "mistake": "Using = 'lab-lt' and getting no rows: = compares the whole text."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q02-like-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-like-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-like-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q02-like-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.where.compare"
+      ]
+    },
+    {
+      "id": "sql.order.by",
+      "track": "sql",
+      "moduleIds": [
+        "Q03"
+      ],
+      "title": "Sort the result",
+      "formalTerm": "ORDER BY",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "sort rows in sql",
+          "newest first",
+          "order by descending",
+          "sort by a column"
+        ],
+        "fr": [
+          "trier le résultat",
+          "du plus récent au plus ancien"
+        ],
+        "syntax": [
+          "ORDER BY col",
+          "ORDER BY col DESC"
+        ],
+        "aliases": [
+          "sort",
+          "ASC",
+          "DESC"
+        ]
+      },
+      "disambiguation": "sorts the output; the table has no order",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT hostname, purchased FROM devices ORDER BY purchased DESC;",
+          "effect": "Returns the rows sorted by purchase date, largest (newest) first.",
+          "why": {
+            "idea": "Without ORDER BY the order is not guaranteed. ASC is the default. In SQLite NULL sorts first in ascending order.",
+            "mistake": "Expecting the \"natural\" order of a table: there is none to rely on."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q03-order-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Sorting rows (ORDER BY)",
+              "url": "https://www.postgresql.org/docs/current/queries-order.html",
+              "claim": "Without ORDER BY rows come back in an unspecified order; several sort keys break ties left to right."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-order-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-order-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-order-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-nulls-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-nulls-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-nulls-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.order.tiebreak",
+        "sql.order.limit"
+      ]
+    },
+    {
+      "id": "sql.order.tiebreak",
+      "track": "sql",
+      "moduleIds": [
+        "Q03"
+      ],
+      "title": "Break ties with a second sort key",
+      "formalTerm": "Multiple sort keys",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "sort by two columns",
+          "then by in order by",
+          "break ties when sorting",
+          "secondary sort key"
+        ],
+        "fr": [
+          "trier sur deux colonnes",
+          "départager les égalités"
+        ],
+        "syntax": [
+          "ORDER BY a, b DESC"
+        ],
+        "aliases": [
+          "tie-break"
+        ]
+      },
+      "disambiguation": "second key only orders rows equal on the first",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT os, hostname FROM devices ORDER BY os, hostname;",
+          "effect": "Sorts by os; devices with the same os are sorted by hostname.",
+          "why": {
+            "idea": "Each key applies only where the previous keys are equal; each key has its own ASC/DESC.",
+            "mistake": "Sorting by one column and assuming ties come out in a fixed order."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q03-tiebreak-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Sorting rows (ORDER BY)",
+              "url": "https://www.postgresql.org/docs/current/queries-order.html",
+              "claim": "Without ORDER BY rows come back in an unspecified order; several sort keys break ties left to right."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-tiebreak-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-tiebreak-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-tiebreak-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.order.by"
+      ]
+    },
+    {
+      "id": "sql.order.limit",
+      "track": "sql",
+      "moduleIds": [
+        "Q03"
+      ],
+      "title": "Keep only the top rows",
+      "formalTerm": "LIMIT / OFFSET",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "top 3 rows sql",
+          "limit the number of rows",
+          "first five results",
+          "skip rows with offset"
+        ],
+        "fr": [
+          "garder les 3 premiers",
+          "limiter le nombre de lignes"
+        ],
+        "syntax": [
+          "ORDER BY x DESC LIMIT 3",
+          "LIMIT 10 OFFSET 20"
+        ],
+        "aliases": [
+          "LIMIT",
+          "OFFSET",
+          "top-N"
+        ]
+      },
+      "disambiguation": "cuts the sorted result; sort first",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, subject, minutes FROM tickets ORDER BY minutes DESC LIMIT 3;",
+          "effect": "Returns the 3 longest tickets.",
+          "why": {
+            "idea": "LIMIT runs after ORDER BY. Without ORDER BY, \"the first rows\" are just whichever rows come first.",
+            "mistake": "LIMIT without ORDER BY: a random-looking top 3."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q03-limit-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · LIMIT and OFFSET",
+              "url": "https://www.postgresql.org/docs/current/queries-limit.html",
+              "claim": "LIMIT without ORDER BY returns an unpredictable subset of rows."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-limit-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-limit-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-limit-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.order.by"
+      ]
+    },
+    {
+      "id": "sql.select.distinct",
+      "track": "sql",
+      "moduleIds": [
+        "Q03"
+      ],
+      "title": "List each value once",
+      "formalTerm": "DISTINCT",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "remove duplicates from a result",
+          "list unique values",
+          "distinct values of a column",
+          "each os only once"
+        ],
+        "fr": [
+          "supprimer les doublons",
+          "valeurs distinctes"
+        ],
+        "syntax": [
+          "SELECT DISTINCT col FROM t"
+        ],
+        "aliases": [
+          "unique",
+          "dedupe"
+        ]
+      },
+      "disambiguation": "removes duplicate result rows; NULL counts once",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT DISTINCT os FROM devices;",
+          "effect": "Returns one row per different value of os, NULL included.",
+          "why": {
+            "idea": "DISTINCT applies to the whole result row, after SELECT.",
+            "mistake": "Expecting SELECT os to remove duplicates on its own."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q03-distinct-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Select lists",
+              "url": "https://www.postgresql.org/docs/current/queries-select-lists.html",
+              "claim": "AS gives an output column a name; DISTINCT removes duplicate rows from the result."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-distinct-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-distinct-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q03-distinct-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.select.columns",
+        "sql.group.by"
+      ]
+    },
+    {
+      "id": "sql.agg.count",
+      "track": "sql",
+      "moduleIds": [
+        "Q04"
+      ],
+      "title": "Count rows",
+      "formalTerm": "COUNT(*)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "how many rows match",
+          "count rows in sql",
+          "number of open tickets",
+          "count with a filter"
+        ],
+        "fr": [
+          "compter les lignes",
+          "combien de tickets ouverts"
+        ],
+        "syntax": [
+          "SELECT COUNT(*) FROM t WHERE …"
+        ],
+        "aliases": [
+          "COUNT",
+          "count"
+        ]
+      },
+      "disambiguation": "counts rows; COUNT(col) skips NULL",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT COUNT(*) FROM tickets WHERE status = 'open';",
+          "effect": "Returns one number: the rows WHERE kept.",
+          "why": {
+            "idea": "WHERE filters first, then COUNT(*) folds the remaining rows into one number.",
+            "mistake": "Counting before filtering: SELECT COUNT(*) FROM tickets counts everything."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q04-count-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · Aggregate functions",
+              "url": "https://www.sqlite.org/lang_aggfunc.html",
+              "claim": "count(X) counts non-NULL values, count(*) counts rows; sum, avg, min and max ignore NULL values."
+            },
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-count-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.null.count",
+        "sql.group.by"
+      ]
+    },
+    {
+      "id": "sql.agg.sum-avg",
+      "track": "sql",
+      "moduleIds": [
+        "Q04"
+      ],
+      "title": "Add up, average, find min and max",
+      "formalTerm": "SUM / AVG / MIN / MAX",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "total of a column",
+          "average of a column sql",
+          "largest value in a column",
+          "sum minutes"
+        ],
+        "fr": [
+          "faire la somme",
+          "moyenne d’une colonne"
+        ],
+        "syntax": [
+          "SUM(x)",
+          "AVG(x)",
+          "MIN(x)",
+          "MAX(x)"
+        ],
+        "aliases": [
+          "aggregate",
+          "total",
+          "average"
+        ]
+      },
+      "disambiguation": "aggregates skip NULL values",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT SUM(minutes), AVG(minutes), MAX(minutes) FROM tickets WHERE priority = 'critical';",
+          "effect": "Folds the rows into one row of totals.",
+          "why": {
+            "idea": "AVG divides by the number of non-NULL values, not by COUNT(*).",
+            "mistake": "SUM(x) / COUNT(*) as an average: NULL rows are counted, and integers divide as integers."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q04-sum-avg-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · Aggregate functions",
+              "url": "https://www.sqlite.org/lang_aggfunc.html",
+              "claim": "count(X) counts non-NULL values, count(*) counts rows; sum, avg, min and max ignore NULL values."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-sum-avg-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-sum-avg-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-sum-avg-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.agg.count",
+        "sql.group.by"
+      ]
+    },
+    {
+      "id": "sql.group.by",
+      "track": "sql",
+      "moduleIds": [
+        "Q04"
+      ],
+      "title": "Count per category",
+      "formalTerm": "GROUP BY",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "count per status",
+          "group rows by a column",
+          "totals per category",
+          "how many tickets per priority"
+        ],
+        "fr": [
+          "compter par catégorie",
+          "regrouper par colonne"
+        ],
+        "syntax": [
+          "SELECT col, COUNT(*) FROM t GROUP BY col"
+        ],
+        "aliases": [
+          "group",
+          "per"
+        ]
+      },
+      "disambiguation": "one output row per group",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT status, COUNT(*) FROM tickets GROUP BY status;",
+          "effect": "Returns one row per status with its count.",
+          "why": {
+            "idea": "Each group becomes one row, so every selected column must be grouped or aggregated. NULL values form one group.",
+            "mistake": "Selecting a column that is neither grouped nor aggregated (SQLite picks an arbitrary value; this lab refuses)."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q04-group-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · Aggregate functions",
+              "url": "https://www.sqlite.org/lang_aggfunc.html",
+              "claim": "count(X) counts non-NULL values, count(*) counts rows; sum, avg, min and max ignore NULL values."
+            },
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · GROUP BY and HAVING",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+              "claim": "WHERE filters rows before grouping; HAVING filters groups after; ungrouped columns may only appear inside aggregates."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-group-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-group-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-group-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-groups-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-groups-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-groups-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-fix-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-fix-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-fix-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.group.having",
+        "sql.agg.count"
+      ]
+    },
+    {
+      "id": "sql.group.having",
+      "track": "sql",
+      "moduleIds": [
+        "Q04"
+      ],
+      "title": "Filter groups",
+      "formalTerm": "HAVING",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "filter after group by",
+          "keep groups with more than 5 rows",
+          "where with count",
+          "having count greater than"
+        ],
+        "fr": [
+          "filtrer des groupes",
+          "garder les groupes de plus de 5"
+        ],
+        "syntax": [
+          "GROUP BY col HAVING COUNT(*) > 5"
+        ],
+        "aliases": [
+          "HAVING"
+        ]
+      },
+      "disambiguation": "filters groups; WHERE filters rows",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT priority, COUNT(*) FROM tickets GROUP BY priority HAVING COUNT(*) >= 10;",
+          "effect": "Keeps only the groups whose count passes the test.",
+          "why": {
+            "idea": "WHERE runs before grouping and cannot see COUNT(*); HAVING runs after.",
+            "mistake": "WHERE COUNT(*) > 5: misuse of aggregate."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q04-having-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · GROUP BY and HAVING",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUP",
+              "claim": "WHERE filters rows before grouping; HAVING filters groups after; ungrouped columns may only appear inside aggregates."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-having-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-having-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q04-having-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.group.by",
+        "sql.where.compare"
+      ]
+    },
+    {
+      "id": "sql.join.inner",
+      "track": "sql",
+      "moduleIds": [
+        "Q05"
+      ],
+      "title": "Combine two tables",
+      "formalTerm": "INNER JOIN",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "join two tables",
+          "show device with its owner name",
+          "match rows across tables",
+          "combine tables on an id"
+        ],
+        "fr": [
+          "joindre deux tables",
+          "associer chaque appareil à son propriétaire"
+        ],
+        "syntax": [
+          "FROM a JOIN b ON b.id = a.b_id"
+        ],
+        "aliases": [
+          "JOIN",
+          "inner join"
+        ]
+      },
+      "disambiguation": "only rows with a partner; LEFT JOIN keeps the rest",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT d.hostname, u.username FROM devices d JOIN users u ON u.id = d.owner_id;",
+          "effect": "One row per matching pair; devices without an owner disappear.",
+          "why": {
+            "idea": "ON pairs rows where the condition is TRUE. A NULL foreign key never matches.",
+            "mistake": "Forgetting ON: every row pairs with every row (a cross join)."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q05-inner-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Table expressions (joins)",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+              "claim": "An inner join keeps pairs that satisfy the condition; a left outer join also keeps each unmatched left row, padded with nulls."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-inner-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-inner-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-inner-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-inner-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-inner-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-inner-count-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.join.left",
+        "sql.join.aliases"
+      ]
+    },
+    {
+      "id": "sql.join.left",
+      "track": "sql",
+      "moduleIds": [
+        "Q05"
+      ],
+      "title": "Keep rows that have no partner",
+      "formalTerm": "LEFT JOIN",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "left join",
+          "keep devices without owner",
+          "show every row even with no match",
+          "outer join"
+        ],
+        "fr": [
+          "jointure externe gauche",
+          "garder les lignes sans correspondance"
+        ],
+        "syntax": [
+          "FROM a LEFT JOIN b ON …"
+        ],
+        "aliases": [
+          "LEFT OUTER JOIN",
+          "outer join"
+        ]
+      },
+      "disambiguation": "keeps every left row, pads with NULL",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT d.hostname, u.username FROM devices d LEFT JOIN users u ON u.id = d.owner_id;",
+          "effect": "Every device appears; those without an owner show NULL for username.",
+          "why": {
+            "idea": "LEFT JOIN = INNER JOIN + the left rows that found no partner, padded with NULL.",
+            "mistake": "Filtering the right table in WHERE (u.active = 1) turns it back into an inner join: put that test in ON."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q05-left-count-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Table expressions (joins)",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+              "claim": "An inner join keeps pairs that satisfy the condition; a left outer join also keeps each unmatched left row, padded with nulls."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-left-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-left-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-left-count-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-left-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-left-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-left-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.join.inner",
+        "sql.join.unmatched"
+      ]
+    },
+    {
+      "id": "sql.join.unmatched",
+      "track": "sql",
+      "moduleIds": [
+        "Q05"
+      ],
+      "title": "Find rows with no match",
+      "formalTerm": "Anti-join (LEFT JOIN … IS NULL)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "find users without a device",
+          "rows with no match in another table",
+          "anti join",
+          "which teams have no members"
+        ],
+        "fr": [
+          "trouver les lignes sans correspondance",
+          "utilisateurs sans appareil"
+        ],
+        "syntax": [
+          "LEFT JOIN b ON … WHERE b.id IS NULL"
+        ],
+        "aliases": [
+          "anti-join",
+          "missing partner"
+        ]
+      },
+      "disambiguation": "what is missing on the other side",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT u.username FROM users u LEFT JOIN devices d ON d.owner_id = u.id WHERE d.id IS NULL;",
+          "effect": "Returns the users with no device.",
+          "why": {
+            "idea": "Keep everything with LEFT JOIN, then keep only the rows padded with NULL. NOT EXISTS does the same.",
+            "mistake": "Using INNER JOIN first: the rows you look for are already gone."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q05-unmatched-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Table expressions (joins)",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+              "claim": "An inner join keeps pairs that satisfy the condition; a left outer join also keeps each unmatched left row, padded with nulls."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-unmatched-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-unmatched-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-unmatched-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.join.left",
+        "sql.subquery.exists"
+      ]
+    },
+    {
+      "id": "sql.join.aliases",
+      "track": "sql",
+      "moduleIds": [
+        "Q05"
+      ],
+      "title": "Say which table a column comes from",
+      "formalTerm": "Table alias and qualified column",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "ambiguous column name",
+          "table alias in a join",
+          "prefix column with table name",
+          "which id in a join"
+        ],
+        "fr": [
+          "nom de colonne ambigu",
+          "alias de table"
+        ],
+        "syntax": [
+          "FROM devices d",
+          "d.id"
+        ],
+        "aliases": [
+          "table alias",
+          "qualified name"
+        ]
+      },
+      "disambiguation": "table alias, not a column alias",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT d.id, d.hostname, u.username FROM devices d JOIN users u ON u.id = d.owner_id;",
+          "effect": "d.id is the device id, not the user id.",
+          "why": {
+            "idea": "When two joined tables share a column name, write alias.column. After FROM devices d, use d, not devices.",
+            "mistake": "A bare id in a join: ambiguous column name: id."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q05-fix-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SELECT",
+              "url": "https://www.sqlite.org/lang_select.html",
+              "claim": "A simple SELECT is processed as FROM, WHERE, GROUP BY, HAVING, the result expressions, DISTINCT, ORDER BY and LIMIT."
+            },
+            {
+              "title": "PostgreSQL · Table expressions (joins)",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+              "claim": "An inner join keeps pairs that satisfy the condition; a left outer join also keeps each unmatched left row, padded with nulls."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-fix-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-fix-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q05-fix-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.join.inner"
+      ]
+    },
+    {
+      "id": "sql.null.is-null",
+      "track": "sql",
+      "moduleIds": [
+        "Q06"
+      ],
+      "title": "Find missing values",
+      "formalTerm": "IS NULL",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "find empty values",
+          "rows where a column is null",
+          "unassigned tickets",
+          "is null vs equals null"
+        ],
+        "fr": [
+          "trouver les valeurs manquantes",
+          "colonne vide en sql"
+        ],
+        "syntax": [
+          "WHERE col IS NULL",
+          "WHERE col IS NOT NULL"
+        ],
+        "aliases": [
+          "NULL",
+          "missing",
+          "empty"
+        ]
+      },
+      "disambiguation": "NULL is unknown, not 0 or empty text",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, subject FROM tickets WHERE assignee_id IS NULL;",
+          "effect": "Keeps the rows whose value is missing.",
+          "why": {
+            "idea": "NULL means unknown. Any comparison with NULL gives NULL, so only IS NULL / IS NOT NULL test for it.",
+            "mistake": "WHERE x = NULL: never TRUE, zero rows."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q06-is-null-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · NULL handling",
+              "url": "https://www.sqlite.org/nulls.html",
+              "claim": "Comparisons with NULL are neither true nor false; NULLs are treated as distinct values only where the standard says so."
+            },
+            {
+              "title": "PostgreSQL · Comparison functions and operators",
+              "url": "https://www.postgresql.org/docs/current/functions-comparison.html",
+              "claim": "Ordinary comparison operators yield null when either input is null; use IS NULL / IS NOT NULL to test for null."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-is-null-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-is-null-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-is-null-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.null.three-valued",
+        "sql.null.coalesce"
+      ]
+    },
+    {
+      "id": "sql.null.count",
+      "track": "sql",
+      "moduleIds": [
+        "Q06"
+      ],
+      "title": "Count values, not rows",
+      "formalTerm": "COUNT(*) versus COUNT(column)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "count non null values",
+          "count(*) vs count(column)",
+          "how many tickets have an assignee",
+          "count ignores null"
+        ],
+        "fr": [
+          "compter les valeurs non nulles",
+          "différence count étoile et count colonne"
+        ],
+        "syntax": [
+          "COUNT(col)",
+          "COUNT(DISTINCT col)"
+        ],
+        "aliases": [
+          "COUNT(column)"
+        ]
+      },
+      "disambiguation": "COUNT(*) counts rows; COUNT(col) skips NULL",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT COUNT(*), COUNT(assignee_id), COUNT(DISTINCT assignee_id) FROM tickets;",
+          "effect": "40 rows, 33 with an assignee, 11 different assignees.",
+          "why": {
+            "idea": "COUNT(col) counts non-NULL values; COUNT(DISTINCT col) counts different non-NULL values.",
+            "mistake": "Using COUNT(*) to count \"tickets that have an assignee\"."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q06-count-col-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · Aggregate functions",
+              "url": "https://www.sqlite.org/lang_aggfunc.html",
+              "claim": "count(X) counts non-NULL values, count(*) counts rows; sum, avg, min and max ignore NULL values."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-count-col-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-count-col-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-count-col-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-count-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-count-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-count-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.agg.count",
+        "sql.null.is-null"
+      ]
+    },
+    {
+      "id": "sql.null.coalesce",
+      "track": "sql",
+      "moduleIds": [
+        "Q06"
+      ],
+      "title": "Show a fallback instead of NULL",
+      "formalTerm": "COALESCE",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "replace null with a value",
+          "default value for missing data",
+          "show unknown instead of null",
+          "null to zero"
+        ],
+        "fr": [
+          "remplacer null par une valeur",
+          "valeur par défaut si null"
+        ],
+        "syntax": [
+          "COALESCE(col, 'unknown')",
+          "IFNULL(col, 0)"
+        ],
+        "aliases": [
+          "COALESCE",
+          "IFNULL",
+          "NVL"
+        ]
+      },
+      "disambiguation": "changes the output only, not the table",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT hostname, COALESCE(os, 'unknown') FROM devices;",
+          "effect": "Shows unknown where os is NULL; the table still holds NULL.",
+          "why": {
+            "idea": "COALESCE(a, b, …) returns the first argument that is not NULL.",
+            "mistake": "Expecting COALESCE in a SELECT to fix the stored data."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q06-coalesce-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · Core functions",
+              "url": "https://www.sqlite.org/lang_corefunc.html",
+              "claim": "coalesce() returns its first non-NULL argument; upper(), lower(), length(), round() and abs() are built in."
+            },
+            {
+              "title": "SQLite · NULL handling",
+              "url": "https://www.sqlite.org/nulls.html",
+              "claim": "Comparisons with NULL are neither true nor false; NULLs are treated as distinct values only where the standard says so."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-coalesce-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-coalesce-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-coalesce-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.null.is-null"
+      ]
+    },
+    {
+      "id": "sql.null.three-valued",
+      "track": "sql",
+      "moduleIds": [
+        "Q06"
+      ],
+      "title": "See why NULL rows vanish from a filter",
+      "formalTerm": "Three-valued logic",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "why does not equal drop null rows",
+          "null in where clause",
+          "true false unknown sql",
+          "rows missing with <>"
+        ],
+        "fr": [
+          "logique à trois valeurs",
+          "pourquoi les null disparaissent"
+        ],
+        "syntax": [
+          "WHERE col <> 'x' OR col IS NULL"
+        ],
+        "aliases": [
+          "unknown",
+          "three-valued logic"
+        ]
+      },
+      "disambiguation": "TRUE, FALSE or UNKNOWN; WHERE keeps only TRUE",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT hostname, os FROM devices WHERE os <> 'Windows 11' OR os IS NULL;",
+          "effect": "Keeps devices with another OS and those whose OS is unknown.",
+          "why": {
+            "idea": "NULL <> 'x' is NULL (unknown). WHERE keeps only TRUE, so NULL rows drop unless you add OR col IS NULL.",
+            "mistake": "Expecting <> 'Windows 11' to return every non-Windows device, including unknown ones."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q06-not-equal-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · NULL handling",
+              "url": "https://www.sqlite.org/nulls.html",
+              "claim": "Comparisons with NULL are neither true nor false; NULLs are treated as distinct values only where the standard says so."
+            },
+            {
+              "title": "PostgreSQL · Comparison functions and operators",
+              "url": "https://www.postgresql.org/docs/current/functions-comparison.html",
+              "claim": "Ordinary comparison operators yield null when either input is null; use IS NULL / IS NOT NULL to test for null."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-not-equal-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-not-equal-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q06-not-equal-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.null.is-null",
+        "sql.subquery.exists"
+      ]
+    },
+    {
+      "id": "sql.write.insert",
+      "track": "sql",
+      "moduleIds": [
+        "Q07"
+      ],
+      "title": "Add a row",
+      "formalTerm": "INSERT",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "add a row to a table",
+          "insert a new ticket",
+          "insert into values",
+          "create a record in sql"
+        ],
+        "fr": [
+          "ajouter une ligne",
+          "insérer un enregistrement"
+        ],
+        "syntax": [
+          "INSERT INTO t (a, b) VALUES (1, 'x')"
+        ],
+        "aliases": [
+          "INSERT",
+          "add row"
+        ]
+      },
+      "disambiguation": "adds rows; UPDATE changes existing ones",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "INSERT INTO tickets (id, opened, subject, priority, status) VALUES (41, '2025-06-10', 'Projector bulb', 'low', 'open');",
+          "effect": "Adds one row; unlisted columns are NULL.",
+          "why": {
+            "idea": "List the columns you fill: the statement keeps working if the table gains columns. Required (NOT NULL) columns must be given.",
+            "mistake": "Leaving out the column list and miscounting the values."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q07-insert-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · INSERT",
+              "url": "https://www.sqlite.org/lang_insert.html",
+              "claim": "INSERT INTO table (columns) VALUES (…) adds rows; columns not listed receive their default value, NULL if none."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-insert-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-insert-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-insert-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.write.update-where",
+        "sql.write.transaction"
+      ]
+    },
+    {
+      "id": "sql.write.update-where",
+      "track": "sql",
+      "moduleIds": [
+        "Q07"
+      ],
+      "title": "Change existing rows safely",
+      "formalTerm": "UPDATE … WHERE",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "update a row",
+          "change a value in a table",
+          "close a ticket in sql",
+          "update with where"
+        ],
+        "fr": [
+          "modifier une ligne",
+          "mettre à jour avec where"
+        ],
+        "syntax": [
+          "UPDATE t SET col = 'x' WHERE id = 1"
+        ],
+        "aliases": [
+          "UPDATE",
+          "SET"
+        ]
+      },
+      "disambiguation": "without WHERE every row changes",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "UPDATE tickets SET status = 'closed' WHERE id = 26;",
+          "effect": "Changes only the rows WHERE keeps.",
+          "why": {
+            "idea": "Preview the WHERE with SELECT first: it shows exactly the rows that will change.",
+            "mistake": "Running UPDATE without WHERE: every row changes."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q07-update-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · UPDATE",
+              "url": "https://www.sqlite.org/lang_update.html",
+              "claim": "UPDATE modifies the rows for which the WHERE expression is true; without WHERE every row is modified."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-update-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-update-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-update-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-predict-update-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-predict-update-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-predict-update-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.write.delete-where",
+        "sql.write.transaction"
+      ]
+    },
+    {
+      "id": "sql.write.delete-where",
+      "track": "sql",
+      "moduleIds": [
+        "Q07"
+      ],
+      "title": "Delete rows safely",
+      "formalTerm": "DELETE … WHERE",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "delete rows",
+          "remove old tickets",
+          "delete with where clause",
+          "delete some rows from a table"
+        ],
+        "fr": [
+          "supprimer des lignes",
+          "effacer avec where"
+        ],
+        "syntax": [
+          "DELETE FROM t WHERE …"
+        ],
+        "aliases": [
+          "DELETE",
+          "remove"
+        ]
+      },
+      "disambiguation": "removes rows; the table stays",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "DELETE FROM tickets WHERE status = 'closed' AND opened < '2025-02-01';",
+          "effect": "Removes the rows WHERE keeps; foreign keys may refuse.",
+          "why": {
+            "idea": "Same WHERE as your preview SELECT; inside BEGIN … COMMIT you can still ROLLBACK.",
+            "mistake": "DELETE FROM t without WHERE empties the table."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q07-delete-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · DELETE",
+              "url": "https://www.sqlite.org/lang_delete.html",
+              "claim": "DELETE removes the rows for which the WHERE expression is true; without WHERE all rows are deleted."
+            },
+            {
+              "title": "SQLite · Foreign keys",
+              "url": "https://www.sqlite.org/foreignkeys.html",
+              "claim": "With foreign key enforcement on, a child row must reference an existing parent row and a referenced parent cannot be deleted."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-delete-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-delete-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-delete-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.write.update-where",
+        "sql.write.transaction"
+      ]
+    },
+    {
+      "id": "sql.write.transaction",
+      "track": "sql",
+      "moduleIds": [
+        "Q07"
+      ],
+      "title": "Undo changes with a transaction",
+      "formalTerm": "Transaction (BEGIN / COMMIT / ROLLBACK)",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "undo a delete",
+          "rollback a change",
+          "begin commit rollback",
+          "test a change before saving it"
+        ],
+        "fr": [
+          "annuler une modification",
+          "transaction begin commit rollback"
+        ],
+        "syntax": [
+          "BEGIN;",
+          "COMMIT;",
+          "ROLLBACK;"
+        ],
+        "aliases": [
+          "transaction",
+          "rollback",
+          "commit"
+        ]
+      },
+      "disambiguation": "pending until COMMIT; ROLLBACK throws away",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "BEGIN; DELETE FROM tickets; SELECT COUNT(*) FROM tickets; ROLLBACK;",
+          "effect": "Deletes, shows 0, then ROLLBACK restores every row.",
+          "why": {
+            "idea": "BEGIN makes changes pending; COMMIT saves them, ROLLBACK returns to the data as it was at BEGIN. Without BEGIN each statement is saved at once.",
+            "mistake": "Running a risky change without BEGIN: nothing to roll back."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q07-rollback-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · Transactions",
+              "url": "https://www.sqlite.org/lang_transaction.html",
+              "claim": "BEGIN starts a transaction; COMMIT makes its changes permanent; ROLLBACK undoes them."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-rollback-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-rollback-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-rollback-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-tx-predict-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-tx-predict-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q07-tx-predict-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.write.delete-where",
+        "sql.write.update-where"
+      ]
+    },
+    {
+      "id": "sql.subquery.in",
+      "track": "sql",
+      "moduleIds": [
+        "Q08"
+      ],
+      "title": "Filter with the result of another query",
+      "formalTerm": "IN (subquery)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "filter using another query",
+          "where id in select",
+          "subquery in where",
+          "tickets on mac devices"
+        ],
+        "fr": [
+          "sous-requête dans where",
+          "filtrer avec une autre requête"
+        ],
+        "syntax": [
+          "WHERE col IN (SELECT id FROM …)"
+        ],
+        "aliases": [
+          "subquery",
+          "nested query"
+        ]
+      },
+      "disambiguation": "one column list from another query",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, subject FROM tickets WHERE device_id IN (SELECT id FROM devices WHERE os = 'macOS 15');",
+          "effect": "Keeps tickets whose device is in the list the subquery returns.",
+          "why": {
+            "idea": "The subquery must return exactly one column. A JOIN often gives the same rows.",
+            "mistake": "Selecting two columns inside IN (…): sub-select returns 2 columns - expected 1."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q08-in-sub-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            },
+            {
+              "title": "PostgreSQL · Subquery expressions",
+              "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+              "claim": "IN, NOT IN and EXISTS take a subquery; NOT IN yields null when no row is equal and at least one row is null."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-in-sub-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-in-sub-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-in-sub-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-fix-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-fix-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-fix-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.where.in",
+        "sql.subquery.exists"
+      ]
+    },
+    {
+      "id": "sql.subquery.scalar",
+      "track": "sql",
+      "moduleIds": [
+        "Q08"
+      ],
+      "title": "Compare with a computed value",
+      "formalTerm": "Scalar subquery",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "compare with the average",
+          "rows above average sql",
+          "find the maximum row",
+          "where value equals max"
+        ],
+        "fr": [
+          "comparer à la moyenne",
+          "lignes au-dessus de la moyenne"
+        ],
+        "syntax": [
+          "WHERE x > (SELECT AVG(x) FROM t)"
+        ],
+        "aliases": [
+          "scalar subquery"
+        ]
+      },
+      "disambiguation": "one value from a subquery",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT id, minutes FROM tickets WHERE minutes > (SELECT AVG(minutes) FROM tickets);",
+          "effect": "Keeps tickets longer than the average ticket.",
+          "why": {
+            "idea": "A subquery that returns one row and one column can be used like a value.",
+            "mistake": "WHERE minutes > AVG(minutes): misuse of aggregate."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q08-scalar-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            },
+            {
+              "title": "PostgreSQL · Subquery expressions",
+              "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+              "claim": "IN, NOT IN and EXISTS take a subquery; NOT IN yields null when no row is equal and at least one row is null."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-scalar-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-scalar-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-scalar-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.agg.sum-avg",
+        "sql.cte.with"
+      ]
+    },
+    {
+      "id": "sql.cte.with",
+      "track": "sql",
+      "moduleIds": [
+        "Q08"
+      ],
+      "title": "Build a query in steps",
+      "formalTerm": "Common table expression (WITH)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "with clause",
+          "common table expression",
+          "name an intermediate result",
+          "build a query step by step"
+        ],
+        "fr": [
+          "requête en plusieurs étapes",
+          "clause with"
+        ],
+        "syntax": [
+          "WITH name AS (SELECT …) SELECT … FROM name"
+        ],
+        "aliases": [
+          "CTE",
+          "WITH"
+        ]
+      },
+      "disambiguation": "a named result for one statement",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "WITH open_t AS (SELECT * FROM tickets WHERE status = 'open') SELECT priority, COUNT(*) FROM open_t GROUP BY priority;",
+          "effect": "Names the open tickets, then counts them per priority.",
+          "why": {
+            "idea": "Each CTE is like a temporary view for one statement: check each step alone, then chain them.",
+            "mistake": "Naming the CTE and still reading FROM the original table."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q08-with-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · WITH clause",
+              "url": "https://www.sqlite.org/lang_with.html",
+              "claim": "A common table expression acts like a temporary view that exists only for the duration of one statement."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-with-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-with-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-with-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.subquery.in",
+        "sql.group.by"
+      ]
+    },
+    {
+      "id": "sql.subquery.exists",
+      "track": "sql",
+      "moduleIds": [
+        "Q08"
+      ],
+      "title": "Check that a related row exists",
+      "formalTerm": "EXISTS / NOT EXISTS",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "exists subquery",
+          "users with at least one ticket",
+          "not exists instead of not in",
+          "correlated subquery"
+        ],
+        "fr": [
+          "sous-requête exists",
+          "au moins une ligne liée"
+        ],
+        "syntax": [
+          "WHERE EXISTS (SELECT 1 FROM b WHERE b.a_id = a.id)"
+        ],
+        "aliases": [
+          "EXISTS",
+          "NOT EXISTS",
+          "correlated"
+        ]
+      },
+      "disambiguation": "TRUE when at least one partner row exists",
+      "answers": [
+        {
+          "profile": "sql-lab",
+          "answer": "SELECT u.username FROM users u WHERE NOT EXISTS (SELECT 1 FROM devices d WHERE d.owner_id = u.id);",
+          "effect": "Returns the users who own no device.",
+          "why": {
+            "idea": "EXISTS runs once per outer row (correlated) and never duplicates rows. NOT EXISTS has no NULL trap, unlike NOT IN.",
+            "mistake": "NOT IN (SELECT col …) when col can be NULL: zero rows."
+          },
+          "tryScene": {
+            "engine": "sql",
+            "scenarioId": "sql-q08-not-in-null-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "SQLite · SQL expressions",
+              "url": "https://www.sqlite.org/lang_expr.html",
+              "claim": "Operators, LIKE, BETWEEN, IN, IS, CASE and subquery expressions, with their precedence."
+            },
+            {
+              "title": "PostgreSQL · Subquery expressions",
+              "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+              "claim": "IN, NOT IN and EXISTS take a subquery; NOT IN yields null when no row is equal and at least one row is null."
+            }
+          ]
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-not-in-null-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-not-in-null-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-not-in-null-c",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-exists-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-exists-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "sql",
+          "scenarioId": "sql-q08-exists-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "sql.join.unmatched",
+        "sql.subquery.in",
+        "sql.null.three-valued"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+/* Infrastructure kata flow: slim strip, flat dots, pop-in cards. Riso tokens: flat colours, 2px rules, sharp corners, hard shadows. */
+.kata { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-3); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.title { margin: 0; font-size: 1.25rem; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; max-width: 100%; }
+.picker :global(select) { max-width: 100%; }
+.freeLink { color: var(--ink-2); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.challenge { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.strip { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px; border: 2px solid var(--ink); background: var(--surface); box-shadow: var(--shadow-ink); }
+.stripRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.task { margin: 0; flex: 1 1 16rem; min-width: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.dot { width: 12px; height: 12px; border: 2px solid var(--line-strong); background: transparent; }
+.dot[data-state='current'] { border-color: var(--accent); background: var(--accent); }
+.dot[data-state='done'] { border-color: var(--success); background: var(--success); }
+.dot[data-state='assisted'] { border-color: var(--amber); background: var(--amber); }
+.dot[data-state='skipped'] { border-color: var(--ink-3); border-style: dashed; }
+.hintKey, .whyKey { border: 2px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font-family: var(--font-mono); font-weight: 900; padding: 1px 10px; cursor: pointer; }
+.hintKey { min-width: 2.4em; }
+.hintKey:disabled { opacity: 0.45; cursor: default; }
+.whyKey[aria-expanded='true'] { border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent); }
+.hints { margin: 0; padding-left: 1.4em; color: var(--ink-2); }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.choice { border: 2px solid var(--line-strong); background: var(--surface-2); color: var(--ink); padding: 4px 12px; cursor: pointer; font: inherit; font-weight: 700; text-align: left; }
+.choice:hover { border-color: var(--ink); }
+.choice[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 3px 3px 0 var(--accent); }
+.flash { margin: 0; padding: 6px 12px; border: 2px solid var(--success); background: var(--success-soft); color: var(--ink); font-weight: 700; align-self: flex-start; max-width: 100%; }
+.flash[data-miss='true'] { border-color: var(--amber); background: var(--amber-soft); }
+.note { margin: 0; color: var(--ink-2); }
+.card { border: 2px solid var(--ink); background: var(--surface-2); padding: 8px 12px; box-shadow: var(--shadow-ink); max-width: 46rem; }
+.card p { margin: 0 0 4px; }
+.muted { color: var(--ink-3); font-size: 0.9rem; }
+.hero { min-width: 0; }
+.lab { display: flex; flex-direction: column; border: 2px solid var(--line-strong); background: var(--surface); min-width: 0; }
+.labBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 4px 10px; border-bottom: 2px solid var(--line-strong); background: var(--surface-2); }
+.labView { font-weight: 800; }
+.labDate { color: var(--ink-2); font-size: 0.9rem; }
+.labBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: var(--space-2); padding: var(--space-2); min-width: 0; }
+.labView2 { min-width: 0; overflow: auto; }
+.labInspector { min-width: 0; border-left: 2px solid var(--line); padding-left: var(--space-2); }
+.done { border: 2px solid var(--ink); padding: var(--space-4); background: var(--surface); box-shadow: var(--shadow-ink); display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+.doneLine { margin: 0; font-size: 1.6rem; font-weight: 900; }
+.doneActions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+@media (max-width: 900px) {
+  .labBody { grid-template-columns: minmax(0, 1fr); }
+  .labInspector { border-left: none; border-top: 2px solid var(--line); padding: var(--space-2) 0 0; }
+}

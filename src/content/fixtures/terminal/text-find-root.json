@@ -1,0 +1,32 @@
+{
+  "id": "text-find-root",
+  "title": "A config file somewhere on the system, and folders only root may read",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "Where did the installer put app.conf?\n"
+  },
+  "absolute": {
+    "posix": {
+      "/etc/hostname": "lab\n",
+      "/opt/app/app.conf": "port = 8080\nlog = /var/log/app.log\n",
+      "/opt/app/bin/": null,
+      "/root/.profile": "# root's profile\n",
+      "/var/lib/private/": null
+    }
+  },
+  "meta": {
+    "/root": {
+      "owner": "root",
+      "group": "root",
+      "mode": "700"
+    },
+    "/var/lib/private": {
+      "owner": "root",
+      "group": "root",
+      "mode": "700"
+    }
+  }
+}

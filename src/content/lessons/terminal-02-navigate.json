@@ -1,0 +1,175 @@
+{
+  "id": "terminal-02-navigate",
+  "track": "terminal",
+  "moduleId": "02",
+  "skillIds": [
+    "terminal.nav.parent",
+    "terminal.nav.enter",
+    "terminal.nav.relative-path",
+    "terminal.nav.where-am-i"
+  ],
+  "title": "Find your way between folders",
+  "profiles": [
+    "linux-bash",
+    "macos-zsh",
+    "windows-pwsh",
+    "windows-cmd"
+  ],
+  "steps": [
+    {
+      "kind": "problem",
+      "text": "You are in Documents. You want to open Photos. The two folders sit side by side inside user. How do you leave Documents without typing the whole path again? Look at the tree: Documents and Photos share the same parent."
+    },
+    {
+      "kind": "decode",
+      "answerRef": "terminal.nav.parent",
+      "text": "Read the command token by token. cd means change directory. The space separates the command from its argument. The two dots are a path component that names the parent directory, whatever the current folder is called. A relative path like this one is short and works from anywhere; the long absolute path is shown on demand next to it."
+    },
+    {
+      "kind": "predict",
+      "question": "After this command, where will you be?",
+      "choices": [
+        {
+          "id": "user",
+          "label": "user",
+          "correct": true,
+          "feedback": "Yes. The parent of Documents is user. The prompt will show the new location and nothing else is printed."
+        },
+        {
+          "id": "photos",
+          "label": "Photos",
+          "correct": false,
+          "feedback": "Not yet. .. only goes up one level, to the folder that contains Documents. Photos is a second move, or ../Photos in one go."
+        },
+        {
+          "id": "documents",
+          "label": "Documents",
+          "correct": false,
+          "feedback": "No. The command moves you: .. means the parent of the current folder, so you leave Documents."
+        }
+      ]
+    },
+    {
+      "kind": "act",
+      "scenarioId": "term-02-parent-a",
+      "instruction": "Type the command, then press Enter. The prompt is already there: type only the command."
+    },
+    {
+      "kind": "explain",
+      "title": "Why did nothing print?",
+      "text": "A successful directory change prints nothing: silence is success. The marker moved from Documents to user, the prompt shows the new path, and every folder stays where it was. If the path had been wrong, the shell would have printed where it looked (for example 'cd: Nope: No such file or directory') and left you exactly where you were. The failed line stays in the transcript and in the history so you can recall it and fix it.",
+      "sources": [
+        {
+          "title": "GNU Bash manual, Bourne Shell Builtins",
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+          "claim": "cd changes the current working directory; with no argument it uses $HOME.",
+          "profiles": [
+            "linux-bash"
+          ]
+        },
+        {
+          "title": "zsh manual, Shell Builtin Commands",
+          "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+          "claim": "cd and pwd are zsh builtins.",
+          "profiles": [
+            "macos-zsh"
+          ]
+        },
+        {
+          "title": "Microsoft Learn, cd (Windows Commands)",
+          "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+          "claim": "cd without parameters displays the current directory; cd.. is accepted.",
+          "profiles": [
+            "windows-cmd"
+          ]
+        },
+        {
+          "title": "Microsoft Learn, Set-Location",
+          "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+          "claim": "Set-Location is the canonical cmdlet; cd, chdir and sl are aliases.",
+          "profiles": [
+            "windows-pwsh"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "explain",
+      "title": "Why does the shell take care of it?",
+      "text": "Dennis Ritchie recounts that after early Unix introduced separate processes for commands, chdir run as a command changed the child process's directory; the child then exited and the interactive shell stayed where it was. Executing the change inside the shell solved this. This account is about early Unix; it does not explain the spelling of cd, nor the history of PowerShell.",
+      "sources": [
+        {
+          "title": "Dennis M. Ritchie, The Evolution of the Unix Time-sharing System (chdir)",
+          "url": "https://pdos.csail.mit.edu/6.828/2010/readings/ritchie79evolution.html",
+          "claim": "In early Unix, after commands became separate processes, chdir in the child process left the shell's directory unchanged; the shell had to perform the change itself. Early Unix only."
+        }
+      ]
+    },
+    {
+      "kind": "independent",
+      "scenarioIds": [
+        "term-02-enter-a",
+        "term-02-relative-a",
+        "term-02-where-a"
+      ],
+      "instruction": "Now without the model. First enter Photos from user. Then, starting in Photos, reach Documents: two moves through the parent or one relative path both count. Finally print where you are and pick the path. Hints are available in three levels; the worked answer marks the attempt as assisted."
+    },
+    {
+      "kind": "compare",
+      "profiles": [
+        "linux-bash",
+        "macos-zsh",
+        "windows-pwsh",
+        "windows-cmd"
+      ],
+      "text": "Same intent, four shells. bash: cd .. from /home/user/Documents to /home/user. zsh: cd .. from /Users/user/Documents; the default prompt then shows ~. PowerShell 7: the canonical form is Set-Location ..; cd is an alias that calls it, so Get-Help Set-Location is where the documentation lives. cmd.exe: cd .. from C:\\Users\\user\\Documents; cmd.exe also tolerates cd.. without a space, which the other three reject as an unknown command. Spot the difference on a bare cd: bash, zsh and PowerShell 7 go home; cmd.exe prints the current directory and stays. Switching profiles restarts the exercise in that shell; completed steps are kept."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dennis M. Ritchie, The Evolution of the Unix Time-sharing System (chdir)",
+      "url": "https://pdos.csail.mit.edu/6.828/2010/readings/ritchie79evolution.html",
+      "claim": "In early Unix, after commands became separate processes, chdir in the child process left the shell's directory unchanged; the shell had to perform the change itself. Early Unix only."
+    },
+    {
+      "title": "GNU Bash manual, Bourne Shell Builtins",
+      "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+      "claim": "cd changes the current working directory; with no argument it uses $HOME.",
+      "profiles": [
+        "linux-bash"
+      ]
+    },
+    {
+      "title": "zsh manual, Shell Builtin Commands",
+      "url": "https://zsh.sourceforge.io/Doc/Release/Shell-Builtin-Commands.html",
+      "claim": "cd and pwd are zsh builtins.",
+      "profiles": [
+        "macos-zsh"
+      ]
+    },
+    {
+      "title": "Microsoft Learn, cd (Windows Commands)",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/cd",
+      "claim": "cd without parameters displays the current directory; cd.. is accepted.",
+      "profiles": [
+        "windows-cmd"
+      ]
+    },
+    {
+      "title": "Microsoft Learn, Set-Location",
+      "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location",
+      "claim": "Set-Location is the canonical cmdlet; cd, chdir and sl are aliases.",
+      "profiles": [
+        "windows-pwsh"
+      ]
+    },
+    {
+      "title": "Microsoft Learn, Using aliases (PowerShell)",
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/using-aliases",
+      "claim": "cd is an alias of Set-Location on PowerShell hosts.",
+      "profiles": [
+        "windows-pwsh"
+      ]
+    }
+  ]
+}

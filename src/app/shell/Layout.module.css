@@ -1,0 +1,23 @@
+.app { min-height: 100%; display: flex; flex-direction: column; }
+.main { flex: 1; padding: var(--space-4); max-width: 1480px; width: 100%; margin: 0 auto; }
+.pane[hidden] { display: none; }
+.contextBar {
+  display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
+  margin-bottom: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line);
+}
+.contextTitle { margin: 0; font-size: 1.1rem; }
+.contextSpacer { flex: 1; }
+.footer { padding: var(--space-3) var(--space-4); color: var(--ink-3); font-size: 0.85rem; border-top: 1px solid var(--line); display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+.footer a { color: var(--ink-3); }
+.footerBtn { background: none; border: 0; color: var(--ink-3); text-decoration: underline; padding: 0; margin-left: auto; }
+.overlay {
+  position: fixed; inset: 0; z-index: 30; background: rgba(3, 5, 12, 0.6);
+  
+  display: flex; justify-content: flex-end;
+}
+.drawer {
+  width: min(600px, 100%); height: 100%; overflow: auto; background: var(--bg-2);
+  border-left: 1px solid var(--line-strong); padding: var(--space-4); box-shadow: var(--shadow-2);
+}
+.drawerHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.drawerHeader h2 { margin: 0; font-size: 1.25rem; }

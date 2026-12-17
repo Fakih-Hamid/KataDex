@@ -1,0 +1,289 @@
+{
+  "id": "system-services-mac",
+  "title": "macOS launchd jobs: a running daemon that is not enabled, a failed backup, a user agent; unified log entries",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "Meeting notes\n"
+  },
+  "world": {
+    "identity": {
+      "sudoAllowed": true
+    },
+    "services": {
+      "units": [
+        {
+          "name": "com.example.agent",
+          "description": "Example agent daemon",
+          "active": "active",
+          "sub": "running",
+          "enabled": "disabled",
+          "mainPid": 902,
+          "exec": "/usr/local/bin/example-agent --serve",
+          "since": "2025-06-12 08:30:20",
+          "memoryMb": 5.2,
+          "unitFile": "/Library/LaunchDaemons/com.example.agent.plist"
+        },
+        {
+          "name": "com.example.backup",
+          "description": "Nightly backup daemon",
+          "active": "failed",
+          "sub": "failed",
+          "enabled": "enabled",
+          "mainPid": null,
+          "exec": "/usr/local/bin/lab-backup",
+          "since": "2025-06-15 02:00:03",
+          "unitFile": "/Library/LaunchDaemons/com.example.backup.plist"
+        },
+        {
+          "name": "com.example.sync",
+          "description": "Example sync agent",
+          "active": "active",
+          "sub": "running",
+          "enabled": "enabled",
+          "mainPid": 2210,
+          "exec": "/usr/local/bin/sync-agent --watch /Users/user/Documents",
+          "since": "2025-06-15 08:45:00",
+          "unitFile": "/Users/user/Library/LaunchAgents/com.example.sync.plist"
+        }
+      ],
+      "journal": [
+        {
+          "time": "2025-06-12 08:30:20",
+          "host": "lab",
+          "unit": "com.example.agent",
+          "ident": "example-agent",
+          "pid": 902,
+          "priority": 6,
+          "message": "listening on 127.0.0.1:9100"
+        },
+        {
+          "time": "2025-06-15 02:00:01",
+          "host": "lab",
+          "unit": "com.example.backup",
+          "ident": "lab-backup",
+          "pid": 3101,
+          "priority": 6,
+          "message": "backup started"
+        },
+        {
+          "time": "2025-06-15 02:00:03",
+          "host": "lab",
+          "unit": "com.example.backup",
+          "ident": "lab-backup",
+          "pid": 3101,
+          "priority": 3,
+          "message": "destination volume /Volumes/Backup is not mounted"
+        },
+        {
+          "time": "2025-06-15 08:20:14",
+          "host": "lab",
+          "unit": "sshd",
+          "ident": "sshd",
+          "pid": 3290,
+          "priority": 3,
+          "message": "Invalid user admin from 203.0.113.7 port 50122"
+        },
+        {
+          "time": "2025-06-15 08:20:15",
+          "host": "lab",
+          "unit": "sshd",
+          "ident": "sshd",
+          "pid": 3290,
+          "priority": 6,
+          "message": "Connection closed by invalid user admin 203.0.113.7 port 50122 [preauth]"
+        },
+        {
+          "time": "2025-06-15 08:59:58",
+          "host": "lab",
+          "unit": "sshd",
+          "ident": "sshd",
+          "pid": 3320,
+          "priority": 6,
+          "message": "Accepted publickey for user from 192.0.2.50 port 51022 ssh2"
+        }
+      ]
+    },
+    "procs": {
+      "processes": [
+        {
+          "pid": 1,
+          "ppid": 0,
+          "user": "root",
+          "name": "launchd",
+          "command": "/sbin/launchd",
+          "cpu": 0.0,
+          "mem": 0.1,
+          "rssKb": 8192,
+          "state": "S",
+          "start": "08:30",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 812,
+          "ppid": 1,
+          "user": "root",
+          "name": "nginx",
+          "command": "nginx: master process /opt/homebrew/opt/nginx/bin/nginx -g daemon off;",
+          "cpu": 0.0,
+          "mem": 0.1,
+          "rssKb": 8192,
+          "state": "S",
+          "start": "08:30",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 813,
+          "ppid": 812,
+          "user": "_www",
+          "name": "nginx",
+          "command": "nginx: worker process",
+          "cpu": 0.1,
+          "mem": 0.2,
+          "rssKb": 16384,
+          "state": "S",
+          "start": "08:30",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 1500,
+          "ppid": 1,
+          "user": "user",
+          "name": "zsh",
+          "command": "-zsh",
+          "cpu": 0.0,
+          "mem": 0.1,
+          "rssKb": 8192,
+          "state": "S",
+          "start": "09:00",
+          "tty": "pts/0",
+          "handlesTerm": true
+        },
+        {
+          "pid": 2210,
+          "ppid": 1,
+          "user": "user",
+          "name": "sync-agent",
+          "command": "/usr/local/bin/sync-agent --watch /Users/user/Documents",
+          "cpu": 0.3,
+          "mem": 0.4,
+          "rssKb": 32768,
+          "state": "S",
+          "start": "08:45",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 2301,
+          "ppid": 1,
+          "user": "user",
+          "name": "report-gen",
+          "command": "/usr/local/bin/report-gen --all",
+          "cpu": 97.5,
+          "mem": 2.1,
+          "rssKb": 172032,
+          "state": "R",
+          "start": "08:52",
+          "tty": "?",
+          "handlesTerm": false
+        },
+        {
+          "pid": 3100,
+          "ppid": 1,
+          "user": "root",
+          "name": "stuck-job",
+          "command": "/usr/local/bin/stuck-job --retry",
+          "cpu": 12.0,
+          "mem": 0.3,
+          "rssKb": 24576,
+          "state": "S",
+          "start": "08:40",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 3301,
+          "ppid": 1500,
+          "user": "user",
+          "name": "python3",
+          "command": "python3 train.py --epochs 50",
+          "cpu": 45.2,
+          "mem": 12.5,
+          "rssKb": 1024000,
+          "state": "R",
+          "start": "08:55",
+          "tty": "pts/0",
+          "handlesTerm": true
+        },
+        {
+          "pid": 3302,
+          "ppid": 1,
+          "user": "user",
+          "name": "python3",
+          "command": "python3 -m http.server 8000",
+          "cpu": 0.1,
+          "mem": 0.6,
+          "rssKb": 49152,
+          "state": "S",
+          "start": "08:56",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 3410,
+          "ppid": 1,
+          "user": "user",
+          "name": "indexer",
+          "command": "/usr/local/bin/indexer --db index.db",
+          "cpu": 3.1,
+          "mem": 1.2,
+          "rssKb": 98304,
+          "state": "S",
+          "start": "08:58",
+          "tty": "?",
+          "handlesTerm": true,
+          "lockFile": "~/indexer.lock"
+        },
+        {
+          "pid": 3520,
+          "ppid": 1,
+          "user": "user",
+          "name": "java",
+          "command": "java -Xmx2g -jar inventory.jar",
+          "cpu": 5.4,
+          "mem": 28.4,
+          "rssKb": 2326528,
+          "state": "S",
+          "start": "08:31",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 902,
+          "ppid": 1,
+          "user": "root",
+          "name": "example-agent",
+          "command": "/usr/local/bin/example-agent --serve",
+          "cpu": 0.2,
+          "mem": 0.3,
+          "rssKb": 24576,
+          "state": "S",
+          "start": "08:30",
+          "tty": "?",
+          "handlesTerm": true,
+          "unit": "com.example.agent"
+        }
+      ],
+      "jobs": [],
+      "nextPid": 4242,
+      "foreground": null,
+      "shellPid": 1500,
+      "lastBackgroundPid": null
+    }
+  }
+}

@@ -1,0 +1,25 @@
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); box-shadow: var(--shadow-1); border-top: 3px solid var(--accent); }
+.compact { padding: var(--space-2) var(--space-3); }
+.head { display: flex; justify-content: space-between; gap: var(--space-2); align-items: flex-start; flex-wrap: wrap; }
+.titles { display: flex; flex-direction: column; gap: 2px; }
+.title { margin: 0; font-size: 1.05rem; }
+.formal { color: var(--ink-3); font-size: 0.85rem; }
+.disamb { color: var(--amber); font-size: 0.85rem; }
+.meta { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.profile { font-size: 0.8rem; padding: 1px 8px; border-radius: var(--radius-sm); background: var(--paper-3); color: var(--ink-2); white-space: nowrap; }
+.answer { margin: 0; font-size: 1.45rem; padding: 10px 14px; background: var(--terminal-bg); border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.code { font-family: var(--font-mono); color: var(--accent); user-select: all; font-weight: 600; }
+.spoken { color: var(--ink-3); font-size: 0.9rem; }
+.effect { margin: 0; color: var(--ink-2); }
+.unsupported { margin: 0; color: var(--ink-2); }
+.tokens { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); font-size: 0.9rem; }
+.tokenRow { display: contents; }
+.tokenRow dt { color: var(--slate); }
+.tokenRow dd { margin: 0; color: var(--ink-2); }
+.actions { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.link { font-size: 0.9rem; margin-left: auto; }
+.sources { font-size: 0.85rem; }
+.otherToggle { background: none; border: 0; color: var(--slate); font-weight: 600; padding: 0; }
+.others { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.otherBtn { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 8px; text-align: left; display: flex; gap: var(--space-2); align-items: center; width: 100%; }
+.otherBtn:hover { background: var(--paper-3); }

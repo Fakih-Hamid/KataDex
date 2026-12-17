@@ -1,0 +1,889 @@
+{
+  "id": "tools-git-history",
+  "title": "Repository app with twelve commits",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "app/.git/": null,
+    "app/.gitignore": "node_modules/\n",
+    "app/README.md": "# App\n\nA small web app for the lab.\n",
+    "app/package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+    "app/src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+    "app/src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+    "app/changes/01.txt": "Add login page\n",
+    "app/changes/02.txt": "Add stylesheet\n",
+    "app/style.css": "body { margin: 0; }\n",
+    "app/changes/03.txt": "Add footer\n",
+    "app/changes/04.txt": "Fix typo in README\n",
+    "app/changes/05.txt": "Add contact page\n",
+    "app/changes/06.txt": "Add favicon\n",
+    "app/changes/07.txt": "Move scripts to src\n",
+    "app/changes/08.txt": "Add 404 page\n",
+    "app/changes/09.txt": "Update dependencies\n",
+    "app/changes/10.txt": "Add tests\n",
+    "app/changes/11.txt": "Fix login redirect\n"
+  },
+  "world": {
+    "git": {
+      "repos": [
+        {
+          "root": "~/app",
+          "branch": "main",
+          "detachedAt": null,
+          "branches": {
+            "main": "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8"
+          },
+          "commits": {
+            "5e472f67f8710445805752ed69c685693a8eb892": {
+              "hash": "5e472f67f8710445805752ed69c685693a8eb892",
+              "parents": [],
+              "message": "Initial commit",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-01 10:00:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n"
+              }
+            },
+            "5ff413b0feec21c7238df0253091c8e021d41bfe": {
+              "hash": "5ff413b0feec21c7238df0253091c8e021d41bfe",
+              "parents": [
+                "5e472f67f8710445805752ed69c685693a8eb892"
+              ],
+              "message": "Add login page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-02 10:10:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n"
+              }
+            },
+            "aaa59b14888cda70058cb98e64b52242bf3f46c9": {
+              "hash": "aaa59b14888cda70058cb98e64b52242bf3f46c9",
+              "parents": [
+                "5ff413b0feec21c7238df0253091c8e021d41bfe"
+              ],
+              "message": "Add stylesheet",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-03 10:11:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n"
+              }
+            },
+            "8f73923eaa716ea92ae2523dbb2a909ab77eaea0": {
+              "hash": "8f73923eaa716ea92ae2523dbb2a909ab77eaea0",
+              "parents": [
+                "aaa59b14888cda70058cb98e64b52242bf3f46c9"
+              ],
+              "message": "Add footer",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-04 10:12:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n"
+              }
+            },
+            "c1d33eb4b9498d8586a38dd796581a303a4d10ea": {
+              "hash": "c1d33eb4b9498d8586a38dd796581a303a4d10ea",
+              "parents": [
+                "8f73923eaa716ea92ae2523dbb2a909ab77eaea0"
+              ],
+              "message": "Fix typo in README",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-05 10:13:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n"
+              }
+            },
+            "803d3df6032046b9bfcc11de2127c40b24315bd9": {
+              "hash": "803d3df6032046b9bfcc11de2127c40b24315bd9",
+              "parents": [
+                "c1d33eb4b9498d8586a38dd796581a303a4d10ea"
+              ],
+              "message": "Add contact page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-06 10:14:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n"
+              }
+            },
+            "c5589f00e768ddf1a9adda56a33327293c4cf839": {
+              "hash": "c5589f00e768ddf1a9adda56a33327293c4cf839",
+              "parents": [
+                "803d3df6032046b9bfcc11de2127c40b24315bd9"
+              ],
+              "message": "Add favicon",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-07 10:15:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n"
+              }
+            },
+            "9e64b92bace21deab96a6425300172efaec50f44": {
+              "hash": "9e64b92bace21deab96a6425300172efaec50f44",
+              "parents": [
+                "c5589f00e768ddf1a9adda56a33327293c4cf839"
+              ],
+              "message": "Move scripts to src",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-08 10:16:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n"
+              }
+            },
+            "7abb9e7524ef643a5860dbb726e56616e756e29f": {
+              "hash": "7abb9e7524ef643a5860dbb726e56616e756e29f",
+              "parents": [
+                "9e64b92bace21deab96a6425300172efaec50f44"
+              ],
+              "message": "Add 404 page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-09 10:17:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n"
+              }
+            },
+            "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40": {
+              "hash": "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40",
+              "parents": [
+                "7abb9e7524ef643a5860dbb726e56616e756e29f"
+              ],
+              "message": "Update dependencies",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-10 10:18:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n",
+                "changes/09.txt": "Update dependencies\n"
+              }
+            },
+            "dfeb288d23a072db4660b992c06977caad57d1ea": {
+              "hash": "dfeb288d23a072db4660b992c06977caad57d1ea",
+              "parents": [
+                "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40"
+              ],
+              "message": "Add tests",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-11 10:19:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n",
+                "changes/09.txt": "Update dependencies\n",
+                "changes/10.txt": "Add tests\n"
+              }
+            },
+            "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8": {
+              "hash": "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8",
+              "parents": [
+                "dfeb288d23a072db4660b992c06977caad57d1ea"
+              ],
+              "message": "Fix login redirect",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-12 10:20:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n",
+                "changes/09.txt": "Update dependencies\n",
+                "changes/10.txt": "Add tests\n",
+                "changes/11.txt": "Fix login redirect\n"
+              }
+            }
+          },
+          "index": {
+            ".gitignore": "node_modules/\n",
+            "README.md": "# App\n\nA small web app for the lab.\n",
+            "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+            "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+            "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+            "changes/01.txt": "Add login page\n",
+            "changes/02.txt": "Add stylesheet\n",
+            "style.css": "body { margin: 0; }\n",
+            "changes/03.txt": "Add footer\n",
+            "changes/04.txt": "Fix typo in README\n",
+            "changes/05.txt": "Add contact page\n",
+            "changes/06.txt": "Add favicon\n",
+            "changes/07.txt": "Move scripts to src\n",
+            "changes/08.txt": "Add 404 page\n",
+            "changes/09.txt": "Update dependencies\n",
+            "changes/10.txt": "Add tests\n",
+            "changes/11.txt": "Fix login redirect\n"
+          },
+          "remotes": [
+            {
+              "name": "origin",
+              "url": "https://lab.example/team/app.git",
+              "branches": {
+                "main": "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8"
+              },
+              "commits": {
+                "5e472f67f8710445805752ed69c685693a8eb892": {
+                  "hash": "5e472f67f8710445805752ed69c685693a8eb892",
+                  "parents": [],
+                  "message": "Initial commit",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-01 10:00:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n"
+                  }
+                },
+                "5ff413b0feec21c7238df0253091c8e021d41bfe": {
+                  "hash": "5ff413b0feec21c7238df0253091c8e021d41bfe",
+                  "parents": [
+                    "5e472f67f8710445805752ed69c685693a8eb892"
+                  ],
+                  "message": "Add login page",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-02 10:10:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n"
+                  }
+                },
+                "aaa59b14888cda70058cb98e64b52242bf3f46c9": {
+                  "hash": "aaa59b14888cda70058cb98e64b52242bf3f46c9",
+                  "parents": [
+                    "5ff413b0feec21c7238df0253091c8e021d41bfe"
+                  ],
+                  "message": "Add stylesheet",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-03 10:11:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n"
+                  }
+                },
+                "8f73923eaa716ea92ae2523dbb2a909ab77eaea0": {
+                  "hash": "8f73923eaa716ea92ae2523dbb2a909ab77eaea0",
+                  "parents": [
+                    "aaa59b14888cda70058cb98e64b52242bf3f46c9"
+                  ],
+                  "message": "Add footer",
+                  "author": "user <user@lab.example>",
+                  "date": "2025-06-04 10:12:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n"
+                  }
+                },
+                "c1d33eb4b9498d8586a38dd796581a303a4d10ea": {
+                  "hash": "c1d33eb4b9498d8586a38dd796581a303a4d10ea",
+                  "parents": [
+                    "8f73923eaa716ea92ae2523dbb2a909ab77eaea0"
+                  ],
+                  "message": "Fix typo in README",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-05 10:13:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n"
+                  }
+                },
+                "803d3df6032046b9bfcc11de2127c40b24315bd9": {
+                  "hash": "803d3df6032046b9bfcc11de2127c40b24315bd9",
+                  "parents": [
+                    "c1d33eb4b9498d8586a38dd796581a303a4d10ea"
+                  ],
+                  "message": "Add contact page",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-06 10:14:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n"
+                  }
+                },
+                "c5589f00e768ddf1a9adda56a33327293c4cf839": {
+                  "hash": "c5589f00e768ddf1a9adda56a33327293c4cf839",
+                  "parents": [
+                    "803d3df6032046b9bfcc11de2127c40b24315bd9"
+                  ],
+                  "message": "Add favicon",
+                  "author": "user <user@lab.example>",
+                  "date": "2025-06-07 10:15:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n",
+                    "changes/06.txt": "Add favicon\n"
+                  }
+                },
+                "9e64b92bace21deab96a6425300172efaec50f44": {
+                  "hash": "9e64b92bace21deab96a6425300172efaec50f44",
+                  "parents": [
+                    "c5589f00e768ddf1a9adda56a33327293c4cf839"
+                  ],
+                  "message": "Move scripts to src",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-08 10:16:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n",
+                    "changes/06.txt": "Add favicon\n",
+                    "changes/07.txt": "Move scripts to src\n"
+                  }
+                },
+                "7abb9e7524ef643a5860dbb726e56616e756e29f": {
+                  "hash": "7abb9e7524ef643a5860dbb726e56616e756e29f",
+                  "parents": [
+                    "9e64b92bace21deab96a6425300172efaec50f44"
+                  ],
+                  "message": "Add 404 page",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-09 10:17:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n",
+                    "changes/06.txt": "Add favicon\n",
+                    "changes/07.txt": "Move scripts to src\n",
+                    "changes/08.txt": "Add 404 page\n"
+                  }
+                },
+                "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40": {
+                  "hash": "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40",
+                  "parents": [
+                    "7abb9e7524ef643a5860dbb726e56616e756e29f"
+                  ],
+                  "message": "Update dependencies",
+                  "author": "user <user@lab.example>",
+                  "date": "2025-06-10 10:18:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n",
+                    "changes/06.txt": "Add favicon\n",
+                    "changes/07.txt": "Move scripts to src\n",
+                    "changes/08.txt": "Add 404 page\n",
+                    "changes/09.txt": "Update dependencies\n"
+                  }
+                },
+                "dfeb288d23a072db4660b992c06977caad57d1ea": {
+                  "hash": "dfeb288d23a072db4660b992c06977caad57d1ea",
+                  "parents": [
+                    "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40"
+                  ],
+                  "message": "Add tests",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-11 10:19:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n",
+                    "changes/06.txt": "Add favicon\n",
+                    "changes/07.txt": "Move scripts to src\n",
+                    "changes/08.txt": "Add 404 page\n",
+                    "changes/09.txt": "Update dependencies\n",
+                    "changes/10.txt": "Add tests\n"
+                  }
+                },
+                "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8": {
+                  "hash": "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8",
+                  "parents": [
+                    "dfeb288d23a072db4660b992c06977caad57d1ea"
+                  ],
+                  "message": "Fix login redirect",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-12 10:20:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "changes/01.txt": "Add login page\n",
+                    "changes/02.txt": "Add stylesheet\n",
+                    "style.css": "body { margin: 0; }\n",
+                    "changes/03.txt": "Add footer\n",
+                    "changes/04.txt": "Fix typo in README\n",
+                    "changes/05.txt": "Add contact page\n",
+                    "changes/06.txt": "Add favicon\n",
+                    "changes/07.txt": "Move scripts to src\n",
+                    "changes/08.txt": "Add 404 page\n",
+                    "changes/09.txt": "Update dependencies\n",
+                    "changes/10.txt": "Add tests\n",
+                    "changes/11.txt": "Fix login redirect\n"
+                  }
+                }
+              }
+            }
+          ],
+          "upstream": {
+            "main": "origin/main"
+          },
+          "stash": [],
+          "userName": "user",
+          "userEmail": "user@lab.example"
+        }
+      ],
+      "servers": [
+        {
+          "name": "origin",
+          "url": "https://lab.example/team/app.git",
+          "branches": {
+            "main": "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8"
+          },
+          "commits": {
+            "5e472f67f8710445805752ed69c685693a8eb892": {
+              "hash": "5e472f67f8710445805752ed69c685693a8eb892",
+              "parents": [],
+              "message": "Initial commit",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-01 10:00:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n"
+              }
+            },
+            "5ff413b0feec21c7238df0253091c8e021d41bfe": {
+              "hash": "5ff413b0feec21c7238df0253091c8e021d41bfe",
+              "parents": [
+                "5e472f67f8710445805752ed69c685693a8eb892"
+              ],
+              "message": "Add login page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-02 10:10:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n"
+              }
+            },
+            "aaa59b14888cda70058cb98e64b52242bf3f46c9": {
+              "hash": "aaa59b14888cda70058cb98e64b52242bf3f46c9",
+              "parents": [
+                "5ff413b0feec21c7238df0253091c8e021d41bfe"
+              ],
+              "message": "Add stylesheet",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-03 10:11:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n"
+              }
+            },
+            "8f73923eaa716ea92ae2523dbb2a909ab77eaea0": {
+              "hash": "8f73923eaa716ea92ae2523dbb2a909ab77eaea0",
+              "parents": [
+                "aaa59b14888cda70058cb98e64b52242bf3f46c9"
+              ],
+              "message": "Add footer",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-04 10:12:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n"
+              }
+            },
+            "c1d33eb4b9498d8586a38dd796581a303a4d10ea": {
+              "hash": "c1d33eb4b9498d8586a38dd796581a303a4d10ea",
+              "parents": [
+                "8f73923eaa716ea92ae2523dbb2a909ab77eaea0"
+              ],
+              "message": "Fix typo in README",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-05 10:13:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n"
+              }
+            },
+            "803d3df6032046b9bfcc11de2127c40b24315bd9": {
+              "hash": "803d3df6032046b9bfcc11de2127c40b24315bd9",
+              "parents": [
+                "c1d33eb4b9498d8586a38dd796581a303a4d10ea"
+              ],
+              "message": "Add contact page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-06 10:14:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n"
+              }
+            },
+            "c5589f00e768ddf1a9adda56a33327293c4cf839": {
+              "hash": "c5589f00e768ddf1a9adda56a33327293c4cf839",
+              "parents": [
+                "803d3df6032046b9bfcc11de2127c40b24315bd9"
+              ],
+              "message": "Add favicon",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-07 10:15:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n"
+              }
+            },
+            "9e64b92bace21deab96a6425300172efaec50f44": {
+              "hash": "9e64b92bace21deab96a6425300172efaec50f44",
+              "parents": [
+                "c5589f00e768ddf1a9adda56a33327293c4cf839"
+              ],
+              "message": "Move scripts to src",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-08 10:16:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n"
+              }
+            },
+            "7abb9e7524ef643a5860dbb726e56616e756e29f": {
+              "hash": "7abb9e7524ef643a5860dbb726e56616e756e29f",
+              "parents": [
+                "9e64b92bace21deab96a6425300172efaec50f44"
+              ],
+              "message": "Add 404 page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-09 10:17:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n"
+              }
+            },
+            "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40": {
+              "hash": "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40",
+              "parents": [
+                "7abb9e7524ef643a5860dbb726e56616e756e29f"
+              ],
+              "message": "Update dependencies",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-10 10:18:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n",
+                "changes/09.txt": "Update dependencies\n"
+              }
+            },
+            "dfeb288d23a072db4660b992c06977caad57d1ea": {
+              "hash": "dfeb288d23a072db4660b992c06977caad57d1ea",
+              "parents": [
+                "c87bcfc4bd0bdc035d62f53dc42729be8c00ce40"
+              ],
+              "message": "Add tests",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-11 10:19:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n",
+                "changes/09.txt": "Update dependencies\n",
+                "changes/10.txt": "Add tests\n"
+              }
+            },
+            "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8": {
+              "hash": "68da98b15bc0e43e0d5dbdc869eb1111a6945fa8",
+              "parents": [
+                "dfeb288d23a072db4660b992c06977caad57d1ea"
+              ],
+              "message": "Fix login redirect",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-12 10:20:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "changes/01.txt": "Add login page\n",
+                "changes/02.txt": "Add stylesheet\n",
+                "style.css": "body { margin: 0; }\n",
+                "changes/03.txt": "Add footer\n",
+                "changes/04.txt": "Fix typo in README\n",
+                "changes/05.txt": "Add contact page\n",
+                "changes/06.txt": "Add favicon\n",
+                "changes/07.txt": "Move scripts to src\n",
+                "changes/08.txt": "Add 404 page\n",
+                "changes/09.txt": "Update dependencies\n",
+                "changes/10.txt": "Add tests\n",
+                "changes/11.txt": "Fix login redirect\n"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

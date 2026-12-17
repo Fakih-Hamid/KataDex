@@ -1,0 +1,16 @@
+{
+  "id": "tools-backup-mirror",
+  "title": "A site folder and an older backup copy with a stale page",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "site/index.html": "<!doctype html>\n<title>Lab site</title>\n<h1>Lab site v2</h1>\n",
+    "site/news.html": "<h1>News</h1>\n",
+    "site/css/site.css": "body { font-family: sans-serif; margin: 2rem; }\n",
+    "backup/site/index.html": "<h1>Lab site</h1>\n",
+    "backup/site/old.html": "<h1>Old page</h1>\n",
+    "backup/site/css/site.css": "body { font-family: sans-serif; margin: 2rem; }\n"
+  }
+}

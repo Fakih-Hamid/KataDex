@@ -1,0 +1,183 @@
+{
+  "id": "tools-git",
+  "title": "Repository app with staged, unstaged and untracked changes",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "app/.git/": null,
+    "app/.gitignore": "node_modules/\n",
+    "app/README.md": "# App\n\nA small web app for the lab.\n",
+    "app/package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+    "app/src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  console.log('debug: start', user);\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/dashboard';\n}\n",
+    "app/src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/dashboard';\n",
+    "app/src/login.html": "<form id=\"login\"></form>\n",
+    "app/.env": "API_TOKEN=example-not-a-real-token\n",
+    "app/notes.md": "- ask about the dashboard route\n"
+  },
+  "world": {
+    "git": {
+      "repos": [
+        {
+          "root": "~/app",
+          "branch": "main",
+          "detachedAt": null,
+          "branches": {
+            "main": "3c5a26f83191456489a1d4b753472896e67460fa",
+            "old-feature": "5e472f67f8710445805752ed69c685693a8eb892",
+            "old-idea": "819c7082370293f474454f8a92856e9f28e63c75"
+          },
+          "commits": {
+            "5e472f67f8710445805752ed69c685693a8eb892": {
+              "hash": "5e472f67f8710445805752ed69c685693a8eb892",
+              "parents": [],
+              "message": "Initial commit",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-01 10:00:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n"
+              }
+            },
+            "3c5a26f83191456489a1d4b753472896e67460fa": {
+              "hash": "3c5a26f83191456489a1d4b753472896e67460fa",
+              "parents": [
+                "5e472f67f8710445805752ed69c685693a8eb892"
+              ],
+              "message": "Add login page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-10 14:30:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "src/login.html": "<form id=\"login\"></form>\n"
+              }
+            },
+            "819c7082370293f474454f8a92856e9f28e63c75": {
+              "hash": "819c7082370293f474454f8a92856e9f28e63c75",
+              "parents": [
+                "5e472f67f8710445805752ed69c685693a8eb892"
+              ],
+              "message": "Try a dark theme",
+              "author": "user <user@lab.example>",
+              "date": "2025-06-05 16:00:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "theme.css": "body { background: #111; }\n"
+              }
+            }
+          },
+          "index": {
+            ".gitignore": "node_modules/\n",
+            "README.md": "# App\n\nA small web app for the lab.\n",
+            "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+            "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+            "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/dashboard';\n",
+            "src/login.html": "<form id=\"login\"></form>\n"
+          },
+          "remotes": [
+            {
+              "name": "origin",
+              "url": "https://lab.example/team/app.git",
+              "branches": {
+                "main": "3c5a26f83191456489a1d4b753472896e67460fa"
+              },
+              "commits": {
+                "5e472f67f8710445805752ed69c685693a8eb892": {
+                  "hash": "5e472f67f8710445805752ed69c685693a8eb892",
+                  "parents": [],
+                  "message": "Initial commit",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-01 10:00:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n"
+                  }
+                },
+                "3c5a26f83191456489a1d4b753472896e67460fa": {
+                  "hash": "3c5a26f83191456489a1d4b753472896e67460fa",
+                  "parents": [
+                    "5e472f67f8710445805752ed69c685693a8eb892"
+                  ],
+                  "message": "Add login page",
+                  "author": "Lab Team <team@lab.example>",
+                  "date": "2025-06-10 14:30:00",
+                  "tree": {
+                    ".gitignore": "node_modules/\n",
+                    "README.md": "# App\n\nA small web app for the lab.\n",
+                    "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                    "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                    "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                    "src/login.html": "<form id=\"login\"></form>\n"
+                  }
+                }
+              }
+            }
+          ],
+          "upstream": {
+            "main": "origin/main"
+          },
+          "stash": [],
+          "userName": "user",
+          "userEmail": "user@lab.example"
+        }
+      ],
+      "servers": [
+        {
+          "name": "origin",
+          "url": "https://lab.example/team/app.git",
+          "branches": {
+            "main": "3c5a26f83191456489a1d4b753472896e67460fa"
+          },
+          "commits": {
+            "5e472f67f8710445805752ed69c685693a8eb892": {
+              "hash": "5e472f67f8710445805752ed69c685693a8eb892",
+              "parents": [],
+              "message": "Initial commit",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-01 10:00:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n"
+              }
+            },
+            "3c5a26f83191456489a1d4b753472896e67460fa": {
+              "hash": "3c5a26f83191456489a1d4b753472896e67460fa",
+              "parents": [
+                "5e472f67f8710445805752ed69c685693a8eb892"
+              ],
+              "message": "Add login page",
+              "author": "Lab Team <team@lab.example>",
+              "date": "2025-06-10 14:30:00",
+              "tree": {
+                ".gitignore": "node_modules/\n",
+                "README.md": "# App\n\nA small web app for the lab.\n",
+                "package.json": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\"\n}\n",
+                "src/app.ts": "import { login } from './login';\n\nexport function start(): void {\n  const user = login();\n  render(user);\n}\n\nfunction render(name: string): void {\n  document.title = `Hello ${name}`;\n}\n\nexport function redirectTarget(): string {\n  return '/home';\n}\n",
+                "src/login.ts": "export function login(): string {\n  return 'guest';\n}\n\nexport const AFTER_LOGIN = '/home';\n",
+                "src/login.html": "<form id=\"login\"></form>\n"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

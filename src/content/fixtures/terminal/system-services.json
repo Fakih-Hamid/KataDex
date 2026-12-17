@@ -1,0 +1,38 @@
+{
+  "id": "system-services",
+  "title": "Services to inspect, restart and enable; a backup that fails until its folder exists",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "Meeting notes\n"
+  },
+  "absolute": {
+    "posix": {
+      "/mnt/": null
+    },
+    "windows": {
+      "C:\\Data\\": null
+    }
+  },
+  "world": {
+    "identity": {
+      "sudoAllowed": true
+    },
+    "system": {
+      "startConditions": [
+        {
+          "unit": "backup",
+          "requiresPath": "/mnt/backup/home",
+          "message": "rsync: [receiver] mkdir \"/mnt/backup/home\" failed: No such file or directory (2)"
+        },
+        {
+          "unit": "BackupAgent",
+          "requiresPath": "C:\\Backup",
+          "message": "Backup failed: the destination folder C:\\Backup does not exist."
+        }
+      ]
+    }
+  }
+}

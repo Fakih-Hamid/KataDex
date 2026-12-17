@@ -1,0 +1,301 @@
+{
+  "id": "network-keys",
+  "title": "A key pair ready to install on lab.example",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    ".ssh/id_ed25519": "KATADEX SIMULATED PRIVATE KEY (not a real key: the simulator never makes real keys)\ntype: ed25519\ncomment: user@lab\npublic: AAAAC3NzaC1lZDI1NTE5AAAAIKataDexExampleKeyFixture00000000000000000\n",
+    ".ssh/id_ed25519.pub": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKataDexExampleKeyFixture00000000000000000 user@lab\n",
+    ".ssh/known_hosts": "lab.example ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKataDexExampleHostAAAAexampleHOSTKEYfinger\n[backup.lab.example]:2222 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKataDexExampleHostAAAAexampleHOSTKEYfinger\n"
+  },
+  "meta": {
+    "~/.ssh": {
+      "mode": "700"
+    },
+    "~/.ssh/id_ed25519": {
+      "mode": "600"
+    }
+  },
+  "world": {
+    "net": {
+      "hosts": [
+        {
+          "name": "gateway",
+          "address": "192.0.2.1",
+          "reachable": true,
+          "latencies": [
+            0.412,
+            0.398,
+            0.405,
+            0.421
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.41
+            }
+          ],
+          "openPorts": [
+            53,
+            80
+          ]
+        },
+        {
+          "name": "lab.example",
+          "address": "203.0.113.10",
+          "reachable": true,
+          "latencies": [
+            12.1,
+            11.8,
+            12.4,
+            12.0
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.42
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "203.0.113.10",
+              "name": "lab.example",
+              "ms": 12.1
+            }
+          ],
+          "openPorts": [
+            22,
+            80,
+            443
+          ]
+        },
+        {
+          "name": "mail.lab.example",
+          "address": "203.0.113.25",
+          "reachable": true,
+          "latencies": [
+            14.3,
+            14.1,
+            14.6,
+            14.2
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.3
+            },
+            {
+              "address": "203.0.113.25",
+              "name": "mail.lab.example",
+              "ms": 14.3
+            }
+          ],
+          "openPorts": [
+            25,
+            587
+          ]
+        },
+        {
+          "name": "git.lab.example",
+          "address": "203.0.113.30",
+          "reachable": true,
+          "latencies": [
+            13.0,
+            12.7,
+            13.2,
+            12.9
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "203.0.113.30",
+              "name": "git.lab.example",
+              "ms": 13.0
+            }
+          ],
+          "openPorts": [
+            22,
+            443
+          ]
+        },
+        {
+          "name": "offline.lab.example",
+          "address": "198.51.100.99",
+          "reachable": false,
+          "latencies": [],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.1
+            },
+            {
+              "address": "*",
+              "ms": null
+            }
+          ],
+          "openPorts": []
+        },
+        {
+          "name": "backup.lab.example",
+          "address": "203.0.113.41",
+          "reachable": true,
+          "latencies": [
+            12.8,
+            12.6,
+            13.0,
+            12.7
+          ],
+          "hops": [
+            {
+              "address": "192.0.2.1",
+              "name": "gateway",
+              "ms": 0.4
+            },
+            {
+              "address": "198.51.100.1",
+              "ms": 6.2
+            },
+            {
+              "address": "203.0.113.41",
+              "name": "backup.lab.example",
+              "ms": 12.8
+            }
+          ],
+          "openPorts": [
+            2222
+          ]
+        }
+      ],
+      "dns": [
+        {
+          "name": "lab.example",
+          "type": "A",
+          "value": "203.0.113.10",
+          "ttl": 300
+        },
+        {
+          "name": "lab.example",
+          "type": "AAAA",
+          "value": "2001:db8::10",
+          "ttl": 300
+        },
+        {
+          "name": "lab.example",
+          "type": "MX",
+          "value": "mail.lab.example",
+          "ttl": 3600,
+          "priority": 10
+        },
+        {
+          "name": "lab.example",
+          "type": "TXT",
+          "value": "v=spf1 mx -all",
+          "ttl": 3600
+        },
+        {
+          "name": "lab.example",
+          "type": "NS",
+          "value": "ns1.lab.example",
+          "ttl": 86400
+        },
+        {
+          "name": "www.lab.example",
+          "type": "CNAME",
+          "value": "lab.example",
+          "ttl": 300
+        },
+        {
+          "name": "mail.lab.example",
+          "type": "A",
+          "value": "203.0.113.25",
+          "ttl": 3600
+        },
+        {
+          "name": "git.lab.example",
+          "type": "A",
+          "value": "203.0.113.30",
+          "ttl": 300
+        },
+        {
+          "name": "ns1.lab.example",
+          "type": "A",
+          "value": "198.51.100.53",
+          "ttl": 86400
+        },
+        {
+          "name": "offline.lab.example",
+          "type": "A",
+          "value": "198.51.100.99",
+          "ttl": 300
+        },
+        {
+          "name": "203.0.113.10",
+          "type": "PTR",
+          "value": "lab.example",
+          "ttl": 300
+        },
+        {
+          "name": "203.0.113.25",
+          "type": "PTR",
+          "value": "mail.lab.example",
+          "ttl": 3600
+        },
+        {
+          "name": "backup.lab.example",
+          "type": "A",
+          "value": "203.0.113.41",
+          "ttl": 300
+        }
+      ]
+    },
+    "remote": {
+      "hosts": [
+        {
+          "name": "lab.example",
+          "address": "203.0.113.10",
+          "shortName": "lab",
+          "user": "user",
+          "entries": {
+            "notes.txt": "Remote notes on lab.example\n",
+            "www/index.html": "<!doctype html>\n<title>Lab</title>\n<h1>Welcome to the lab</h1>\n",
+            ".ssh/authorized_keys": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKataDexExampleKeyDeploy000000000000000000 deploy@ci\n"
+          },
+          "hostKeyType": "ED25519",
+          "hostKeyFingerprint": "SHA256:AAAAexampleHOSTKEYfingerprintLAB0000000000"
+        },
+        {
+          "name": "backup.lab.example",
+          "address": "203.0.113.41",
+          "shortName": "backup",
+          "user": "user",
+          "entries": {
+            "notes.txt": "Backup server\n",
+            ".ssh/authorized_keys": ""
+          },
+          "hostKeyType": "ED25519",
+          "hostKeyFingerprint": "SHA256:AAAAexampleHOSTKEYfingerprintBACKUP000000"
+        }
+      ]
+    }
+  }
+}

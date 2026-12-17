@@ -1,0 +1,90 @@
+{
+  "id": "system-procs-win",
+  "title": "A Windows session with nginx, two Python windows and Notepad running",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "Remember to close the Python windows before leaving.\n"
+  },
+  "world": {
+    "procs": {
+      "nextPid": 4400,
+      "extra": [
+        {
+          "pid": 3100,
+          "ppid": 1480,
+          "user": "user",
+          "name": "nginx",
+          "command": "C:\\nginx\\nginx.exe",
+          "cpu": 0.0,
+          "mem": 0.1,
+          "rssKb": 8192,
+          "state": "S",
+          "start": "08:40",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 3104,
+          "ppid": 3100,
+          "user": "user",
+          "name": "nginx",
+          "command": "C:\\nginx\\nginx.exe",
+          "cpu": 0.1,
+          "mem": 0.2,
+          "rssKb": 16384,
+          "state": "S",
+          "start": "08:40",
+          "tty": "?",
+          "handlesTerm": true
+        },
+        {
+          "pid": 4242,
+          "ppid": 1480,
+          "user": "user",
+          "name": "notepad",
+          "command": "C:\\Windows\\System32\\notepad.exe C:\\Users\\user\\notes.txt",
+          "cpu": 0.0,
+          "mem": 0.2,
+          "rssKb": 16384,
+          "state": "S",
+          "start": "08:55",
+          "tty": "console",
+          "handlesTerm": true
+        },
+        {
+          "pid": 4300,
+          "ppid": 1480,
+          "user": "user",
+          "name": "python",
+          "command": "C:\\Python312\\python.exe -m idlelib",
+          "cpu": 0.2,
+          "mem": 0.5,
+          "rssKb": 40960,
+          "state": "S",
+          "start": "08:57",
+          "tty": "console",
+          "handlesTerm": true,
+          "window": true
+        },
+        {
+          "pid": 4310,
+          "ppid": 1480,
+          "user": "user",
+          "name": "python",
+          "command": "C:\\Python312\\python.exe -m http.server 8000",
+          "cpu": 0.1,
+          "mem": 0.3,
+          "rssKb": 24576,
+          "state": "S",
+          "start": "08:58",
+          "tty": "console",
+          "handlesTerm": true,
+          "window": true
+        }
+      ]
+    }
+  }
+}

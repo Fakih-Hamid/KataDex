@@ -1,0 +1,37 @@
+{
+  "id": "tools-backup",
+  "title": "A site folder to back up locally and to lab.example",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "site/index.html": "<!doctype html>\n<title>Lab site</title>\n<h1>Lab site v2</h1>\n",
+    "site/news.html": "<h1>News</h1>\n",
+    "site/css/site.css": "body { font-family: sans-serif; margin: 2rem; }\n",
+    "backup/": null
+  },
+  "world": {
+    "remote": {
+      "hosts": [
+        {
+          "name": "lab.example",
+          "address": "203.0.113.10",
+          "shortName": "lab",
+          "user": "user",
+          "entries": {
+            "notes.txt": "Remote notes on lab.example\n",
+            "/srv/site/index.html": "<h1>Lab site</h1>\n",
+            "/srv/site/old.html": "<h1>Old page</h1>\n",
+            ".ssh/authorized_keys": ""
+          },
+          "hostKeyType": "ED25519",
+          "hostKeyFingerprint": "SHA256:AAAAexampleHOSTKEYfingerprintLAB0000000000"
+        }
+      ],
+      "vfsByHost": {},
+      "stack": [],
+      "current": "local"
+    }
+  }
+}

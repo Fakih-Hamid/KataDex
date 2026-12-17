@@ -1,0 +1,50 @@
+{
+  "id": "shell-varlog",
+  "title": "System logs under /var/log of several ages, to find the old ones",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "Clean up old logs this week.\n"
+  },
+  "absolute": {
+    "posix": {
+      "/var/log/": null,
+      "/var/log/syslog": "Jun 15 08:10:00 lab systemd[1]: Started Daily apt download activities.\n",
+      "/var/log/auth.log": "Jun 15 08:13:33 lab sshd[2210]: Accepted publickey for user from 192.0.2.10 port 51122\n",
+      "/var/log/dpkg.log": "2025-06-14 07:00:01 status installed jq:amd64 1.7.1-3\n",
+      "/var/log/installer.log": "2025-03-02 10:00:00 Installation finished.\n",
+      "/var/log/apt/history.log": "Start-Date: 2025-04-01  06:25:11\nCommandline: apt upgrade -y\n",
+      "/var/log/nginx/access.log": "203.0.113.25 - - [15/Jun/2025:08:01:00 +0000] \"GET / HTTP/1.1\" 200 64\n",
+      "/var/log/nginx/access.log.1": "203.0.113.25 - - [10/Apr/2025:08:01:00 +0000] \"GET / HTTP/1.1\" 200 64\n",
+      "/var/log/nginx/error.log": "2025/05/02 10:00:00 [warn] 813#813: upstream response time 2.304s\n"
+    }
+  },
+  "meta": {
+    "/var/log/syslog": {
+      "mtime": "2025-06-15 08:10"
+    },
+    "/var/log/auth.log": {
+      "mtime": "2025-06-15 08:13"
+    },
+    "/var/log/dpkg.log": {
+      "mtime": "2025-06-14 07:00"
+    },
+    "/var/log/installer.log": {
+      "mtime": "2025-03-02 10:00"
+    },
+    "/var/log/apt/history.log": {
+      "mtime": "2025-04-01 06:25"
+    },
+    "/var/log/nginx/access.log": {
+      "mtime": "2025-06-15 08:01"
+    },
+    "/var/log/nginx/access.log.1": {
+      "mtime": "2025-04-10 08:01"
+    },
+    "/var/log/nginx/error.log": {
+      "mtime": "2025-05-02 10:00"
+    }
+  }
+}

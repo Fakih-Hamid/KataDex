@@ -1,0 +1,28 @@
+{
+  "id": "tools-archive",
+  "title": "Folders to pack (site, docs, report) and archives to unpack",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "site/index.html": "<!doctype html>\n<title>Lab site</title>\n<h1>Lab site</h1>\n",
+    "site/css/site.css": "body { font-family: sans-serif; margin: 2rem; }\n",
+    "site/node_modules/lib/index.js": "module.exports = function lib() { return 42; };\n",
+    "docs/guide.md": "# Guide\n\nHow to publish the site.\n",
+    "report/summary.txt": "Quarter summary: revenue up 4 percent, costs flat.\n",
+    "report/data/q1.csv": "month,revenue\njan,100\nfeb,104\nmar,108\n",
+    "report-old.zip": "KATADEX-ARCHIVE v1 zip\n{\"entries\":[{\"path\":\"report\",\"kind\":\"dir\"},{\"path\":\"report/summary.txt\",\"kind\":\"file\",\"content\":\"Draft summary from last quarter.\\n\"},{\"path\":\"report/data\",\"kind\":\"dir\"},{\"path\":\"report/data/q4.csv\",\"kind\":\"file\",\"content\":\"month,revenue\\noct,90\\nnov,95\\ndec,99\\n\"}]}\n",
+    "site-old.tar.gz": "KATADEX-ARCHIVE v1 tar.gz\n{\"entries\":[{\"path\":\"site\",\"kind\":\"dir\"},{\"path\":\"site/index.html\",\"kind\":\"file\",\"content\":\"<h1>Old lab site</h1>\\n\"},{\"path\":\"site/about.html\",\"kind\":\"file\",\"content\":\"<h1>About</h1>\\n\"}]}\n",
+    "Downloads/app.tar.gz": "KATADEX-ARCHIVE v1 tar.gz\n{\"entries\":[{\"path\":\"index.html\",\"kind\":\"file\",\"content\":\"<h1>App</h1>\\n\"},{\"path\":\"app.js\",\"kind\":\"file\",\"content\":\"console.log('app');\\n\"},{\"path\":\"README.md\",\"kind\":\"file\",\"content\":\"# App\\n\\nUnpack me into my own folder.\\n\"},{\"path\":\"config.json\",\"kind\":\"file\",\"content\":\"{ \\\"port\\\": 8080 }\\n\"}]}\n",
+    "Downloads/README.md": "# Downloads\n\nKeep this file.\n"
+  },
+  "absolute": {
+    "posix": {
+      "/tmp/": null
+    },
+    "windows": {
+      "C:\\Temp\\": null
+    }
+  }
+}

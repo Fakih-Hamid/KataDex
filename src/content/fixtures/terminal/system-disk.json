@@ -1,0 +1,34 @@
+{
+  "id": "system-disk",
+  "title": "A nearly full disk: big files in visible and hidden folders, and a log still held open by a process",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "media/video.mp4": "video data (binary, size declared by the fixture)\n",
+    ".cache/pip/wheels.bin": "cached wheels (binary, size declared by the fixture)\n",
+    "Downloads/installer.iso": "disk image (binary, size declared by the fixture)\n",
+    "logs/app.log": "app started\nrequest served\n",
+    "logs/old/app-2025-05.log": "older log lines\n",
+    "projects/site/index.html": "<h1>Site</h1>\n",
+    "notes.txt": "Meeting notes\n"
+  },
+  "world": {
+    "system": {
+      "bigFiles": {
+        "~/.cache/pip/wheels.bin": 9437184,
+        "~/media/video.mp4": 6291456,
+        "~/Downloads/installer.iso": 5242880,
+        "~/logs/app.log": 3145728,
+        "~/logs/old/app-2025-05.log": 524288
+      },
+      "heldOpen": [
+        {
+          "path": "~/logs/app.log",
+          "pid": 2210
+        }
+      ]
+    }
+  }
+}

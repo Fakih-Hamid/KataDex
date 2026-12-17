@@ -1,0 +1,2048 @@
+{
+  "track": "terminal",
+  "skills": [
+    {
+      "id": "terminal.files.make-dir",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Create a folder (and its parents)",
+      "formalTerm": "Make directories",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "create a folder",
+          "make a new directory",
+          "create nested folders",
+          "make a folder and its parents",
+          "new folder in the terminal"
+        ],
+        "fr": [
+          "créer un dossier",
+          "créer des dossiers imbriqués",
+          "nouveau répertoire"
+        ],
+        "syntax": [
+          "mkdir",
+          "mkdir -p",
+          "md",
+          "New-Item -ItemType Directory"
+        ],
+        "aliases": [
+          "md",
+          "ni"
+        ]
+      },
+      "disambiguation": "a folder, not an empty file",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "mkdir -p project/src/utils",
+          "effect": "Creates project, project/src and project/src/utils as needed; existing ones are left alone, so it is safe to rerun.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-make-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, mkdir invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html",
+              "claim": "mkdir creates directories; -p/--parents makes any missing parent directories and ignores existing parent directories."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mkdir",
+              "meaning": "make directory"
+            },
+            {
+              "token": "-p",
+              "meaning": "parents: create missing parents, no error if they exist"
+            },
+            {
+              "token": "project/src/utils",
+              "meaning": "relative path of the deepest folder"
+            }
+          ],
+          "why": {
+            "idea": "-p makes the command idempotent, which is what scripts want.",
+            "mistake": "Running mkdir project/src/utils without -p: it fails with \"No such file or directory\" when project does not exist."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "mkdir -p project/src/utils",
+          "effect": "Creates the missing folders along the path; existing ones are not an error.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-make-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, mkdir",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mkdir.html",
+              "claim": "mkdir -p creates any missing intermediate pathname components."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mkdir",
+              "meaning": "make directory"
+            },
+            {
+              "token": "-p",
+              "meaning": "create any missing intermediate components"
+            },
+            {
+              "token": "project/src/utils",
+              "meaning": "the path to create"
+            }
+          ],
+          "why": {
+            "idea": "Same POSIX option on macOS and Linux.",
+            "mistake": "Forgetting quotes around a name with spaces: mkdir My Folder creates two folders."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "New-Item -ItemType Directory -Path project\\src\\utils -Force",
+          "effect": "Creates the folder and any missing parents; with -Force an existing folder is returned instead of an error.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-make-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, New-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/new-item",
+              "claim": "New-Item creates files and folders in the file system; -ItemType accepts File, Directory, SymbolicLink, Junction and HardLink; -Force on an existing folder returns it without overwriting; creating a SymbolicLink requires elevation unless Developer Mode is enabled; -Force lets New-Item create a file even when the directories in the path do not exist, and recreating an existing file with -Force overwrites it (Length becomes 0)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "New-Item",
+              "meaning": "create an item"
+            },
+            {
+              "token": "-ItemType Directory",
+              "meaning": "a folder, not a file"
+            },
+            {
+              "token": "-Path",
+              "meaning": "where to create it"
+            },
+            {
+              "token": "-Force",
+              "meaning": "create missing parents, accept an existing folder"
+            }
+          ],
+          "why": {
+            "idea": "mkdir in PowerShell is a short function for the same cmdlet.",
+            "mistake": "Forgetting -ItemType Directory: New-Item creates an empty file named utils."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "mkdir project\\src\\utils",
+          "effect": "Creates the folder and its intermediate folders in one go (command extensions are on by default).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-make-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, mkdir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/mkdir",
+              "claim": "mkdir (same as md) creates a directory; command extensions, enabled by default, allow a single mkdir to create intermediate directories in a path such as \\Taxes\\Property\\Current."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mkdir",
+              "meaning": "make directory (md is the same)"
+            },
+            {
+              "token": "project\\src\\utils",
+              "meaning": "path with backslashes"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe creates the whole chain without an extra switch.",
+            "mistake": "Adding -p out of habit: cmd.exe creates a folder named -p."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-make-dir-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-make-dir-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-make-dir-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.new-file",
+        "terminal.files.remove-empty-dir"
+      ]
+    },
+    {
+      "id": "terminal.files.new-file",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Create an empty file",
+      "formalTerm": "Create a file / update its timestamp",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "create an empty file",
+          "make a new file",
+          "create a blank text file",
+          "touch a file",
+          "new file in the terminal"
+        ],
+        "fr": [
+          "créer un fichier vide",
+          "nouveau fichier",
+          "créer un fichier texte"
+        ],
+        "syntax": [
+          "touch",
+          "New-Item -ItemType File",
+          "type nul >"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "an empty file, not a folder",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "touch notes.txt",
+          "effect": "Creates notes.txt empty if it does not exist; if it exists, only its modification time changes and the content is kept.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-new-file-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, touch invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html",
+              "claim": "touch changes file timestamps; any file argument that does not exist is created empty, unless -c (or -h) is given."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "touch",
+              "meaning": "update timestamps, create if missing"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "the file"
+            }
+          ],
+          "why": {
+            "idea": "touch never truncates, which makes it safe on existing files.",
+            "mistake": "Using > notes.txt to create a file: on an existing file it erases the content."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "touch notes.txt",
+          "effect": "Creates the file empty if missing, otherwise updates its modification time.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-new-file-c"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, touch invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html",
+              "claim": "touch changes file timestamps; any file argument that does not exist is created empty, unless -c (or -h) is given."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "touch",
+              "meaning": "update timestamps, create if missing"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "the file"
+            }
+          ],
+          "why": {
+            "idea": "Same behaviour as on Linux.",
+            "mistake": "Expecting touch to open an editor: it only creates or stamps the file."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "New-Item -ItemType File -Path notes.txt",
+          "effect": "Creates an empty notes.txt; it fails if the file exists.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-new-file-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, New-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/new-item",
+              "claim": "New-Item creates files and folders in the file system; -ItemType accepts File, Directory, SymbolicLink, Junction and HardLink; -Force on an existing folder returns it without overwriting; creating a SymbolicLink requires elevation unless Developer Mode is enabled; -Force lets New-Item create a file even when the directories in the path do not exist, and recreating an existing file with -Force overwrites it (Length becomes 0)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "New-Item",
+              "meaning": "create an item"
+            },
+            {
+              "token": "-ItemType File",
+              "meaning": "a file"
+            },
+            {
+              "token": "-Path notes.txt",
+              "meaning": "its name"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell has no touch; New-Item creates, and errors rather than touching an existing file.",
+            "mistake": "Adding -Force to silence the error: on an existing file it overwrites it with an empty one."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "type nul > notes.txt",
+          "effect": "Writes the empty output of the NUL device into notes.txt, creating an empty file.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-new-file-d"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Using command redirection operators (cmd.exe)",
+              "url": "https://learn.microsoft.com/previous-versions/windows/it-pro/windows-xp/bb490982(v=technet.10)",
+              "claim": "> writes command output to a file, overwriting an existing file's contents; >> appends without deleting what is already there; < reads input from a file; | sends one command's output to another's input; 2>&1 sends error output (handle 2) to the same place as standard output (handle 1)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "type nul",
+              "meaning": "display the empty NUL device"
+            },
+            {
+              "token": ">",
+              "meaning": "redirect output to a file (replacing it)"
+            },
+            {
+              "token": "notes.txt",
+              "meaning": "the file to create"
+            }
+          ],
+          "why": {
+            "idea": "cmd.exe has no touch; redirecting empty output creates a file.",
+            "mistake": "Running it on an existing file: > replaces the content, the file becomes empty."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-new-file-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-new-file-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-new-file-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.make-dir",
+        "terminal.streams.redirect"
+      ]
+    },
+    {
+      "id": "terminal.files.copy",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Copy a file",
+      "formalTerm": "Copy files",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "copy a file",
+          "duplicate a file",
+          "make a copy of a file",
+          "back up a file before editing",
+          "copy file to another folder"
+        ],
+        "fr": [
+          "copier un fichier",
+          "dupliquer un fichier",
+          "faire une copie"
+        ],
+        "syntax": [
+          "cp",
+          "cp -i",
+          "Copy-Item",
+          "copy"
+        ],
+        "aliases": [
+          "cpi",
+          "copy",
+          "cp"
+        ]
+      },
+      "disambiguation": "copy a file on disk, not copy text to the clipboard",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cp -i report.txt backup/",
+          "effect": "Copies report.txt into the backup folder and asks before overwriting a file of the same name.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, cp invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html",
+              "claim": "If two file names are given, cp copies the first file to the second; -i prompts whether to overwrite an existing destination file; -n does not overwrite an existing file; -r/-R copies directories recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cp",
+              "meaning": "copy"
+            },
+            {
+              "token": "-i",
+              "meaning": "interactive: ask before overwriting"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "backup/",
+              "meaning": "destination folder (trailing / makes the intent clear)"
+            }
+          ],
+          "why": {
+            "idea": "Source first, destination last, the same order as mv and ln.",
+            "mistake": "Leaving out -i: cp silently replaces an existing destination file."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cp -i report.txt backup/",
+          "effect": "Copies the file into backup/ and prompts before replacing an existing copy.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, cp",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html",
+              "claim": "cp copies source_file to the destination; -i writes a prompt before copying to an existing destination file; -R copies file hierarchies; -p duplicates modification and access times."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cp",
+              "meaning": "copy"
+            },
+            {
+              "token": "-i",
+              "meaning": "prompt before overwriting"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "backup/",
+              "meaning": "destination folder"
+            }
+          ],
+          "why": {
+            "idea": "Same POSIX syntax as Linux.",
+            "mistake": "Assuming the destination folder exists: without it, cp creates a file named backup."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Copy-Item report.txt -Destination backup\\",
+          "effect": "Copies report.txt into the backup folder; an existing file of the same name is replaced without a prompt.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Copy-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/copy-item",
+              "claim": "Copy-Item copies an item from one location to another and does not delete the source; -Recurse does a recursive copy; copying a folder tree into a destination overwrites files with the same name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Copy-Item",
+              "meaning": "copy an item (aliases cp, copy)"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "-Destination",
+              "meaning": "target folder or new name"
+            },
+            {
+              "token": "-Confirm",
+              "meaning": "ask before acting"
+            }
+          ],
+          "why": {
+            "idea": "The source is left in place; -Destination can also give a new name.",
+            "mistake": "Expecting a prompt like cp -i: Copy-Item overwrites; add -Confirm or check with Test-Path first."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "copy report.txt backup\\",
+          "effect": "Copies the file into backup; at an interactive prompt it asks before overwriting (not inside a batch file).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, copy",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/copy",
+              "claim": "copy copies one or more files from one location to another; /y suppresses and /-y forces the overwrite prompt; by default you are prompted, unless copy is executed in a batch script."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "copy",
+              "meaning": "copy files"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "backup\\",
+              "meaning": "destination folder"
+            },
+            {
+              "token": "/-y",
+              "meaning": "always ask before overwriting"
+            }
+          ],
+          "why": {
+            "idea": "copy is for files; for whole folders use xcopy or robocopy.",
+            "mistake": "Relying on the prompt in a .bat: in batch scripts copy overwrites without asking unless /-y."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-copy-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-copy-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-copy-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.copy-folder",
+        "terminal.files.move",
+        "keyboard.terminal.paste"
+      ]
+    },
+    {
+      "id": "terminal.files.copy-folder",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Copy a whole folder",
+      "formalTerm": "Recursive copy",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "copy a folder",
+          "copy a directory with everything inside",
+          "duplicate a project folder",
+          "recursive copy",
+          "copy folder and subfolders"
+        ],
+        "fr": [
+          "copier un dossier",
+          "copier un répertoire et son contenu",
+          "copie récursive"
+        ],
+        "syntax": [
+          "cp -r",
+          "cp -R",
+          "Copy-Item -Recurse",
+          "xcopy /e /i"
+        ],
+        "aliases": [
+          "cp -a"
+        ]
+      },
+      "disambiguation": "a folder and its contents; for repeated backups see sync",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "cp -r project project-backup",
+          "effect": "Copies project and everything inside it to project-backup; if project-backup already exists, the copy lands inside it as project-backup/project.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, cp invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html",
+              "claim": "If two file names are given, cp copies the first file to the second; -i prompts whether to overwrite an existing destination file; -n does not overwrite an existing file; -r/-R copies directories recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cp",
+              "meaning": "copy"
+            },
+            {
+              "token": "-r",
+              "meaning": "recursive: directories and their contents"
+            },
+            {
+              "token": "project",
+              "meaning": "source folder"
+            },
+            {
+              "token": "project-backup",
+              "meaning": "new name, or existing folder to copy into"
+            }
+          ],
+          "why": {
+            "idea": "Whether the destination exists decides between \"copy as\" and \"copy into\".",
+            "mistake": "Forgetting -r: cp refuses with \"-r not specified; omitting directory\"."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "cp -R project project-backup",
+          "effect": "Copies the folder tree; note BSD cp copies only the contents when the source ends with a slash (project/).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, cp",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cp.html",
+              "claim": "cp copies source_file to the destination; -i writes a prompt before copying to an existing destination file; -R copies file hierarchies; -p duplicates modification and access times."
+            },
+            {
+              "title": "FreeBSD manual, cp(1) (BSD cp, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=cp&sektion=1",
+              "claim": "With -R, if source_file ends in a /, the contents of the directory are copied rather than the directory itself; -i prompts before overwriting; -n does not overwrite."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "cp",
+              "meaning": "copy"
+            },
+            {
+              "token": "-R",
+              "meaning": "copy file hierarchies"
+            },
+            {
+              "token": "project",
+              "meaning": "source, no trailing slash"
+            },
+            {
+              "token": "project-backup",
+              "meaning": "destination"
+            }
+          ],
+          "why": {
+            "idea": "macOS ships BSD cp: a trailing slash on the source means \"its contents\".",
+            "mistake": "Typing cp -R project/ dest on macOS and expecting dest/project: you get the files directly in dest."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Copy-Item project -Destination project-backup -Recurse",
+          "effect": "Copies the folder and all child items; files with the same name in the destination are overwritten.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Copy-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/copy-item",
+              "claim": "Copy-Item copies an item from one location to another and does not delete the source; -Recurse does a recursive copy; copying a folder tree into a destination overwrites files with the same name."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Copy-Item",
+              "meaning": "copy"
+            },
+            {
+              "token": "project",
+              "meaning": "source folder"
+            },
+            {
+              "token": "-Destination",
+              "meaning": "target"
+            },
+            {
+              "token": "-Recurse",
+              "meaning": "include every subfolder and file"
+            }
+          ],
+          "why": {
+            "idea": "Without -Recurse only the empty folder is copied.",
+            "mistake": "Running it twice: the second run copies into project-backup\\project because the destination now exists."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "xcopy project project-backup /e /i",
+          "effect": "Copies the folder tree including empty subfolders and treats project-backup as a folder to create.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-copy-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, xcopy",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/xcopy",
+              "claim": "xcopy copies files and directories, including subdirectories; /s copies non-empty subdirectories, /e copies all subdirectories even empty ones; /i assumes the destination is a directory when it does not exist."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "xcopy",
+              "meaning": "extended copy"
+            },
+            {
+              "token": "/e",
+              "meaning": "all subdirectories, even empty"
+            },
+            {
+              "token": "/i",
+              "meaning": "destination is a directory if missing"
+            }
+          ],
+          "why": {
+            "idea": "copy handles files only; xcopy or robocopy handle trees.",
+            "mistake": "Leaving out /i: xcopy stops to ask whether project-backup is a file or a directory."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-copy-folder-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-copy-folder-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-copy-folder-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.copy",
+        "terminal.backup.sync"
+      ]
+    },
+    {
+      "id": "terminal.files.move",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Move a file or folder",
+      "formalTerm": "Move files",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "move a file",
+          "move a file to another folder",
+          "cut and paste a file",
+          "relocate a folder",
+          "move folder"
+        ],
+        "fr": [
+          "déplacer un fichier",
+          "déplacer un dossier",
+          "couper coller un fichier"
+        ],
+        "syntax": [
+          "mv",
+          "mv -i",
+          "Move-Item",
+          "move"
+        ],
+        "aliases": [
+          "mi",
+          "move",
+          "mv"
+        ]
+      },
+      "disambiguation": "move to another folder; for a new name in place see rename",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "mv -i report.txt archive/",
+          "effect": "Moves report.txt into archive/ and asks before replacing a file of the same name.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-move-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, mv invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html",
+              "claim": "mv moves or renames files or directories; to move a file it ordinarily simply renames it, falling back to copy then remove across file systems; -i prompts before overwriting each existing destination; -n does not overwrite; -f does not prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mv",
+              "meaning": "move (or rename)"
+            },
+            {
+              "token": "-i",
+              "meaning": "ask before overwriting"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "archive/",
+              "meaning": "destination folder"
+            }
+          ],
+          "why": {
+            "idea": "On the same file system mv only renames the entry: instant even for huge files.",
+            "mistake": "Forgetting -i: mv silently overwrites an existing archive/report.txt."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "mv -i report.txt archive/",
+          "effect": "Moves the file into archive/, prompting before overwriting.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-move-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, mv",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html",
+              "claim": "mv moves files; -i prompts before overwriting an existing file; -f does not prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mv",
+              "meaning": "move"
+            },
+            {
+              "token": "-i",
+              "meaning": "prompt if the destination exists"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "archive/",
+              "meaning": "destination"
+            }
+          ],
+          "why": {
+            "idea": "Same POSIX options as Linux.",
+            "mistake": "Mistyping the folder name: mv then renames the file to that name instead of moving it."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Move-Item report.txt -Destination archive\\",
+          "effect": "Moves the file into the archive folder; if a file of that name exists, it stops with an error unless -Force.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-move-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Move-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/move-item",
+              "claim": "Move-Item moves an item, its properties, contents and child items; if the target name already exists it raises an error unless -Force is used; an existing container destination receives the item inside it."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Move-Item",
+              "meaning": "move (aliases mv, move, mi)"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "-Destination",
+              "meaning": "target folder or new path"
+            }
+          ],
+          "why": {
+            "idea": "Move-Item refuses to overwrite by default, the opposite of mv.",
+            "mistake": "Adding -Force to silence the error without checking what gets replaced."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "move report.txt archive\\",
+          "effect": "Moves the file into archive and prompts before overwriting an existing file.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-move-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, move",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/move",
+              "claim": "move moves one or more files from one directory to another and can move or rename a directory; /y stops prompting before overwriting an existing destination file, /-y starts prompting; the default is to prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "move",
+              "meaning": "move files (or rename a directory)"
+            },
+            {
+              "token": "report.txt",
+              "meaning": "source"
+            },
+            {
+              "token": "archive\\",
+              "meaning": "destination folder"
+            },
+            {
+              "token": "/y",
+              "meaning": "overwrite without asking"
+            }
+          ],
+          "why": {
+            "idea": "move also renames a folder when the target is a new name.",
+            "mistake": "Setting COPYCMD=/Y in the environment: every move then overwrites silently."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-move-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-move-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-move-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.rename",
+        "terminal.files.copy"
+      ]
+    },
+    {
+      "id": "terminal.files.rename",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Rename a file",
+      "formalTerm": "Rename (move to a new name)",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "rename a file",
+          "change a file name",
+          "rename a folder",
+          "give a file a new name"
+        ],
+        "fr": [
+          "renommer un fichier",
+          "changer le nom du fichier",
+          "renommer un dossier"
+        ],
+        "syntax": [
+          "mv old new",
+          "Rename-Item",
+          "ren",
+          "rename"
+        ],
+        "aliases": [
+          "rni",
+          "ren"
+        ]
+      },
+      "disambiguation": "new name in the same folder; for another folder see move",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "mv -i draft.txt final.txt",
+          "effect": "Renames draft.txt to final.txt; Unix has no separate rename command, a rename is a move.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-rename-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, mv invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html",
+              "claim": "mv moves or renames files or directories; to move a file it ordinarily simply renames it, falling back to copy then remove across file systems; -i prompts before overwriting each existing destination; -n does not overwrite; -f does not prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mv",
+              "meaning": "move = rename"
+            },
+            {
+              "token": "-i",
+              "meaning": "ask if final.txt exists"
+            },
+            {
+              "token": "draft.txt",
+              "meaning": "old name"
+            },
+            {
+              "token": "final.txt",
+              "meaning": "new name"
+            }
+          ],
+          "why": {
+            "idea": "Renaming and moving are the same operation: changing the path of an entry.",
+            "mistake": "Renaming onto an existing name without -i: the old final.txt is lost."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "mv -i draft.txt final.txt",
+          "effect": "Renames the file, prompting if final.txt already exists.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-rename-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, mv",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html",
+              "claim": "mv moves files; -i prompts before overwriting an existing file; -f does not prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mv",
+              "meaning": "move = rename"
+            },
+            {
+              "token": "-i",
+              "meaning": "prompt before overwriting"
+            },
+            {
+              "token": "draft.txt",
+              "meaning": "old name"
+            },
+            {
+              "token": "final.txt",
+              "meaning": "new name"
+            }
+          ],
+          "why": {
+            "idea": "Same as Linux.",
+            "mistake": "Renaming only the case (Notes → notes) on the default case-insensitive APFS volume can look like nothing happened in some tools."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Rename-Item draft.txt -NewName final.txt",
+          "effect": "Changes the name in place; it cannot move the item or replace an existing final.txt.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-rename-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Rename-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/rename-item",
+              "claim": "Rename-Item changes the name of an item without affecting its content; it cannot move an item or replace an existing item (use Move-Item -Force for that)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Rename-Item",
+              "meaning": "rename (aliases ren, rni)"
+            },
+            {
+              "token": "draft.txt",
+              "meaning": "item to rename"
+            },
+            {
+              "token": "-NewName",
+              "meaning": "new name only, no folder"
+            }
+          ],
+          "why": {
+            "idea": "PowerShell separates rename from move; each refuses the other's job.",
+            "mistake": "Giving a path in -NewName: use Move-Item to rename into another folder."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "ren draft.txt final.txt",
+          "effect": "Renames the file in place; it refuses if final.txt exists (\"Duplicate file name\").",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-rename-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, ren",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/ren",
+              "claim": "ren (same as rename) renames files or directories; you cannot specify a new drive or path, so it cannot move files; if the new name already exists it reports \"Duplicate file name or file not found\"."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ren",
+              "meaning": "rename (same as rename)"
+            },
+            {
+              "token": "draft.txt",
+              "meaning": "old name"
+            },
+            {
+              "token": "final.txt",
+              "meaning": "new name, no path"
+            }
+          ],
+          "why": {
+            "idea": "ren supports wildcards: ren *.txt *.bak.",
+            "mistake": "Giving a folder in the new name: ren cannot move files, use move."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-rename-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-rename-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-rename-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.move"
+      ]
+    },
+    {
+      "id": "terminal.files.delete",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Delete a file",
+      "formalTerm": "Remove files",
+      "fundamental": true,
+      "intents": {
+        "en": [
+          "delete a file",
+          "remove a file",
+          "erase a file",
+          "get rid of a file",
+          "delete files safely"
+        ],
+        "fr": [
+          "supprimer un fichier",
+          "effacer un fichier",
+          "supprimer des fichiers"
+        ],
+        "syntax": [
+          "rm",
+          "rm -i",
+          "Remove-Item",
+          "del",
+          "erase"
+        ],
+        "aliases": [
+          "ri",
+          "del",
+          "erase",
+          "rm"
+        ]
+      },
+      "disambiguation": "files on disk; deleting a folder is separate, and there is no recycle bin",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "rm -i old.log",
+          "effect": "Deletes old.log after asking for confirmation; there is no recycle bin.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, rm invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html",
+              "claim": "rm removes each given file and by default does not remove directories; -i prompts for each file; -I prompts once if more than three files are named or a recursive removal is requested; -r removes directories and their contents recursively; -f never prompts; --preserve-root (the default) refuses to remove / recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rm",
+              "meaning": "remove"
+            },
+            {
+              "token": "-i",
+              "meaning": "ask before each removal"
+            },
+            {
+              "token": "old.log",
+              "meaning": "file to delete"
+            }
+          ],
+          "why": {
+            "idea": "rm unlinks the name immediately; the terminal has no undo.",
+            "mistake": "Using a wildcard without looking first: run ls *.log, then rm the same pattern."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "rm -i old.log",
+          "effect": "Deletes the file after confirmation; files do not go to the Trash.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, rm",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html",
+              "claim": "rm removes directory entries; -R removes file hierarchies; -i prompts for confirmation; -f does not prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rm",
+              "meaning": "remove"
+            },
+            {
+              "token": "-i",
+              "meaning": "request confirmation for each file"
+            },
+            {
+              "token": "old.log",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "Finder's Trash is not involved; rm is final.",
+            "mistake": "Expecting to recover it from the Trash."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Remove-Item old.log -Confirm",
+          "effect": "Asks for confirmation, then deletes the file permanently (not to the Recycle Bin).",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Remove-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item",
+              "claim": "Remove-Item deletes files, folders and other items; -Recurse deletes the items and all child items; -Force removes hidden or read-only items; -WhatIf shows what would happen without running; -Confirm prompts first."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Remove-Item",
+              "meaning": "delete (aliases rm, del, ri)"
+            },
+            {
+              "token": "old.log",
+              "meaning": "path"
+            },
+            {
+              "token": "-Confirm",
+              "meaning": "prompt first"
+            },
+            {
+              "token": "-WhatIf",
+              "meaning": "show what would be deleted without doing it"
+            }
+          ],
+          "why": {
+            "idea": "-WhatIf is the safest rehearsal for any destructive cmdlet.",
+            "mistake": "Using wildcards without -WhatIf first."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "del /p old.log",
+          "effect": "Prompts, then deletes the file; deleted files cannot be retrieved.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, del",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/del",
+              "claim": "del (same as erase) deletes one or more files and a deleted file cannot be retrieved; /p prompts for confirmation; /s deletes matching files in all subdirectories; /q is quiet mode; /f forces deletion of read-only files."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "del",
+              "meaning": "delete files (same as erase)"
+            },
+            {
+              "token": "/p",
+              "meaning": "prompt for confirmation"
+            },
+            {
+              "token": "old.log",
+              "meaning": "file"
+            }
+          ],
+          "why": {
+            "idea": "del works on files; folders need rd.",
+            "mistake": "Running del on a folder: it deletes every file inside it, after one question."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-delete-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-delete-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-delete-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.delete-folder",
+        "terminal.names.glob"
+      ]
+    },
+    {
+      "id": "terminal.files.delete-folder",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Delete a folder and everything in it",
+      "formalTerm": "Recursive removal",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "delete a folder",
+          "remove a directory with its contents",
+          "delete a non empty folder",
+          "rm -rf a folder safely",
+          "wipe a directory"
+        ],
+        "fr": [
+          "supprimer un dossier",
+          "supprimer un répertoire non vide",
+          "effacer un dossier et son contenu"
+        ],
+        "syntax": [
+          "rm -r",
+          "rm -ri",
+          "rm -rf",
+          "Remove-Item -Recurse",
+          "rd /s",
+          "rmdir /s"
+        ],
+        "aliases": [
+          "rd",
+          "rmdir /s"
+        ]
+      },
+      "disambiguation": "a folder and all its contents, irreversible",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "rm -rI build/",
+          "effect": "Removes build/ and everything inside it after one confirmation; -f would remove without any question.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, rm invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html",
+              "claim": "rm removes each given file and by default does not remove directories; -i prompts for each file; -I prompts once if more than three files are named or a recursive removal is requested; -r removes directories and their contents recursively; -f never prompts; --preserve-root (the default) refuses to remove / recursively."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rm",
+              "meaning": "remove"
+            },
+            {
+              "token": "-r",
+              "meaning": "recursive: the folder and its contents"
+            },
+            {
+              "token": "-I",
+              "meaning": "ask once before a recursive removal"
+            },
+            {
+              "token": "build/",
+              "meaning": "folder to delete"
+            }
+          ],
+          "why": {
+            "idea": "Recursive deletion is the most destructive everyday command: confirm, and double-check the path.",
+            "mistake": "rm -rf \"$DIR/\" with an empty $DIR becomes rm -rf / … Quote variables, test them, and prefer -I to -f."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "rm -rI build/",
+          "effect": "Removes the folder tree after one confirmation.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, rm",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/rm.html",
+              "claim": "rm removes directory entries; -R removes file hierarchies; -i prompts for confirmation; -f does not prompt."
+            },
+            {
+              "title": "FreeBSD manual, rm(1) (BSD rm, as shipped on macOS)",
+              "url": "https://man.freebsd.org/cgi/man.cgi?query=rm&sektion=1",
+              "claim": "rm -i requests confirmation before each removal; -I requests confirmation once if more than three files are removed or a directory is removed recursively; -R removes the hierarchy; -f does not prompt."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rm",
+              "meaning": "remove"
+            },
+            {
+              "token": "-r",
+              "meaning": "remove the hierarchy"
+            },
+            {
+              "token": "-I",
+              "meaning": "confirm once for a recursive removal"
+            },
+            {
+              "token": "build/",
+              "meaning": "folder"
+            }
+          ],
+          "why": {
+            "idea": "BSD rm has the same -I safety option.",
+            "mistake": "Copy-pasting rm -rf from a tutorial with a path that does not match your machine."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Remove-Item build -Recurse -WhatIf",
+          "effect": "Lists what would be deleted; run it again without -WhatIf to delete the folder and all child items.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-folder-e"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Remove-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item",
+              "claim": "Remove-Item deletes files, folders and other items; -Recurse deletes the items and all child items; -Force removes hidden or read-only items; -WhatIf shows what would happen without running; -Confirm prompts first."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Remove-Item",
+              "meaning": "delete"
+            },
+            {
+              "token": "build",
+              "meaning": "folder"
+            },
+            {
+              "token": "-Recurse",
+              "meaning": "include all child items"
+            },
+            {
+              "token": "-WhatIf",
+              "meaning": "rehearse without deleting"
+            }
+          ],
+          "why": {
+            "idea": "Rehearse, read, then run for real.",
+            "mistake": "Adding -Force reflexively: it also deletes hidden and read-only files."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "rd /s build",
+          "effect": "Asks \"Are you sure\", then deletes build with all its subfolders and files.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-delete-folder-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, rmdir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/rmdir",
+              "claim": "rmdir (same as rd) deletes a directory; it cannot delete a directory that contains files unless /s deletes the whole tree; /q, valid only with /s, deletes the tree without confirmation."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rd",
+              "meaning": "remove directory (same as rmdir)"
+            },
+            {
+              "token": "/s",
+              "meaning": "the whole tree"
+            },
+            {
+              "token": "/q",
+              "meaning": "quiet: no confirmation (avoid while learning)"
+            }
+          ],
+          "why": {
+            "idea": "Without /s, rd only removes empty folders.",
+            "mistake": "Using rd /s /q in a script with a wrong variable: the tree goes without a question."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-delete-folder-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-delete-folder-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-delete-folder-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.delete",
+        "terminal.files.remove-empty-dir"
+      ]
+    },
+    {
+      "id": "terminal.files.remove-empty-dir",
+      "track": "terminal",
+      "moduleIds": [
+        "05"
+      ],
+      "title": "Remove an empty folder",
+      "formalTerm": "Remove empty directories",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "remove an empty folder",
+          "delete an empty directory",
+          "rmdir",
+          "clean up empty folders"
+        ],
+        "fr": [
+          "supprimer un dossier vide",
+          "supprimer un répertoire vide"
+        ],
+        "syntax": [
+          "rmdir",
+          "rd empty folder"
+        ],
+        "aliases": []
+      },
+      "disambiguation": "only empty folders; refuses otherwise",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "rmdir old-folder",
+          "effect": "Removes old-folder only if it is empty; otherwise it fails with \"Directory not empty\".",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-remove-empty-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, rmdir invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/rmdir-invocation.html",
+              "claim": "rmdir removes empty directories; if any directory argument does not refer to an existing empty directory, it is an error."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rmdir",
+              "meaning": "remove empty directories"
+            },
+            {
+              "token": "old-folder",
+              "meaning": "the folder"
+            }
+          ],
+          "why": {
+            "idea": "A built-in safety net: it can never delete content.",
+            "mistake": "Reaching for rm -rf when rmdir refuses: first look at what is inside."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "rmdir old-folder",
+          "effect": "Removes the folder if it is empty.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-remove-empty-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, rmdir invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/rmdir-invocation.html",
+              "claim": "rmdir removes empty directories; if any directory argument does not refer to an existing empty directory, it is an error."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rmdir",
+              "meaning": "remove empty directories"
+            },
+            {
+              "token": "old-folder",
+              "meaning": "the folder"
+            }
+          ],
+          "why": {
+            "idea": "Finder may have left a hidden .DS_Store, which makes the folder non-empty: check with ls -a.",
+            "mistake": "Concluding the folder is empty because ls shows nothing."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "Remove-Item old-folder",
+          "effect": "Deletes the folder; Remove-Item has no empty-only mode, so list it first with Get-ChildItem old-folder -Force.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-remove-empty-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, Remove-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item",
+              "claim": "Remove-Item deletes files, folders and other items; -Recurse deletes the items and all child items; -Force removes hidden or read-only items; -WhatIf shows what would happen without running; -Confirm prompts first."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "Remove-Item",
+              "meaning": "delete"
+            },
+            {
+              "token": "old-folder",
+              "meaning": "the folder"
+            },
+            {
+              "token": "Get-ChildItem -Force",
+              "meaning": "check first, hidden files included"
+            }
+          ],
+          "why": {
+            "idea": "There is no rmdir-style safety net in PowerShell: look before deleting.",
+            "mistake": "Adding -Recurse to make a complaint go away: that deletes the contents too."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "rd old-folder",
+          "effect": "Removes the folder only if it contains no files, hidden or not.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-remove-empty-dir-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, rmdir",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/rmdir",
+              "claim": "rmdir (same as rd) deletes a directory; it cannot delete a directory that contains files unless /s deletes the whole tree; /q, valid only with /s, deletes the tree without confirmation."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "rd",
+              "meaning": "remove directory"
+            },
+            {
+              "token": "old-folder",
+              "meaning": "the folder"
+            }
+          ],
+          "why": {
+            "idea": "Without /s, rd is safe.",
+            "mistake": "Hidden or system files make the folder \"not empty\": check with dir /a."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-remove-empty-dir-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-remove-empty-dir-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-remove-empty-dir-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.files.delete-folder",
+        "terminal.names.hidden-files"
+      ]
+    },
+    {
+      "id": "terminal.files.symlink",
+      "track": "terminal",
+      "moduleIds": [
+        "05",
+        "07"
+      ],
+      "title": "Create a shortcut link to a file or folder",
+      "formalTerm": "Symbolic link",
+      "fundamental": false,
+      "intents": {
+        "en": [
+          "create a symlink",
+          "make a shortcut to a folder",
+          "link a file to another location",
+          "symbolic link",
+          "soft link"
+        ],
+        "fr": [
+          "créer un lien symbolique",
+          "faire un raccourci vers un dossier"
+        ],
+        "syntax": [
+          "ln -s",
+          "New-Item -ItemType SymbolicLink",
+          "mklink",
+          "mklink /d"
+        ],
+        "aliases": [
+          "symlink"
+        ]
+      },
+      "disambiguation": "a link entry, not a copy",
+      "answers": [
+        {
+          "profile": "linux-bash",
+          "answer": "ln -s /home/user/projects/site current",
+          "effect": "Creates current, a symbolic link pointing to /home/user/projects/site; target first, link name second.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-symlink-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "GNU Coreutils manual, ln invocation",
+              "url": "https://www.gnu.org/software/coreutils/manual/html_node/ln-invocation.html",
+              "claim": "ln makes hard links by default and symbolic links with -s; synopsis ln [option]... target linkname; a relative symbolic link is resolved in relation to the directory that contains the link."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ln",
+              "meaning": "make links"
+            },
+            {
+              "token": "-s",
+              "meaning": "symbolic (soft) instead of hard"
+            },
+            {
+              "token": "/home/user/projects/site",
+              "meaning": "target"
+            },
+            {
+              "token": "current",
+              "meaning": "name of the new link"
+            }
+          ],
+          "why": {
+            "idea": "A relative target is resolved from the link's folder, not from where you typed the command; absolute targets avoid surprises.",
+            "mistake": "Swapping the arguments: ln -s takes the existing target first, like cp."
+          }
+        },
+        {
+          "profile": "macos-zsh",
+          "answer": "ln -s /Users/user/projects/site current",
+          "effect": "Creates a symbolic link named current pointing to the folder.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-symlink-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "POSIX.1-2024, ln",
+              "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ln.html",
+              "claim": "ln creates links; -s creates symbolic links instead of hard links."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "ln",
+              "meaning": "make links"
+            },
+            {
+              "token": "-s",
+              "meaning": "symbolic link"
+            },
+            {
+              "token": "/Users/user/projects/site",
+              "meaning": "target"
+            },
+            {
+              "token": "current",
+              "meaning": "link name"
+            }
+          ],
+          "why": {
+            "idea": "A Finder alias is different: command-line tools do not follow it, they follow symlinks.",
+            "mistake": "Creating a Finder alias and expecting cd to follow it."
+          }
+        },
+        {
+          "profile": "windows-pwsh",
+          "answer": "New-Item -ItemType SymbolicLink -Path current -Target C:\\Users\\user\\projects\\site",
+          "effect": "Creates a symbolic link; on Windows this needs an elevated session unless Developer Mode is on.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-symlink-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, New-Item",
+              "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/new-item",
+              "claim": "New-Item creates files and folders in the file system; -ItemType accepts File, Directory, SymbolicLink, Junction and HardLink; -Force on an existing folder returns it without overwriting; creating a SymbolicLink requires elevation unless Developer Mode is enabled; -Force lets New-Item create a file even when the directories in the path do not exist, and recreating an existing file with -Force overwrites it (Length becomes 0)."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "New-Item",
+              "meaning": "create"
+            },
+            {
+              "token": "-ItemType SymbolicLink",
+              "meaning": "a symlink"
+            },
+            {
+              "token": "-Path current",
+              "meaning": "the link"
+            },
+            {
+              "token": "-Target",
+              "meaning": "what it points to"
+            }
+          ],
+          "why": {
+            "idea": "Named parameters avoid the order confusion between ln and mklink.",
+            "mistake": "Running it in a normal session without Developer Mode: \"Administrator privilege required\"."
+          }
+        },
+        {
+          "profile": "windows-cmd",
+          "answer": "mklink /d current C:\\Users\\user\\projects\\site",
+          "effect": "Creates a directory symbolic link named current; link first, target second.",
+          "tryScene": {
+            "engine": "terminal",
+            "scenarioId": "term-05-symlink-a"
+          },
+          "verification": "partial-simulation",
+          "sources": [
+            {
+              "title": "Microsoft Learn, mklink",
+              "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/mklink",
+              "claim": "mklink [[/d] | [/h] | [/j]] <link> <target> creates a file symbolic link by default; /d makes a directory symbolic link, /h a hard link, /j a directory junction; the link name comes before the target."
+            }
+          ],
+          "tokens": [
+            {
+              "token": "mklink",
+              "meaning": "make a link"
+            },
+            {
+              "token": "/d",
+              "meaning": "directory symlink (default is a file link)"
+            },
+            {
+              "token": "current",
+              "meaning": "link name"
+            },
+            {
+              "token": "C:\\Users\\user\\projects\\site",
+              "meaning": "target"
+            }
+          ],
+          "why": {
+            "idea": "mklink also makes hard links (/h) and junctions (/j).",
+            "mistake": "Using ln -s order: mklink wants the link name first, the opposite of ln."
+          }
+        }
+      ],
+      "reviewScenarios": [
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-symlink-a",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-symlink-b",
+          "evidence": "simulated"
+        },
+        {
+          "engine": "terminal",
+          "scenarioId": "term-05-symlink-c",
+          "evidence": "simulated"
+        }
+      ],
+      "related": [
+        "terminal.find.links",
+        "terminal.files.copy"
+      ]
+    }
+  ]
+}

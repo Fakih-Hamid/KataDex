@@ -1,0 +1,83 @@
+{
+  "id": "shell-policy",
+  "title": "The same scripts folder on a machine whose PowerShell policy is Restricted",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "scripts/notes.txt": "Remember to back up the project.\n",
+    "scripts/site/index.html": "<h1>Lab site</h1>\n",
+    "scripts/config.example.yml": "port: 8080\n",
+    "scripts/keep.tmp": "draft you still need\n",
+    "scripts/logs/app.log": "started\n",
+    "scripts/logs/web.log": "GET /\n",
+    "scripts/logs/db.log": "connected\n",
+    "scripts/logs/readme.txt": "logs of the lab\n",
+    "scripts/deploy.sh": "#!/usr/bin/env bash\necho \"Deploying the site...\"\nmkdir -p deployed\ncp site/index.html deployed/\necho \"Deployed to deployed/\"\n",
+    "scripts/greet.sh": "#!/bin/bash\necho \"Hello, $1!\"\necho \"You passed $# arguments.\"\n",
+    "scripts/show-args.sh": "#!/bin/bash\necho \"first: $1\"\necho \"second: $2\"\necho \"count: $#\"\n",
+    "scripts/greet-strict.sh": "#!/bin/bash\nset -u\necho \"Hello, $1!\"\n",
+    "scripts/check-config.sh": "#!/bin/bash\nif [ -f config.yml ]; then\n  echo \"config found\"\nelse\n  echo \"config missing\" >&2\n  exit 1\nfi\n",
+    "scripts/needs-config.sh": "#!/bin/bash\nif [ ! -f config.yml ]; then\n  echo \"creating config.yml from the example\"\n  cp config.example.yml config.yml\nfi\necho \"ready\"\n",
+    "scripts/list-logs.sh": "#!/bin/bash\nfor f in logs/*.log; do\n  echo \"log: $f\"\ndone\n",
+    "scripts/rotate.sh": "#!/bin/bash\nmkdir -p archive\nfor f in logs/*.log; do\n  cp \"$f\" archive/\ndone\necho \"archived\"\n",
+    "scripts/publish.sh": "#!/bin/bash\ncd build-output\nrm -f *.tmp\necho \"cleaned\"\n",
+    "scripts/publish-strict.sh": "#!/bin/bash\nset -euo pipefail\ncd build-output\nrm -f *.tmp\necho \"cleaned\"\n",
+    "scripts/deploy.ps1": "Write-Output 'Deploying the site...'\nif (-not (Test-Path deployed)) { New-Item -ItemType Directory -Path deployed }\nCopy-Item site\\index.html deployed\\\nWrite-Output 'Deployed to deployed\\'\n",
+    "scripts/report.ps1": "param([string]$Target = 'web01', [int]$Retries = 3)\nWrite-Output \"Report for $Target ($Retries retries)\"\n",
+    "scripts/greet.ps1": "param([Parameter(Mandatory)][string]$Name)\nWrite-Output \"Hello, $Name!\"\n",
+    "scripts/show-args.ps1": "Write-Output \"first: $($args[0])\"\nWrite-Output \"second: $($args[1])\"\nWrite-Output \"count: $($args.Count)\"\n",
+    "scripts/check-config.ps1": "if (Test-Path .\\config.yml) {\n  Write-Output 'config found'\n} else {\n  Write-Output 'config missing'\n  exit 1\n}\n",
+    "scripts/needs-config.ps1": "if (-not (Test-Path .\\config.yml)) {\n  Write-Output 'creating config.yml from the example'\n  Copy-Item config.example.yml config.yml\n}\nWrite-Output 'ready'\n",
+    "scripts/list-logs.ps1": "foreach ($f in Get-ChildItem logs -Filter *.log) {\n  Write-Output \"log: $($f.Name)\"\n}\n",
+    "scripts/rotate.ps1": "if (-not (Test-Path archive)) { New-Item -ItemType Directory -Path archive }\nforeach ($f in Get-ChildItem logs -Filter *.log) {\n  Copy-Item $f.FullName archive\\\n}\nWrite-Output 'archived'\n",
+    "scripts/publish.ps1": "Set-Location build-output\nRemove-Item keep.tmp\nWrite-Output 'cleaned'\n",
+    "scripts/publish-strict.ps1": "$ErrorActionPreference = 'Stop'\nSet-Location build-output\nRemove-Item keep.tmp\nWrite-Output 'cleaned'\n",
+    "scripts/build.cmd": "@echo off\necho Building %~1...\necho Done.\n",
+    "scripts/deploy.cmd": "@echo off\necho Deploying the site...\nif not exist deployed mkdir deployed\ncopy site\\index.html deployed\\ >nul\necho Deployed to deployed\\\n",
+    "scripts/greet.cmd": "@echo off\necho Hello, %~1!\n",
+    "scripts/show-args.cmd": "@echo off\necho first: %~1\necho second: %~2\necho all: %*\n",
+    "scripts/check-config.cmd": "@echo off\nif exist config.yml (echo config found) else (echo config missing & exit /b 1)\n",
+    "scripts/needs-config.cmd": "@echo off\nif not exist config.yml (\n  echo creating config.yml from the example\n  copy config.example.yml config.yml >nul\n)\necho ready\n",
+    "scripts/list-logs.cmd": "@echo off\nfor %%f in (logs\\*.log) do echo log: %%f\n",
+    "scripts/rotate.cmd": "@echo off\nif not exist archive mkdir archive\nfor %%f in (logs\\*.log) do copy %%f archive\\ >nul\necho archived\n",
+    "scripts/publish.cmd": "@echo off\ncd build-output\ndel keep.tmp\necho cleaned\n",
+    "scripts/publish-strict.cmd": "@echo off\ncd build-output || exit /b 1\ndel keep.tmp\necho cleaned\n",
+    "Documents/PowerShell/": null
+  },
+  "absolute": {
+    "windows": {
+      "C:\\Program Files\\PowerShell\\7\\powershell.config.json": "{\"Microsoft.PowerShell:ExecutionPolicy\":\"Restricted\"}\n"
+    }
+  },
+  "meta": {
+    "scripts/greet.sh": {
+      "mode": "755"
+    },
+    "scripts/show-args.sh": {
+      "mode": "755"
+    },
+    "scripts/greet-strict.sh": {
+      "mode": "755"
+    },
+    "scripts/check-config.sh": {
+      "mode": "755"
+    },
+    "scripts/needs-config.sh": {
+      "mode": "755"
+    },
+    "scripts/list-logs.sh": {
+      "mode": "755"
+    },
+    "scripts/rotate.sh": {
+      "mode": "755"
+    },
+    "scripts/publish.sh": {
+      "mode": "755"
+    },
+    "scripts/publish-strict.sh": {
+      "mode": "755"
+    }
+  }
+}

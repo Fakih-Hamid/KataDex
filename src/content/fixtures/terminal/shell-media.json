@@ -1,0 +1,29 @@
+{
+  "id": "shell-media",
+  "title": "A Videos folder with big recordings (placeholder files with a declared size) and small notes",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "Videos/talk-2025.mp4": "[placeholder: video, 700 MB]\n",
+    "Videos/clip.mp4": "[placeholder: video, 50 MB]\n",
+    "Videos/raw/session.mov": "[placeholder: video, 150 MB]\n",
+    "Videos/notes.txt": "Edit the talk before Friday.\n",
+    "Videos/raw/cues.txt": "00:01 intro\n00:12 demo\n"
+  },
+  "meta": {
+    "Videos/talk-2025.mp4": {
+      "size": 734003200,
+      "mtime": "2025-06-10 18:20"
+    },
+    "Videos/clip.mp4": {
+      "size": 52428800,
+      "mtime": "2025-06-11 10:05"
+    },
+    "Videos/raw/session.mov": {
+      "size": 157286400,
+      "mtime": "2025-06-09 14:40"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "files-lab",
+  "title": "Home with files and folders to copy, move, rename and delete",
+  "timestamp": { "date": "2025-06-15", "time": "09:00" },
+  "entries": {
+    "report.txt": "Quarterly report\nrevenue: 42\n",
+    "draft.txt": "Draft v2\n",
+    "notes.txt": "Meeting notes\n",
+    "old.log": "old log line\n",
+    "server.log": "server started\n",
+    "worker.log": "worker started\n",
+    "temp.txt": "scratch\n",
+    "cache1.tmp": "cached a\n",
+    "cache2.tmp": "cached b\n",
+    "backup/notes.txt": "Meeting notes (older backup)\n",
+    "archive/draft.txt": "Draft v1 (archived)\n",
+    "logs/": null,
+    "project/README.md": "# Project\n",
+    "project/src/app.js": "console.log('app');\n",
+    "project/src/utils/format.js": "export const format = (s) => s.trim();\n",
+    "project/dist/app.min.js": "console.log('app')\n",
+    "build/app.js": "console.log('built');\n",
+    "build/app.css": "body { margin: 0; }\n",
+    "build/maps/app.js.map": "{\"version\":3}\n",
+    "old-folder/": null,
+    "tmp-empty/": null,
+    "logs-old/": null,
+    "photos-2024/beach.jpg": "JFIF (binary image data omitted from the fixture)\n",
+    "projects/site/index.html": "<h1>Site</h1>\n",
+    "projects/old-site/index.html": "<h1>Old site</h1>\n",
+    "Documents/": null
+  }
+}

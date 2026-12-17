@@ -1,0 +1,16 @@
+{
+  "id": "system-info-linux",
+  "title": "A Linux machine with its /etc/os-release file",
+  "timestamp": {
+    "date": "2025-06-15",
+    "time": "09:00"
+  },
+  "entries": {
+    "notes.txt": "Meeting notes\n"
+  },
+  "absolute": {
+    "posix": {
+      "/etc/os-release": "PRETTY_NAME=\"Ubuntu 24.04 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n"
+    }
+  }
+}
